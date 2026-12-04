@@ -32,23 +32,26 @@ status: "needs-client-input"
   4. Opciones de medidas y anchos para diferentes aplicaciones.
   5. Atención comercial para solicitudes de información y cotización.
 
-## Quote Request Form Fields (Pestaña 07)
+## Quote Request Form Fields (Refactored from Pestaña 07)
 
-1. Nombre y empresa
-2. Correo electrónico y teléfono
-3. Producto de interés (pre-selectable via query param / JS when coming from a product card)
-4. Medidas y especificaciones requeridas (calibre, color, presentación)
-5. Cantidad estimada y frecuencia de compra
-6. Ciudad o estado de entrega
-7. Mensaje adicional / adjuntar ficha o requerimiento
+1. Nombre completo (`required`)
+2. Empresa o negocio
+3. Correo electrónico (`required`)
+4. Teléfono / WhatsApp (`required`)
+5. Producto de interés (pre-selectable via query param / JS when coming from a product card)
+6. Medidas y especificaciones requeridas (calibre, color, presentación)
+7. Cantidad estimada
+8. Frecuencia de compra (`Por definir`, `Compra única`, `Semanal`, `Quincenal`, `Mensual`)
+9. Ciudad o estado de entrega
+10. Mensaje adicional / requerimiento técnico
 
-## Contact Data Checklist (`[TBD]` — Do Not Fabricate)
+## Contact Data Checklist (Verified Publicly via Official Polietisur Facebook Page, 2026-12-04)
 
-- `Nombre comercial / Razón social`: Polietisur (confirm full legal name)
-- `Dirección completa (Yucatán, México)`: `[TBD]`
-- `Teléfono / WhatsApp`: `[TBD]` (unify across header, footer, and WhatsApp CTAs once confirmed)
-- `Correo de ventas`: `[TBD]`
-- `Horario de atención`: `[TBD]`
+- `Nombre comercial`: Polietisur (confirm full legal Razón social for fiscal footer if needed)
+- `Dirección`: `Calle 29 #240, Kanasín, Yucatán, C.P. 97370` (FB cover also references `Leona Vicario`)
+- `Teléfono / WhatsApp`: `999 218 3842` (`tel:+529992183842` / `https://wa.me/529992183842`)
+- `Correo de ventas`: `ventas@polietisur.com.mx`
+- `Sitio web`: `polietisur.com.mx`
+- `Horario de atención`: `[TBD]` (not listed on Facebook page)
 - `Redes sociales`:
-  - Súper Rollito Facebook: `https://www.facebook.com/profile.php?id=61596699660494&ref=1`
-  - Polietisur corporate profiles: `[TBD]`
+  - Official Polietisur Facebook Page: `https://www.facebook.com/profile.php?id=61596699660494&ref=1` (corporate page featuring Súper Rollito as primary visual showcase)

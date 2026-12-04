@@ -29,7 +29,7 @@ Build the corporate B2B website for **Polietisur** (Yucatán, Mexico) to present
 
 ## Open Questions / Missing Client Inputs
 
-- [ ] Official commercial/legal contact data (`[NOMBRE COMERCIAL]`, `[DOMICILIO COMPLETO]`, phone/WhatsApp, sales email, business hours, corporate social links).
+- [x] Initial public contact details extracted from official Polietisur Facebook page (`Calle 29 #240, Kanasín, Yucatán, C.P. 97370`, `999 218 3842`, `ventas@polietisur.com.mx`, `polietisur.com.mx`) — confirm final client sign-off and add business hours (`[TBD]`).
 - [ ] Resolution of product discrepancies between the two `.docx` files (see [Products](products.md)).
 - [ ] Verification of technical/environmental claims (solar capacity/share, oxo-biodegradable standard/certification, recycled resin percentage) per editorial note in `ContenidoPolietisur.docx`.
 - [ ] Additional photography (plant exterior/interior, extrusion/conversion machinery, bulk bags, tubular roll, team) — see [Assets](assets.md).

@@ -27,3 +27,7 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 - Pushed initial repository scaffold (`c7c7f9a`) to `origin/main`.
 - Generated 9 web-optimized image assets in `prototype/assets/images/` from `docs/material/` (fixing `90x129` and `690x120` filename typos in copies while leaving `docs/material/` untouched).
 - Built Gutenberg-first `prototype/index.html` (Home B2B + Súper Rollito spotlight + interactive 6-product catalog + solar sustainability cover with passive parallax + processes + sectors + about + 7-field quote form) and `prototype/super-rollito.html` (dedicated landing with 60x90 / 90x120 presentation switcher, Black vs Golden comparison, and Facebook link).
+
+## [2026-12-04] ingest | Official Polietisur Facebook Page Audit
+- Inspected `https://www.facebook.com/profile.php?id=61596699660494&ref=1` in browser: confirmed it is the official **Polietisur** corporate page (featuring corporate posts plus Súper Rollito as main visual product), not exclusive to Súper Rollito.
+- Extracted and compiled public contact details (`999 218 3842` phone/WhatsApp, `ventas@polietisur.com.mx`, `Calle 29 #240, Kanasín, Yucatán, C.P. 97370`, `polietisur.com.mx`) into `wiki/sitemap-and-copy.md`, `wiki/references.md`, and `wiki/overview.md` (business hours remain `[TBD]`).

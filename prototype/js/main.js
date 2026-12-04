@@ -229,13 +229,18 @@
       }
 
       var clientName = (document.getElementById("quote-name") || {}).value || "";
+      var clientCompany = (document.getElementById("quote-company") || {}).value || "";
       var selectedProduct = productSelect ? productSelect.value : "";
 
       if (statusBox) {
+        var identity = clientName.trim();
+        if (identity && clientCompany.trim()) {
+          identity += " (" + clientCompany.trim() + ")";
+        }
         statusBox.hidden = false;
         statusBox.innerHTML =
           "<strong>¡Gracias por contactar a Polietisur" +
-          (clientName ? ", " + escapeHtml(clientName.trim()) : "") +
+          (identity ? ", " + escapeHtml(identity) : "") +
           "!</strong> Hemos recibido tu solicitud" +
           (selectedProduct ? " para <strong>" + escapeHtml(selectedProduct) + "</strong>" : "") +
           ". Nuestro equipo comercial se pondrá en contacto contigo a través de los datos que compartiste." +

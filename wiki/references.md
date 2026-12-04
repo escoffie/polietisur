@@ -16,10 +16,17 @@ status: "draft"
 | `https://plasticosbeda.com` | WordPress + Elementor | Clear visual product-category cards across hospitality, retail, and industrial applications | Heavy Elementor DOM/plugin footprint (we use native Gutenberg instead) |
 | `https://progrupack.mx` | WordPress + WooCommerce | Direct B2B quote focus (*"¡Cotiza hoy!"*), clear manufacturer identity | Unnecessary WooCommerce overhead for an informative Phase 1–3 catalog |
 
-## Súper Rollito Social Reference
+## Official Polietisur Facebook Page Audit (2026-12-04)
 
-- **Facebook Page**: `https://www.facebook.com/profile.php?id=61596699660494&ref=1`
-- **Status**: Pending manual/browser inspection for additional product photos, promotional copy, or distribution claims.
+- **URL**: `https://www.facebook.com/profile.php?id=61596699660494&ref=1`
+- **Scope**: Official **Polietisur** corporate page (*Fabricante de plásticos*), NOT exclusive to Súper Rollito—it publishes corporate messaging (*Quiénes somos*, *Misión*, *Energía limpia*, *Reducción de huella ecológica*) while highlighting **Súper Rollito** visually in the cover and product posts (`60×90 cm` 20 pcs and `90×120 cm` 10 pcs, anti-drip star-seal).
+- **Bio**: *"Especialistas en la fabricación de bolsas, películas plásticas y empaques flexibles. Fabricamos productos impulsados por energías limpias y reducir el impacto ambiental."*
+- **Public Contact Data Observed**:
+  - Phone / WhatsApp: `999 218 3842`
+  - Email: `ventas@polietisur.com.mx`
+  - Website: `polietisur.com.mx`
+  - Address: `Calle 29 #240, Kanasín, Yucatán, C.P. 97370` (cover mentions `Leona Vicario`)
+  - Business Hours: not listed.
 
 ## Reusable Patterns from Grupo AES (Engram `#42`, `#43`, `#44`)
 

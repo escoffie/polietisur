@@ -302,6 +302,9 @@
                 <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa para basura reciclada" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
                   Solicitar cotización
                 </button>
+                <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20Bolsa%20para%20basura%20reciclada%20(bulto%2025%20kg)." target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </div>
             </div>
           </article>
@@ -341,6 +344,9 @@
                 <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa dorada" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
                   Solicitar cotización
                 </button>
+                <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20Bolsa%20dorada%20(bulto%2025%20kg)." target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </div>
             </div>
           </article>
@@ -380,6 +386,9 @@
                 <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa natural" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
                   Solicitar cotización
                 </button>
+                <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20Bolsa%20natural%20virgen%20(bulto%2025%20kg)." target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </div>
             </div>
           </article>
@@ -420,6 +429,9 @@
                 <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Rollo tubular" data-quote-specs="Ancho requerido (75 a 300 cm), negro o transparente, reciclado o virgen">
                   Solicitar cotización
                 </button>
+                <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20Rollo%20tubular." target="_blank" rel="noopener noreferrer">
+                  WhatsApp
+                </a>
               </div>
             </div>
           </article>
@@ -671,26 +683,31 @@
                 <dd>Polietisur</dd>
               </div>
               <div class="pol-contact-list__item">
-                <dt>Ubicación</dt>
-                <dd>Yucatán, México <span class="pol-tbd">Domicilio completo por confirmar</span></dd>
+                <dt>Dirección</dt>
+                <dd>Calle 29 #240, Kanasín, Yucatán, C.P. 97370</dd>
               </div>
               <div class="pol-contact-list__item">
                 <dt>Teléfono / WhatsApp</dt>
-                <dd><span class="pol-tbd">Número por confirmar</span></dd>
+                <dd style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                  <a href="tel:+529992183842" style="color: var(--pol-ink);">999 218 3842</a>
+                  <a href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" style="color: var(--pol-primary-hover);">WhatsApp directo ↗</a>
+                </dd>
               </div>
               <div class="pol-contact-list__item">
                 <dt>Correo de ventas</dt>
-                <dd><span class="pol-tbd">Correo por confirmar</span></dd>
+                <dd>
+                  <a href="mailto:ventas@polietisur.com.mx" style="color: var(--pol-secondary-hover);">ventas@polietisur.com.mx</a>
+                </dd>
               </div>
               <div class="pol-contact-list__item">
                 <dt>Horario de atención</dt>
                 <dd><span class="pol-tbd">Días y horarios por confirmar</span></dd>
               </div>
               <div class="pol-contact-list__item">
-                <dt>Canal oficial Súper Rollito</dt>
+                <dt>Facebook oficial</dt>
                 <dd>
                   <a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer" style="color: var(--pol-secondary-hover);">
-                    Facebook · Bolsas de Basura Súper Rollito ↗
+                    Facebook · Polietisur (corporativo y Súper Rollito) ↗
                   </a>
                 </dd>
               </div>
@@ -700,13 +717,23 @@
           <form id="quote-form" class="pol-quote-form" novalidate>
             <div class="pol-form-grid">
               <div class="pol-field">
-                <label for="quote-name">Nombre y empresa *</label>
-                <input id="quote-name" name="name" type="text" autocomplete="organization" required placeholder="Ej. Laura Méndez — Hotel Costa Sur">
+                <label for="quote-name">Nombre completo *</label>
+                <input id="quote-name" name="name" type="text" autocomplete="name" required placeholder="Ej. Laura Méndez">
               </div>
 
               <div class="pol-field">
-                <label for="quote-contact">Correo electrónico y teléfono *</label>
-                <input id="quote-contact" name="contact" type="text" autocomplete="email" required placeholder="compras@empresa.com / 999...">
+                <label for="quote-company">Empresa o negocio</label>
+                <input id="quote-company" name="company" type="text" autocomplete="organization" placeholder="Ej. Hotel Costa Sur">
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-email">Correo electrónico *</label>
+                <input id="quote-email" name="email" type="email" autocomplete="email" required placeholder="compras@empresa.com">
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-phone">Teléfono / WhatsApp *</label>
+                <input id="quote-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Ej. 999 218 3842">
               </div>
 
               <div class="pol-field pol-field--full">
@@ -723,14 +750,25 @@
                 </select>
               </div>
 
-              <div class="pol-field">
+              <div class="pol-field pol-field--full">
                 <label for="quote-specs">Medidas y especificaciones requeridas</label>
                 <input id="quote-specs" name="specs" type="text" placeholder="Ej. 90x120, color dorado o calibre especial">
               </div>
 
               <div class="pol-field">
-                <label for="quote-qty">Cantidad estimada y frecuencia</label>
-                <input id="quote-qty" name="quantity" type="text" placeholder="Ej. 20 bultos mensuales">
+                <label for="quote-qty">Cantidad estimada</label>
+                <input id="quote-qty" name="quantity" type="text" placeholder="Ej. 20 bultos">
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-frequency">Frecuencia de compra</label>
+                <select id="quote-frequency" name="frequency">
+                  <option value="Por definir">Por definir</option>
+                  <option value="Compra única">Compra única</option>
+                  <option value="Semanal">Semanal</option>
+                  <option value="Quincenal">Quincenal</option>
+                  <option value="Mensual">Mensual</option>
+                </select>
               </div>
 
               <div class="pol-field pol-field--full">
@@ -791,9 +829,10 @@
           <ul>
             <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#contacto">Solicitar cotización</a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer">Facebook Súper Rollito ↗</a></li>
-            <li>Teléfono / WhatsApp: [Por confirmar]</li>
-            <li>Correo de ventas: [Por confirmar]</li>
+            <li><a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer">Facebook oficial Polietisur ↗</a></li>
+            <li>Teléfono / WhatsApp: <a href="tel:+529992183842">999 218 3842</a></li>
+            <li>Correo de ventas: <a href="mailto:ventas@polietisur.com.mx">ventas@polietisur.com.mx</a></li>
+            <li>Calle 29 #240, Kanasín, Yucatán</li>
           </ul>
         </div>
       </div>
