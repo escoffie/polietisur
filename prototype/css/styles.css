@@ -230,6 +230,8 @@ a {
 .pol-eyebrow {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  width: fit-content;
   gap: 0.5rem;
   font-family: var(--wp--preset--font-family--display);
   font-size: var(--wp--preset--font-size--x-small);
@@ -305,7 +307,7 @@ a {
 
 .pol-brand__logo {
   inline-size: auto;
-  block-size: 2.75rem;
+  block-size: 2.1rem;
   object-fit: contain;
 }
 
@@ -1296,7 +1298,7 @@ a {
 }
 
 .pol-footer__logo-plate img {
-  block-size: 2.25rem;
+  block-size: 1.9rem;
   inline-size: auto;
 }
 
