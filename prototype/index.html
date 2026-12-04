@@ -3,65 +3,808 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Polietisur — Prototipo Web Corporativo y Súper Rollito</title>
-  <meta name="description" content="Fabricación de bolsas, películas plásticas y empaques flexibles en Yucatán, México, con enfoque en reciclaje, energías limpias y economía circular.">
+  <title>Polietisur | Bolsas, películas plásticas y empaques flexibles en Yucatán</title>
+  <meta name="description" content="Fabricamos bolsas, películas plásticas y empaques flexibles en Yucatán, México, aprovechando materiales reciclados e impulsando procesos productivos con energías limpias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="pol-shell pol-section">
-    <span class="pol-badge">Fase 1 · Entorno de prototipo Gutenberg-first</span>
-    <h1 style="font-size: var(--wp--preset--font-size--xx-large); line-height: 1.15; margin-block: var(--wp--preset--spacing--30);">
-      Soluciones en plástico. Compromiso con un futuro más sustentable.
-    </h1>
-    <p style="max-inline-size: var(--wp--style--global--content-size); color: var(--pol-ink-muted); font-size: var(--wp--preset--font-size--large);">
-      Base de prototipo para <strong>Polietisur</strong> (marca madre B2B) y su línea estrella <strong>Súper Rollito</strong>. Publicado desde <code>prototype/</code> hacia GitHub Pages para revisión y aprobación del cliente antes de maquetar el tema FSE en WordPress.
-    </p>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <!-- ======================================================================
+       Header (Template Part: parts/header.html)
+       ====================================================================== -->
+  <header class="pol-header">
+    <div class="wp-block-group is-layout-constrained">
+      <div class="alignwide pol-header__inner">
+        <a class="pol-brand" href="index.html" aria-label="Polietisur, ir al inicio">
+          <img class="pol-brand__logo" src="assets/images/logo-polietisur.png" alt="Polietisur" width="180" height="44">
+        </a>
+
+        <button class="pol-nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú de navegación">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav id="primary-nav" class="pol-nav" aria-label="Navegación principal">
+          <ul class="pol-nav__list">
+            <li><a class="pol-nav__link" href="index.html" aria-current="page">Inicio</a></li>
+            <li><a class="pol-nav__link" href="#productos">Productos</a></li>
+            <li><a class="pol-nav__link pol-nav__link--rollito" href="super-rollito.html">Súper Rollito</a></li>
+            <li><a class="pol-nav__link" href="#sustentabilidad">Sustentabilidad</a></li>
+            <li><a class="pol-nav__link" href="#procesos">Procesos</a></li>
+            <li><a class="pol-nav__link" href="#sectores">Sectores</a></li>
+            <li><a class="pol-nav__link" href="#nosotros">Nosotros</a></li>
+          </ul>
+          <div class="wp-block-buttons">
+            <div class="wp-block-button wp-block-button--primary">
+              <a class="wp-block-button__link" href="#contacto">Solicita una cotización</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
   </header>
 
-  <main class="pol-shell" style="padding-block-end: var(--wp--preset--spacing--70);">
-    <section aria-labelledby="roadmap-heading">
-      <h2 id="roadmap-heading" style="font-size: var(--wp--preset--font-size--x-large); margin-block-end: var(--wp--preset--spacing--20);">
-        Arquitectura del sitio (8 vistas planeadas)
-      </h2>
-      <p style="color: var(--pol-ink-muted); margin: 0;">
-        Cada sección se diseñará con bloques nativos equivalentes a Gutenberg y un catálogo informativo extensible a cotizador o comercio futuro.
-      </p>
+  <main id="main-content">
+    <!-- ====================================================================
+         01 · Hero Editorial B2B (Pattern: patterns/hero-editorial.php)
+         ==================================================================== -->
+    <section class="wp-block-group is-layout-constrained pol-hero" aria-labelledby="hero-title">
+      <div class="alignwide pol-hero__grid">
+        <div class="pol-hero__copy">
+          <span class="pol-eyebrow">Fabricación nacional desde Yucatán, México</span>
+          <h1 id="hero-title" class="pol-hero__title">
+            Soluciones en plástico. <span>Compromiso con un futuro más sustentable.</span>
+          </h1>
+          <p class="pol-hero__lead">
+            Fabricamos bolsas, películas plásticas y empaques flexibles en México, aprovechando materiales reciclados e impulsando procesos productivos con energías limpias.
+          </p>
+          <div class="wp-block-buttons">
+            <div class="wp-block-button wp-block-button--primary">
+              <a class="wp-block-button__link" href="#contacto">Solicita una cotización</a>
+            </div>
+            <div class="wp-block-button wp-block-button--secondary">
+              <a class="wp-block-button__link" href="#productos">Conoce nuestros productos</a>
+            </div>
+          </div>
+          <div class="pol-hero__facts" aria-label="Pilares de operación">
+            <div class="pol-hero__fact">
+              <strong>100% PEBD</strong>
+              <span>Resina reciclada y virgen según aplicación</span>
+            </div>
+            <div class="pol-hero__fact">
+              <strong>Energía solar</strong>
+              <span>Planta impulsada con paneles solares</span>
+            </div>
+            <div class="pol-hero__fact">
+              <strong>6 líneas base</strong>
+              <span>Bolsas, rollos sello estrella y rollo tubular</span>
+            </div>
+          </div>
+        </div>
 
-      <ul class="pol-route-grid">
-        <li class="pol-route-card">
-          <strong>01 · Inicio</strong>
-          <p>Propuesta de valor B2B, destacado de Súper Rollito, resumen de líneas y diferenciadores.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>02 · Nosotros</strong>
-          <p>Identidad en Yucatán, misión, visión, valores y respaldo industrial.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>03 · Productos</strong>
-          <p>Catálogo de 6 líneas con medidas, presentación por bulto y solicitud de cotización.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>04 · Súper Rollito</strong>
-          <p>Landing dedicada a la marca estrella (sello estrella, negro reciclado y dorado oxo-biodegradable).</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>05 · Sustentabilidad</strong>
-          <p>Economía circular, reciclaje de polietileno y operación con energía solar.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>06 · Procesos y calidad</strong>
-          <p>Etapas de fabricación, revisión técnica y criterios de especificación.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>07 · Sectores que atendemos</strong>
-          <p>Hotelería y servicios, comercios, industria y distribuidores mayoristas.</p>
-        </li>
-        <li class="pol-route-card">
-          <strong>08 · Contacto</strong>
-          <p>Formulario de cotización técnica, ubicación y enlace directo a WhatsApp.</p>
-        </li>
-      </ul>
+        <div class="pol-hero__visual">
+          <div class="pol-hero__media-frame">
+            <img src="assets/images/planta-paneles-solares.jpg" alt="Arreglo de paneles solares en las instalaciones industriales de Polietisur en Yucatán" width="1080" height="910">
+            <div class="pol-hero__caption">
+              <strong>Instalación real · Yucatán</strong>
+              Operación productiva respaldada por energía limpia y aprovechamiento de residuos plásticos.
+            </div>
+          </div>
+          <a class="pol-hero__rollito-chip" href="super-rollito.html">
+            <img src="assets/images/logo-super-rollito.png" alt="Logotipo Súper Rollito" width="100" height="100">
+            <span>
+              <strong>Producto estrella</strong>
+              Conoce la línea Súper Rollito →
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 · Súper Rollito Spotlight (Pattern: patterns/super-rollito-spotlight.php)
+         ==================================================================== -->
+    <section id="super-rollito-destacado" class="wp-block-group is-layout-constrained pol-section pol-rollito-band" aria-labelledby="rollito-spotlight-title">
+      <div class="alignwide pol-rollito-grid">
+        <div class="pol-rollito-copy pol-reveal">
+          <div class="pol-rollito-brand-lockup">
+            <div class="pol-rollito-brand-lockup__badge">
+              <img src="assets/images/logo-super-rollito.png" alt="Súper Rollito Bolsas de Basura" width="160" height="160">
+            </div>
+            <div>
+              <span class="pol-eyebrow pol-eyebrow--dark">Marca estrella Polietisur</span>
+            </div>
+          </div>
+
+          <h2 id="rollito-spotlight-title">
+            Súper Rollito: bolsa en rollo con sello estrella para comercio, hotelería y hogar
+          </h2>
+          <p>
+            Diseñada para facilitar el manejo diario de residuos con máxima practicidad. Disponible en versión <strong>Negra 100% reciclada</strong> para manejo discreto y <strong>Dorada Oxo-Biodegradable</strong> ideal para cuartos, baños y áreas comunes en hoteles y restaurantes.
+          </p>
+
+          <ul class="pol-rollito-highlights">
+            <li>
+              <strong>Sello estrella</strong>
+              Se adapta al fondo del bote, distribuye el peso y ayuda a contener líquidos.
+            </li>
+            <li>
+              <strong>2 medidas clave</strong>
+              60×90 cm (20 bolsas/rollo) y 90×120 cm (10 bolsas/rollo).
+            </li>
+            <li>
+              <strong>Presentación mayoreo</strong>
+              Bultos de 20 rollos listos para distribuidores y operación institucional.
+            </li>
+            <li>
+              <strong>100% PEBD reciclado</strong>
+              Fabricación responsable con polietileno de baja densidad recuperado.
+            </li>
+          </ul>
+
+          <div class="wp-block-buttons">
+            <div class="wp-block-button wp-block-button--rollito">
+              <a class="wp-block-button__link" href="super-rollito.html">Explorar línea Súper Rollito</a>
+            </div>
+            <div class="wp-block-button wp-block-button--outline-light">
+              <a class="wp-block-button__link" href="#contacto" data-quote-product="Bolsa para basura en rollo sello estrella (Súper Rollito Negro)" data-quote-specs="60x90 (20 bolsas/rollo) o 90x120 (10 bolsas/rollo) — bulto de 20 rollos">Cotizar bultos de 20 rollos</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pol-rollito-stage pol-reveal">
+          <img class="pol-rollito-stage__img" src="assets/images/rollito-60x90-duo.png" alt="Presentaciones Súper Rollito dorado y negro 60x90 cm con 20 piezas por rollo" width="720" height="720" loading="lazy">
+          <div class="pol-rollito-stage__meta">
+            <span class="pol-spec-pill">60 × 90 cm · 20 bolsas/rollo</span>
+            <span class="pol-spec-pill pol-spec-pill--blue">90 × 120 cm · 10 bolsas/rollo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 · Catálogo de Productos (Pattern: patterns/product-catalog.php)
+         Extensible action slot isolated per card for future quote-cart/WP CPT
+         ==================================================================== -->
+    <section id="productos" class="wp-block-group is-layout-constrained pol-section" aria-labelledby="catalog-title">
+      <div class="alignwide" data-wp-interactive="polietisur-catalog">
+        <div class="pol-section-head">
+          <span class="pol-eyebrow">Catálogo informativo</span>
+          <h2 id="catalog-title">Nuestros productos</h2>
+          <p>
+            Fabricamos bolsas y películas plásticas para distintas necesidades de almacenamiento, manejo y protección de materiales. Consulta especificaciones, medidas y presentaciones por bulto o rollo.
+          </p>
+        </div>
+
+        <div class="pol-filter-bar" role="region" aria-label="Filtrar catálogo por línea">
+          <div class="pol-filter-pills">
+            <button class="pol-filter-btn" type="button" data-filter="all" aria-pressed="true">Todos (6)</button>
+            <button class="pol-filter-btn" type="button" data-filter="super-rollito" aria-pressed="false">Súper Rollito (2)</button>
+            <button class="pol-filter-btn" type="button" data-filter="bolsas-granel" aria-pressed="false">Bolsas por bulto (3)</button>
+            <button class="pol-filter-btn" type="button" data-filter="pelicula-industrial" aria-pressed="false">Rollo tubular (1)</button>
+          </div>
+          <span class="pol-filter-count" data-catalog-count aria-live="polite">Mostrando 6 de 6 líneas de producto</span>
+        </div>
+
+        <div class="pol-catalog-grid">
+          <!-- Product 4 (Flagship spotlight order first or keep natural order; keep clear SKU metadata) -->
+          <article class="pol-product-card pol-reveal" data-product-sku="SR-NEGRO" data-product-category="super-rollito" data-product-variants="60x90 (20/rollo), 90x120 (10/rollo)">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag pol-product-card__tag--rollito">Súper Rollito</span>
+              <img src="assets/images/rollito-60x90-negro.png" alt="Bolsa para basura en rollo sello estrella Súper Rollito color negro" width="640" height="640" loading="lazy">
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Bolsa para basura en rollo sello estrella (Súper Rollito Negro)</h3>
+              <p class="pol-product-card__desc">
+                Contiene, recolecta y traslada residuos con manejo discreto. Su sello estrella se adapta al fondo del bote, distribuye el peso y ayuda a contener líquidos.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD 100% reciclado, pigmentado negro</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Medidas</dt>
+                  <dd>60×90 cm (20/rollo) · 90×120 cm (10/rollo)</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Presentación</dt>
+                  <dd>20 rollos por bulto</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa para basura en rollo sello estrella (Súper Rollito Negro)" data-quote-specs="Medidas: 60x90 (20/rollo) o 90x120 (10/rollo), bulto 20 rollos">
+                  Solicitar cotización
+                </button>
+                <a class="wp-block-button__link" style="background: var(--pol-surface); color: var(--pol-ink); border-color: var(--pol-border);" href="super-rollito.html">
+                  Ver detalle
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="pol-product-card pol-reveal" data-product-sku="SR-DORADO" data-product-category="super-rollito" data-product-variants="60x90 (20/rollo), 90x120 (10/rollo)">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag pol-product-card__tag--rollito">Súper Rollito · Oxo</span>
+              <img src="assets/images/rollito-60x90-dorado.png" alt="Bolsa dorada en rollo sello estrella oxo-biodegradable Súper Rollito" width="640" height="640" loading="lazy">
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Bolsa dorada en rollo sello estrella oxo biodegradable</h3>
+              <p class="pol-product-card__desc">
+                Ideal para hoteles y restaurantes. Permite identificar el contenido a simple vista y facilita la labor de limpieza en habitaciones, baños y áreas comunes.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD 100% reciclado + aditivos oxo-biodegradables*</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Medidas</dt>
+                  <dd>60×90 cm (20/rollo) · 90×120 cm (10/rollo)</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Presentación</dt>
+                  <dd>20 rollos por bulto</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)" data-quote-specs="Medidas: 60x90 (20/rollo) o 90x120 (10/rollo), bulto 20 rollos">
+                  Solicitar cotización
+                </button>
+                <a class="wp-block-button__link" style="background: var(--pol-surface); color: var(--pol-ink); border-color: var(--pol-border);" href="super-rollito.html">
+                  Ver detalle
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 1 -->
+          <article class="pol-product-card pol-reveal" data-product-sku="BOL-NEG-25" data-product-category="bolsas-granel" data-product-variants="60x90, 75x90, 90x120">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag">Línea por bulto · 25 kg</span>
+              <svg viewBox="0 0 220 180" width="200" height="164" role="img" aria-label="Diagrama referencial de bolsa para basura negra reciclada">
+                <rect x="44" y="24" width="132" height="132" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                <path d="M58 46 H162" stroke="#475569" stroke-width="3" stroke-dasharray="6 5"/>
+                <rect x="64" y="76" width="92" height="36" rx="8" fill="#0f172a" stroke="#2e9b43" stroke-width="2"/>
+                <text x="110" y="98" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">25 KG BULTO</text>
+              </svg>
+              <span class="pol-product-card__placeholder-note">Imagen técnica referencial</span>
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Bolsa para basura reciclada</h3>
+              <p class="pol-product-card__desc">
+                Contención, recolección y traslado de residuos en hogares, comercios y oficinas. Su pigmento negro ayuda a ocultar el contenido de forma discreta.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD 100% reciclado, pigmentada negro</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Medidas</dt>
+                  <dd>60×90 cm · 75×90 cm · 90×120 cm</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Presentación</dt>
+                  <dd>25 kg por bulto</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa para basura reciclada" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
+                  Solicitar cotización
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="pol-product-card pol-reveal" data-product-sku="BOL-DOR-25" data-product-category="bolsas-granel" data-product-variants="60x90, 75x90, 90x120">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag">Hotelería · 25 kg</span>
+              <svg viewBox="0 0 220 180" width="200" height="164" role="img" aria-label="Diagrama referencial de bolsa dorada reciclada para hotelería">
+                <rect x="44" y="24" width="132" height="132" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                <path d="M58 46 H162" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5"/>
+                <rect x="64" y="76" width="92" height="36" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+                <text x="110" y="98" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="12" font-weight="700">25 KG BULTO</text>
+              </svg>
+              <span class="pol-product-card__placeholder-note">Imagen técnica referencial</span>
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Bolsa dorada</h3>
+              <p class="pol-product-card__desc">
+                Recolección y traslado de residuos en hoteles y restaurantes. Permite identificar el contenido a simple vista y agiliza la limpieza en habitaciones y áreas comunes.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD 100% reciclado, tono dorado</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Medidas</dt>
+                  <dd>60×90 cm · 75×90 cm · 90×120 cm</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Presentación</dt>
+                  <dd>25 kg por bulto</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa dorada" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
+                  Solicitar cotización
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="pol-product-card pol-reveal" data-product-sku="BOL-NAT-25" data-product-category="bolsas-granel" data-product-variants="60x90, 75x90, 90x120">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag">Resina Virgen · 25 kg</span>
+              <svg viewBox="0 0 220 180" width="200" height="164" role="img" aria-label="Diagrama referencial de bolsa natural virgen">
+                <rect x="44" y="24" width="132" height="132" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+                <path d="M58 46 H162" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 5"/>
+                <rect x="64" y="76" width="92" height="36" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="110" y="98" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">100% VIRGEN</text>
+              </svg>
+              <span class="pol-product-card__placeholder-note">Imagen técnica referencial</span>
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Bolsa natural</h3>
+              <p class="pol-product-card__desc">
+                Empaque, agrupación y protección de textiles y artículos voluminosos. Su acabado natural permite identificar el contenido en lavanderías, hoteles y almacenes.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD virgen 100%, acabado natural</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Medidas</dt>
+                  <dd>60×90 cm · 75×90 cm · 90×120 cm</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Presentación</dt>
+                  <dd>25 kg por bulto</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Bolsa natural" data-quote-specs="Medida requerida (60x90, 75x90 o 90x120), bulto 25 kg">
+                  Solicitar cotización
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="pol-product-card pol-reveal" data-product-sku="ROL-TUB-50" data-product-category="pelicula-industrial" data-product-variants="75-300 cm (abre 150-600 cm)">
+            <div class="pol-product-card__media">
+              <span class="pol-product-card__tag">Construcción e Industria</span>
+              <svg viewBox="0 0 220 180" width="200" height="164" role="img" aria-label="Diagrama referencial de rollo tubular abierto por un lado">
+                <ellipse cx="74" cy="90" rx="22" ry="52" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+                <path d="M74 38 H164 A22 52 0 0 1 164 142 H74" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                <ellipse cx="74" cy="90" rx="9" ry="20" fill="#cbd5e1"/>
+                <path d="M164 38 L194 24 V156 L164 142" fill="rgba(33,150,243,0.18)" stroke="#2196f3" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <text x="122" y="95" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="11" font-weight="700">~50 KG</text>
+              </svg>
+              <span class="pol-product-card__placeholder-note">Imagen técnica referencial</span>
+            </div>
+            <div class="pol-product-card__body">
+              <h3 class="pol-product-card__title">Rollo tubular</h3>
+              <p class="pol-product-card__desc">
+                Película plástica abierta por 1 lado para barrera de humedad en cimientos y pisos, cobertura en obra o pintura, barreras de privacidad, jardinería y fleteras.
+              </p>
+              <dl class="pol-product-specs">
+                <div class="pol-product-specs__row">
+                  <dt>Material</dt>
+                  <dd>PEBD 100% reciclado o virgen (negro o transparente)</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Anchos</dt>
+                  <dd>Desde 75 cm (abre a 150 cm) hasta 300 cm (abre a 600 cm)</dd>
+                </div>
+                <div class="pol-product-specs__row">
+                  <dt>Peso aprox.</dt>
+                  <dd>50 kg por rollo</dd>
+                </div>
+              </dl>
+              <div class="pol-product-card__actions" data-slot="catalog-actions">
+                <button class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" type="button" data-quote-product="Rollo tubular" data-quote-specs="Ancho requerido (75 a 300 cm), negro o transparente, reciclado o virgen">
+                  Solicitar cotización
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="pol-catalog-note">
+          <strong>Nota técnica y editorial:</strong> Los productos con diagrama referencial incorporarán fotografía real de planta en la Fase 2. *Las especificaciones ambientales y aditivos oxo-biodegradables se validan con ficha técnica certificada previa a publicación final.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 · Sustentabilidad y Energía Limpia (Pattern: patterns/sustainability-cover.php)
+         ==================================================================== -->
+    <section id="sustentabilidad" class="wp-block-group is-layout-constrained pol-section pol-section--surface" aria-labelledby="sustainability-title">
+      <div class="alignwide">
+        <div class="wp-block-cover pol-cover-solar pol-reveal">
+          <img class="pol-cover-solar__img" data-parallax src="assets/images/planta-paneles-solares.jpg" alt="Planta industrial de Polietisur equipada con arreglo fotovoltaico de paneles solares" width="1080" height="910" loading="lazy">
+          <div class="pol-cover-solar__scrim">
+            <div class="pol-cover-solar__content">
+              <span class="pol-eyebrow pol-eyebrow--dark">Sustentabilidad y economía circular</span>
+              <h2 id="sustainability-title">Producción con una visión responsable</h2>
+              <p>
+                Aprovechamos residuos plásticos como materia prima para elaborar productos de utilidad industrial y comercial, e impulsamos nuestras operaciones con energías limpias para reducir el impacto ambiental.
+              </p>
+              <ul style="margin: 0; padding-inline-start: 1.25rem; color: #cbd5e1; display: grid; gap: 0.45rem; font-size: var(--wp--preset--font-size--small);">
+                <li>Aprovechamiento de residuos plásticos en la fabricación de materia prima y productos.</li>
+                <li>Uso de energías limpias en la operación productiva desde Yucatán.</li>
+                <li>Mejora continua de procesos y aprovechamiento eficiente de recursos.</li>
+                <li>Promoción de la economía circular reincorporando materiales a nuevos ciclos productivos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pol-cycle-grid" aria-label="Recorrido de economía circular">
+          <article class="pol-cycle-card pol-reveal">
+            <span class="pol-cycle-card__step">01</span>
+            <h3>Residuo plástico</h3>
+            <p>Acopio y selección controlada de polietileno aprovechable para su recuperación industrial.</p>
+          </article>
+          <article class="pol-cycle-card pol-reveal">
+            <span class="pol-cycle-card__step">02</span>
+            <h3>Recuperación y proceso</h3>
+            <p>Acondicionamiento y transformación de materiales con respaldo de energía solar en planta.</p>
+          </article>
+          <article class="pol-cycle-card pol-reveal">
+            <span class="pol-cycle-card__step">03</span>
+            <h3>Materia prima</h3>
+            <p>Conversión en polietileno de baja densidad reciclado listo para líneas de extrusión.</p>
+          </article>
+          <article class="pol-cycle-card pol-reveal">
+            <span class="pol-cycle-card__step">04</span>
+            <h3>Producto funcional</h3>
+            <p>Bolsas, Súper Rollito y películas tubulares listas para operación comercial e industrial.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 · Procesos y Calidad (Pattern: patterns/processes-timeline.php)
+         ==================================================================== -->
+    <section id="procesos" class="wp-block-group is-layout-constrained pol-section" aria-labelledby="processes-title">
+      <div class="alignwide">
+        <div class="pol-section-head">
+          <span class="pol-eyebrow pol-eyebrow--blue">De la materia prima al producto</span>
+          <h2 id="processes-title">Procesos y calidad</h2>
+          <p>
+            Cada etapa de fabricación responde a las especificaciones acordadas con el cliente en medidas, calibre, presentación y condiciones de entrega.
+          </p>
+        </div>
+
+        <ol class="pol-process-list">
+          <li class="pol-process-item pol-reveal">
+            <span class="pol-process-item__num">01</span>
+            <h3>Recepción y selección</h3>
+            <p>Revisión cuidadosa de los materiales reciclados y vírgenes que ingresan al proceso.</p>
+          </li>
+          <li class="pol-process-item pol-reveal">
+            <span class="pol-process-item__num">02</span>
+            <h3>Preparación y transformación</h3>
+            <p>Acondicionamiento del material para su aprovechamiento eficiente en línea.</p>
+          </li>
+          <li class="pol-process-item pol-reveal">
+            <span class="pol-process-item__num">03</span>
+            <h3>Fabricación</h3>
+            <p>Elaboración de bolsas, rollos con sello estrella y películas plásticas según especificación.</p>
+          </li>
+          <li class="pol-process-item pol-reveal">
+            <span class="pol-process-item__num">04</span>
+            <h3>Revisión del producto</h3>
+            <p>Verificación de medidas, sellado y consistencia definidas para cada orden.</p>
+          </li>
+          <li class="pol-process-item pol-reveal">
+            <span class="pol-process-item__num">05</span>
+            <h3>Empaque y despacho</h3>
+            <p>Preparación en bultos de 25 kg, bultos de 20 rollos o rollos de 50 kg para entrega.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 · Sectores que Atendemos (Pattern: patterns/sectors-grid.php)
+         ==================================================================== -->
+    <section id="sectores" class="wp-block-group is-layout-constrained pol-section pol-section--surface-alt" aria-labelledby="sectors-title">
+      <div class="alignwide">
+        <div class="pol-section-head">
+          <span class="pol-eyebrow">Aplicaciones B2B</span>
+          <h2 id="sectors-title">Sectores que atendemos</h2>
+          <p>
+            Nuestras bolsas y películas plásticas se adaptan a distintas actividades comerciales, turísticas e industriales de acuerdo con las especificaciones requeridas.
+          </p>
+        </div>
+
+        <div class="pol-sector-grid">
+          <article class="pol-sector-card pol-reveal">
+            <div class="pol-sector-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+              </svg>
+            </div>
+            <h3>Hotelería y servicios</h3>
+            <p>Opciones doradas, naturales y en rollo sello estrella para limpieza, habitaciones, lavanderías y manejo de residuos.</p>
+          </article>
+
+          <article class="pol-sector-card pol-reveal">
+            <div class="pol-sector-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+              </svg>
+            </div>
+            <h3>Comercios y empresas</h3>
+            <p>Productos confiables para operaciones cotidianas de almacenamiento, agrupación, protección y manejo de materiales.</p>
+          </article>
+
+          <article class="pol-sector-card pol-reveal">
+            <div class="pol-sector-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              </svg>
+            </div>
+            <h3>Industria y construcción</h3>
+            <p>Película en rollo tubular de 75 hasta 300 cm (abre hasta 600 cm) para barrera de humedad, cobertura y operación industrial.</p>
+          </article>
+
+          <article class="pol-sector-card pol-reveal">
+            <div class="pol-sector-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <h3>Distribuidores y mayoristas</h3>
+            <p>Abastecimiento directo de fábrica en bultos de 25 kg y cajas/bultos de 20 rollos Súper Rollito listos para comercialización.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 · Nosotros (Pattern: patterns/about-values.php)
+         ==================================================================== -->
+    <section id="nosotros" class="wp-block-group is-layout-constrained pol-section pol-section--surface" aria-labelledby="about-title">
+      <div class="alignwide">
+        <div class="pol-section-head">
+          <span class="pol-eyebrow">Quiénes somos</span>
+          <h2 id="about-title">Respaldo industrial en Yucatán</h2>
+          <p>
+            Somos una empresa mexicana ubicada en Yucatán, dedicada a la fabricación de bolsas, películas plásticas y empaques flexibles. Integramos el aprovechamiento de residuos plásticos para transformarlos en materia prima y productos de utilidad con visión de mejora continua.
+          </p>
+        </div>
+
+        <div class="pol-about-cards">
+          <article class="pol-about-box pol-reveal">
+            <h3>Misión</h3>
+            <p>
+              Ser una empresa líder en el reciclaje de residuos plásticos para su transformación en materia prima de alta calidad y en la fabricación de bolsas, películas plásticas y empaques flexibles.
+            </p>
+          </article>
+          <article class="pol-about-box pol-reveal">
+            <h3>Visión</h3>
+            <p>
+              Trascender hacia mercados de mayor valor en la fabricación de productos paletizados y empaques flexibles, respaldados por el mejor capital humano e impulsando la economía circular y la sustentabilidad ambiental.
+            </p>
+          </article>
+        </div>
+
+        <div class="pol-values-grid" aria-label="Nuestros valores">
+          <div class="pol-value-card">
+            <strong>Honestidad</strong>
+            <span>Actuamos con transparencia y congruencia.</span>
+          </div>
+          <div class="pol-value-card">
+            <strong>Respeto</strong>
+            <span>Valoramos a las personas, las ideas y el entorno.</span>
+          </div>
+          <div class="pol-value-card">
+            <strong>Trabajo en equipo</strong>
+            <span>Colaboramos para alcanzar objetivos comunes.</span>
+          </div>
+          <div class="pol-value-card">
+            <strong>Lealtad</strong>
+            <span>Construimos relaciones de confianza y compromiso.</span>
+          </div>
+          <div class="pol-value-card">
+            <strong>Responsabilidad</strong>
+            <span>Asumimos las consecuencias de nuestras decisiones y actividades.</span>
+          </div>
+          <div class="pol-value-card">
+            <strong>Pasión</strong>
+            <span>Trabajamos con dedicación para mejorar lo que hacemos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 · Contacto y Cotización (Pattern: patterns/contact-quote.php)
+         ==================================================================== -->
+    <section id="contacto" class="wp-block-group is-layout-constrained pol-section" aria-labelledby="contact-title">
+      <div class="alignwide">
+        <div class="pol-section-head">
+          <span class="pol-eyebrow">Atención comercial</span>
+          <h2 id="contact-title">¿Buscas un proveedor de bolsas o películas plásticas?</h2>
+          <p>
+            Estamos listos para conocer las necesidades de tu empresa. Compártenos medidas, calibre aproximado, presentación y cantidades para cotizar con precisión.
+          </p>
+        </div>
+
+        <div class="pol-contact-grid">
+          <aside class="pol-contact-panel">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-block-end: 0.4rem;">Datos comerciales de Polietisur</h3>
+              <p style="font-size: var(--wp--preset--font-size--small); color: var(--pol-ink-muted);">
+                Los campos marcados como pendientes se actualizarán con los datos oficiales autorizados antes de pasar a WordPress.
+              </p>
+            </div>
+
+            <dl class="pol-contact-list">
+              <div class="pol-contact-list__item">
+                <dt>Empresa</dt>
+                <dd>Polietisur</dd>
+              </div>
+              <div class="pol-contact-list__item">
+                <dt>Ubicación</dt>
+                <dd>Yucatán, México <span class="pol-tbd">Domicilio completo por confirmar</span></dd>
+              </div>
+              <div class="pol-contact-list__item">
+                <dt>Teléfono / WhatsApp</dt>
+                <dd><span class="pol-tbd">Número por confirmar</span></dd>
+              </div>
+              <div class="pol-contact-list__item">
+                <dt>Correo de ventas</dt>
+                <dd><span class="pol-tbd">Correo por confirmar</span></dd>
+              </div>
+              <div class="pol-contact-list__item">
+                <dt>Horario de atención</dt>
+                <dd><span class="pol-tbd">Días y horarios por confirmar</span></dd>
+              </div>
+              <div class="pol-contact-list__item">
+                <dt>Canal oficial Súper Rollito</dt>
+                <dd>
+                  <a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer" style="color: var(--pol-secondary-hover);">
+                    Facebook · Bolsas de Basura Súper Rollito ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+
+          <form id="quote-form" class="pol-quote-form" novalidate>
+            <div class="pol-form-grid">
+              <div class="pol-field">
+                <label for="quote-name">Nombre y empresa *</label>
+                <input id="quote-name" name="name" type="text" autocomplete="organization" required placeholder="Ej. Laura Méndez — Hotel Costa Sur">
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-contact">Correo electrónico y teléfono *</label>
+                <input id="quote-contact" name="contact" type="text" autocomplete="email" required placeholder="compras@empresa.com / 999...">
+              </div>
+
+              <div class="pol-field pol-field--full">
+                <label for="quote-product">Producto de interés *</label>
+                <select id="quote-product" name="product" required>
+                  <option value="">Selecciona una línea de producto</option>
+                  <option value="Bolsa para basura en rollo sello estrella (Súper Rollito Negro)">Bolsa para basura en rollo sello estrella (Súper Rollito Negro)</option>
+                  <option value="Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)">Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)</option>
+                  <option value="Bolsa para basura reciclada">Bolsa para basura reciclada (bulto 25 kg)</option>
+                  <option value="Bolsa dorada">Bolsa dorada (bulto 25 kg)</option>
+                  <option value="Bolsa natural">Bolsa natural virgen (bulto 25 kg)</option>
+                  <option value="Rollo tubular">Rollo tubular (75 a 300 cm, ~50 kg)</option>
+                  <option value="Otro / Desarrollo especial">Otro / Desarrollo especial</option>
+                </select>
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-specs">Medidas y especificaciones requeridas</label>
+                <input id="quote-specs" name="specs" type="text" placeholder="Ej. 90x120, color dorado o calibre especial">
+              </div>
+
+              <div class="pol-field">
+                <label for="quote-qty">Cantidad estimada y frecuencia</label>
+                <input id="quote-qty" name="quantity" type="text" placeholder="Ej. 20 bultos mensuales">
+              </div>
+
+              <div class="pol-field pol-field--full">
+                <label for="quote-city">Ciudad o estado de entrega</label>
+                <input id="quote-city" name="city" type="text" autocomplete="address-level1" placeholder="Ej. Mérida, Yucatán / Cancún, Q. Roo">
+              </div>
+
+              <div class="pol-field pol-field--full">
+                <label for="quote-notes">Mensaje adicional o requerimiento técnico</label>
+                <textarea id="quote-notes" name="notes" rows="3" placeholder="Indica aplicación, si requieres ficha técnica o especificaciones particulares de entrega."></textarea>
+              </div>
+
+              <div class="pol-field pol-field--full">
+                <div class="wp-block-buttons">
+                  <div class="wp-block-button wp-block-button--primary">
+                    <button class="wp-block-button__link" type="submit">Enviar solicitud de cotización</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="quote-status" class="pol-form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- ======================================================================
+       Footer (Template Part: parts/footer.html)
+       ====================================================================== -->
+  <footer class="pol-footer">
+    <div class="wp-block-group is-layout-constrained">
+      <div class="alignwide pol-footer__grid">
+        <div>
+          <div class="pol-footer__logo-plate">
+            <img src="assets/images/logo-polietisur.png" alt="Polietisur" width="150" height="36">
+          </div>
+          <p style="font-size: var(--wp--preset--font-size--small); max-inline-size: 24rem;">
+            Fabricación mexicana de bolsas, películas plásticas y empaques flexibles desde Yucatán, con aprovechamiento de materiales reciclados y energía limpia.
+          </p>
+        </div>
+
+        <div>
+          <h3>Navegación</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="#productos">Catálogo de productos</a></li>
+            <li><a href="super-rollito.html">Súper Rollito (Producto estrella)</a></li>
+            <li><a href="#sustentabilidad">Sustentabilidad</a></li>
+            <li><a href="#procesos">Procesos y calidad</a></li>
+            <li><a href="#sectores">Sectores que atendemos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Atención y canales</h3>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Solicitar cotización</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer">Facebook Súper Rollito ↗</a></li>
+            <li>Teléfono / WhatsApp: [Por confirmar]</li>
+            <li>Correo de ventas: [Por confirmar]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alignwide pol-footer__bottom">
+        <span>Polietisur · Prototipo HTML Fase 1 (arquitectura compatible con WordPress Gutenberg)</span>
+        <span>Yucatán, México</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

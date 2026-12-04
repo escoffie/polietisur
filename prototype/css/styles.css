@@ -1,0 +1,1475 @@
+/* ==========================================================================
+   Polietisur — Gutenberg-First Prototype Stylesheet
+   ==========================================================================
+   Uses WordPress FSE block class semantics (.wp-block-group, .wp-block-columns,
+   .wp-block-cover, .wp-block-media-text, .wp-block-buttons) paired with thin
+   component modifiers (.pol-*) for clean 1:1 migration into WordPress.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--wp--preset--font-family--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--pol-ink);
+  background-color: var(--pol-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--wp--preset--font-family--display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+  margin-block: 0;
+}
+
+p {
+  margin-block: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pol-secondary);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--wp--preset--spacing--30);
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--pol-radius-sm);
+  background: var(--pol-ink);
+  color: var(--wp--preset--color--base);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: var(--wp--preset--spacing--30);
+}
+
+/* ==========================================================================
+   Gutenberg Layout Primitives
+   ========================================================================== */
+
+.is-layout-constrained > * {
+  max-inline-size: var(--wp--style--global--content-size);
+  margin-inline: auto;
+}
+
+.is-layout-constrained > .alignwide {
+  max-inline-size: var(--wp--style--global--wide-size);
+  margin-inline: auto;
+}
+
+.wp-block-group {
+  padding-inline: var(--wp--preset--spacing--40);
+}
+
+.pol-section {
+  padding-block: var(--wp--preset--spacing--70);
+}
+
+.pol-section--compact {
+  padding-block: var(--wp--preset--spacing--50);
+}
+
+.pol-section--surface {
+  background-color: var(--pol-surface);
+}
+
+.pol-section--surface-alt {
+  background-color: var(--pol-surface-alt);
+}
+
+.pol-section--dark {
+  background-color: var(--pol-surface-dark);
+  color: var(--wp--preset--color--ink-on-dark);
+}
+
+.wp-block-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--50);
+  align-items: center;
+}
+
+.wp-block-columns--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wp-block-columns--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wp-block-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--30);
+  align-items: center;
+}
+
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--pol-transition), background-color var(--pol-transition), border-color var(--pol-transition), box-shadow var(--pol-transition);
+}
+
+.wp-block-button__link:hover {
+  transform: translateY(-2px);
+}
+
+.wp-block-button--primary .wp-block-button__link {
+  background-color: var(--pol-primary);
+  color: var(--wp--preset--color--base);
+  box-shadow: 0 8px 20px rgba(46, 155, 67, 0.25);
+}
+
+.wp-block-button--primary .wp-block-button__link:hover {
+  background-color: var(--pol-primary-hover);
+}
+
+.wp-block-button--secondary .wp-block-button__link {
+  background-color: var(--wp--preset--color--base);
+  color: var(--pol-ink);
+  border-color: var(--pol-border);
+}
+
+.wp-block-button--secondary .wp-block-button__link:hover {
+  border-color: var(--pol-ink);
+}
+
+.wp-block-button--dark .wp-block-button__link {
+  background-color: var(--pol-ink);
+  color: var(--wp--preset--color--base);
+}
+
+.wp-block-button--rollito .wp-block-button__link {
+  background-color: var(--wp--preset--color--rollito-yellow);
+  color: #111827;
+  box-shadow: 0 10px 24px rgba(255, 212, 0, 0.28);
+}
+
+.wp-block-button--rollito .wp-block-button__link:hover {
+  background-color: #eab308;
+}
+
+.wp-block-button--outline-light .wp-block-button__link {
+  background-color: transparent;
+  color: var(--wp--preset--color--base);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.wp-block-button--outline-light .wp-block-button__link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--wp--preset--color--base);
+}
+
+.wp-block-button--whatsapp .wp-block-button__link {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.wp-block-button--whatsapp .wp-block-button__link:hover {
+  background-color: #166534;
+}
+
+/* ==========================================================================
+   Typography Helpers & Section Headers
+   ========================================================================== */
+
+.pol-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pol-primary-hover);
+  background-color: var(--pol-surface-alt);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.pol-eyebrow--dark {
+  background-color: rgba(255, 212, 0, 0.14);
+  color: var(--wp--preset--color--rollito-yellow);
+}
+
+.pol-eyebrow--blue {
+  background-color: rgba(33, 150, 243, 0.12);
+  color: var(--pol-secondary-hover);
+}
+
+.pol-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  max-inline-size: 46rem;
+  margin-block-end: var(--wp--preset--spacing--50);
+}
+
+.pol-section-head h2 {
+  font-size: var(--wp--preset--font-size--x-large);
+}
+
+.pol-section-head p {
+  font-size: var(--wp--preset--font-size--large);
+  color: var(--pol-ink-muted);
+}
+
+.pol-section--dark .pol-section-head p {
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Header & Navigation (Light surface for dark Polietisur logo contrast)
+   ========================================================================== */
+
+.pol-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 200;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--pol-border);
+}
+
+.pol-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--40);
+  min-block-size: 4.75rem;
+  padding-block: 0.5rem;
+}
+
+.pol-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.pol-brand__logo {
+  inline-size: auto;
+  block-size: 2.75rem;
+  object-fit: contain;
+}
+
+.pol-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pol-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pol-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  color: var(--pol-ink);
+  text-decoration: none;
+  transition: background-color var(--pol-transition), color var(--pol-transition);
+}
+
+.pol-nav__link:hover,
+.pol-nav__link[aria-current="page"] {
+  background-color: var(--pol-surface);
+  color: var(--pol-primary-hover);
+}
+
+.pol-nav__link--rollito {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.pol-nav__link--rollito:hover,
+.pol-nav__link--rollito[aria-current="page"] {
+  background-color: var(--wp--preset--color--rollito-yellow);
+  color: #111827;
+}
+
+.pol-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--pol-border);
+  border-radius: var(--pol-radius-sm);
+  background: var(--wp--preset--color--base);
+  color: var(--pol-ink);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Hero — Editorial Asymmetry + Solar Array Reality
+   ========================================================================== */
+
+.pol-hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  background:
+    radial-gradient(circle at 88% 15%, rgba(33, 150, 243, 0.11), transparent 44%),
+    radial-gradient(circle at 12% 85%, rgba(46, 155, 67, 0.09), transparent 40%),
+    var(--pol-bg);
+}
+
+.pol-hero__grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.pol-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-hero__title {
+  font-size: var(--wp--preset--font-size--xx-large);
+  color: var(--pol-ink);
+}
+
+.pol-hero__title span {
+  color: var(--pol-primary);
+}
+
+.pol-hero__lead {
+  font-size: var(--wp--preset--font-size--large);
+  color: var(--pol-ink-muted);
+  max-inline-size: 38rem;
+}
+
+.pol-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  padding-block-start: var(--wp--preset--spacing--30);
+  border-block-start: 1px solid var(--pol-border);
+}
+
+.pol-hero__fact strong {
+  display: block;
+  font-family: var(--wp--preset--font-family--display);
+  font-size: 1.125rem;
+  color: var(--pol-ink);
+}
+
+.pol-hero__fact span {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+.pol-hero__visual {
+  position: relative;
+}
+
+.pol-hero__media-frame {
+  position: relative;
+  border-radius: var(--pol-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--pol-shadow-lg);
+  aspect-ratio: 6 / 5;
+  background-color: var(--pol-surface-dark);
+}
+
+.pol-hero__media-frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.pol-hero__caption {
+  position: absolute;
+  inset-block-end: var(--wp--preset--spacing--30);
+  inset-inline-start: var(--wp--preset--spacing--30);
+  inset-inline-end: var(--wp--preset--spacing--30);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--pol-radius-md);
+  background: rgba(11, 22, 35, 0.86);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.pol-hero__caption strong {
+  display: block;
+  color: var(--wp--preset--color--rollito-yellow);
+  font-size: var(--wp--preset--font-size--x-small);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-block-end: 0.15rem;
+}
+
+.pol-hero__rollito-chip {
+  position: absolute;
+  inset-block-start: -1.15rem;
+  inset-inline-end: -0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.65rem;
+  border-radius: var(--pol-radius-md);
+  background: var(--wp--preset--color--base);
+  border: 2px solid var(--wp--preset--color--rollito-yellow);
+  box-shadow: var(--pol-shadow-md);
+  text-decoration: none;
+  max-inline-size: 15.5rem;
+}
+
+.pol-hero__rollito-chip img {
+  inline-size: 3.1rem;
+  block-size: 3.1rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pol-hero__rollito-chip span {
+  font-size: var(--wp--preset--font-size--x-small);
+  line-height: 1.3;
+  color: var(--pol-ink-muted);
+}
+
+.pol-hero__rollito-chip strong {
+  display: block;
+  color: var(--pol-ink);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+/* ==========================================================================
+   Súper Rollito Spotlight Band (Home + Landing Shared Styling)
+   ========================================================================== */
+
+.pol-rollito-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(14, 165, 233, 0.18), transparent 48%),
+    radial-gradient(circle at 20% 80%, rgba(255, 212, 0, 0.14), transparent 45%),
+    linear-gradient(135deg, #0b1623 0%, #10243a 100%);
+  color: var(--wp--preset--color--ink-on-dark);
+}
+
+.pol-rollito-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.pol-rollito-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--wp--preset--spacing--30);
+  margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.pol-rollito-brand-lockup__badge {
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  padding: 0.35rem;
+  border-radius: var(--pol-radius-md);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-md);
+  flex-shrink: 0;
+}
+
+.pol-rollito-brand-lockup__badge img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.pol-rollito-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-rollito-copy h2,
+.pol-rollito-copy h1 {
+  font-size: var(--wp--preset--font-size--x-large);
+  color: #ffffff;
+}
+
+.pol-rollito-copy--hero h1 {
+  font-size: var(--wp--preset--font-size--xx-large);
+}
+
+.pol-rollito-copy p {
+  color: #cbd5e1;
+  font-size: var(--wp--preset--font-size--medium);
+}
+
+.pol-rollito-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pol-rollito-highlights li {
+  padding: 0.9rem 1rem;
+  border-radius: var(--pol-radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.pol-rollito-highlights strong {
+  display: block;
+  color: var(--wp--preset--color--rollito-yellow);
+  margin-block-end: 0.2rem;
+}
+
+.pol-rollito-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-lg);
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  color: var(--pol-ink);
+  box-shadow: var(--pol-shadow-lg);
+}
+
+.pol-rollito-stage__img {
+  max-inline-size: 24rem;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.pol-rollito-stage__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: var(--wp--preset--spacing--30);
+}
+
+.pol-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.pol-spec-pill--blue {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+/* ==========================================================================
+   Product Catalog Grid & Extensible Card Action Slot
+   ========================================================================== */
+
+.pol-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--30);
+  margin-block-end: var(--wp--preset--spacing--50);
+}
+
+.pol-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pol-filter-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  color: var(--pol-ink);
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--pol-transition), border-color var(--pol-transition), color var(--pol-transition);
+}
+
+.pol-filter-btn:hover {
+  border-color: var(--pol-primary);
+}
+
+.pol-filter-btn[aria-pressed="true"] {
+  background-color: var(--pol-ink);
+  border-color: var(--pol-ink);
+  color: var(--wp--preset--color--base);
+}
+
+.pol-filter-count {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+  font-weight: 600;
+}
+
+.pol-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pol-border);
+  border-radius: var(--pol-radius-md);
+  background-color: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-sm);
+  overflow: hidden;
+  transition: transform var(--pol-transition), box-shadow var(--pol-transition), border-color var(--pol-transition);
+}
+
+.pol-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pol-shadow-md);
+  border-color: var(--pol-primary);
+}
+
+.pol-product-card[hidden] {
+  display: none;
+}
+
+.pol-product-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--wp--preset--spacing--40);
+  background: linear-gradient(180deg, #f8fafc 0%, #eef4f1 100%);
+  aspect-ratio: 4 / 3;
+  border-block-end: 1px solid var(--pol-border);
+}
+
+.pol-product-card__media img,
+.pol-product-card__media svg {
+  max-block-size: 13.5rem;
+  inline-size: auto;
+  object-fit: contain;
+}
+
+.pol-product-card__tag {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-start: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  background-color: var(--wp--preset--color--base);
+  color: var(--pol-ink);
+  border: 1px solid var(--pol-border);
+}
+
+.pol-product-card__tag--rollito {
+  background-color: var(--wp--preset--color--rollito-yellow);
+  border-color: #eab308;
+  color: #111827;
+}
+
+.pol-product-card__placeholder-note {
+  position: absolute;
+  inset-block-end: 0.65rem;
+  inset-inline-end: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--pol-ink-muted);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.pol-product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: var(--wp--preset--spacing--40);
+  flex: 1;
+}
+
+.pol-product-card__title {
+  font-size: 1.15rem;
+  color: var(--pol-ink);
+}
+
+.pol-product-card__desc {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+.pol-product-specs {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--pol-border);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.pol-product-specs__row {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  gap: 0.5rem;
+}
+
+.pol-product-specs__row dt {
+  font-weight: 700;
+  color: var(--pol-ink);
+}
+
+.pol-product-specs__row dd {
+  margin: 0;
+  color: var(--pol-ink-muted);
+}
+
+/* Isolated CTA slot ready to evolve into quote-cart / commerce actions */
+.pol-product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+}
+
+.pol-product-card__actions .wp-block-button__link {
+  flex: 1 1 auto;
+  padding: 0.65rem 1rem;
+  font-size: var(--wp--preset--font-size--x-small);
+}
+
+.pol-catalog-note {
+  margin-block-start: var(--wp--preset--spacing--50);
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  background: var(--pol-surface);
+  border-inline-start: 4px solid var(--pol-secondary);
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+/* ==========================================================================
+   Sustainability Cover Banner (Parallax + Horizontal Gradient)
+   ========================================================================== */
+
+.wp-block-cover.pol-cover-solar {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pol-radius-lg);
+  min-block-size: 27rem;
+  display: flex;
+  align-items: center;
+  background-color: var(--pol-surface-dark);
+  color: #ffffff;
+}
+
+.pol-cover-solar__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.14);
+  will-change: transform;
+}
+
+.pol-cover-solar__scrim {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  min-block-size: 27rem;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3.75rem);
+  background: linear-gradient(
+    90deg,
+    rgba(11, 22, 35, 0.94) 0%,
+    rgba(11, 22, 35, 0.84) 55%,
+    rgba(11, 22, 35, 0.32) 100%
+  );
+}
+
+.pol-cover-solar__content {
+  max-inline-size: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+}
+
+.pol-cover-solar__content h2 {
+  font-size: var(--wp--preset--font-size--x-large);
+  color: #ffffff;
+}
+
+.pol-cover-solar__content p {
+  color: #e2e8f0;
+}
+
+.pol-cycle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.pol-cycle-card {
+  position: relative;
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+}
+
+.pol-cycle-card__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 999px;
+  background: var(--pol-surface-alt);
+  color: var(--pol-primary-hover);
+  font-weight: 800;
+  font-size: var(--wp--preset--font-size--small);
+  margin-block-end: 0.75rem;
+}
+
+.pol-cycle-card h3 {
+  font-size: 1.05rem;
+  margin-block-end: 0.4rem;
+}
+
+.pol-cycle-card p {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+/* ==========================================================================
+   Processes, Sectors & Values Cards
+   ========================================================================== */
+
+.pol-process-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pol-process-item {
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  background: var(--wp--preset--color--base);
+  border: 1px solid var(--pol-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pol-process-item__num {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--pol-secondary);
+}
+
+.pol-process-item h3 {
+  font-size: 1rem;
+}
+
+.pol-process-item p {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+.pol-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-sector-card {
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-sm);
+  transition: transform var(--pol-transition), border-color var(--pol-transition), box-shadow var(--pol-transition);
+}
+
+.pol-sector-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pol-secondary);
+  box-shadow: var(--pol-shadow-md);
+}
+
+.pol-sector-card__icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--pol-radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--pol-surface-alt);
+  color: var(--pol-primary-hover);
+  margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.pol-sector-card h3 {
+  font-size: 1.1rem;
+  margin-block-end: 0.5rem;
+}
+
+.pol-sector-card p {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+.pol-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.pol-value-card {
+  padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-sm);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+}
+
+.pol-value-card strong {
+  display: block;
+  color: var(--pol-ink);
+  margin-block-end: 0.25rem;
+}
+
+.pol-value-card span {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+.pol-about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--40);
+  margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.pol-about-box {
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  background: var(--wp--preset--color--base);
+  border: 1px solid var(--pol-border);
+}
+
+.pol-about-box h3 {
+  font-size: 1.15rem;
+  margin-block-end: 0.5rem;
+  color: var(--pol-primary-hover);
+}
+
+.pol-about-box p {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
+/* ==========================================================================
+   Contact & Quote Request Form
+   ========================================================================== */
+
+.pol-contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--wp--preset--spacing--50);
+  align-items: start;
+}
+
+.pol-contact-panel {
+  padding: var(--wp--preset--spacing--50);
+  border-radius: var(--pol-radius-lg);
+  background: var(--pol-surface);
+  border: 1px solid var(--pol-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-contact-list {
+  display: grid;
+  gap: var(--wp--preset--spacing--30);
+  margin: 0;
+}
+
+.pol-contact-list__item dt {
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pol-ink-muted);
+}
+
+.pol-contact-list__item dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  color: var(--pol-ink);
+}
+
+.pol-tbd {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+}
+
+.pol-quote-form {
+  padding: var(--wp--preset--spacing--50);
+  border-radius: var(--pol-radius-lg);
+  background: var(--wp--preset--color--base);
+  border: 1px solid var(--pol-border);
+  box-shadow: var(--pol-shadow-md);
+  transition: box-shadow var(--pol-transition), border-color var(--pol-transition);
+}
+
+.pol-quote-form.is-highlighted {
+  border-color: var(--pol-primary);
+  box-shadow: 0 0 0 4px rgba(46, 155, 67, 0.16), var(--pol-shadow-md);
+}
+
+.pol-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+}
+
+.pol-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pol-field--full {
+  grid-column: 1 / -1;
+}
+
+.pol-field label {
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+  color: var(--pol-ink);
+}
+
+.pol-field input,
+.pol-field select,
+.pol-field textarea {
+  font: inherit;
+  font-size: var(--wp--preset--font-size--small);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--pol-radius-sm);
+  border: 1px solid var(--pol-border);
+  background-color: var(--wp--preset--color--base);
+  color: var(--pol-ink);
+  inline-size: 100%;
+}
+
+.pol-field input:focus,
+.pol-field select:focus,
+.pol-field textarea:focus {
+  border-color: var(--pol-secondary);
+  outline: 2px solid rgba(33, 150, 243, 0.25);
+}
+
+.pol-form-status {
+  margin-block-start: var(--wp--preset--spacing--30);
+  padding: 1rem 1.15rem;
+  border-radius: var(--pol-radius-sm);
+  background: var(--pol-surface-alt);
+  border: 1px solid var(--pol-primary);
+  color: var(--pol-ink);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+/* ==========================================================================
+   Súper Rollito Dedicated Landing Styles
+   ========================================================================== */
+
+.pol-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--wp--preset--font-size--small);
+  color: #94a3b8;
+  margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.pol-breadcrumb a {
+  color: #e2e8f0;
+  text-decoration: none;
+}
+
+.pol-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.pol-size-switcher {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 0.25rem;
+}
+
+.pol-size-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--pol-transition), color var(--pol-transition);
+}
+
+.pol-size-btn[aria-pressed="true"] {
+  background: var(--wp--preset--color--rollito-yellow);
+  color: #111827;
+}
+
+.pol-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--50);
+}
+
+.pol-variant-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--pol-radius-lg);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-md);
+  overflow: hidden;
+}
+
+.pol-variant-card__media {
+  display: grid;
+  place-items: center;
+  padding: var(--wp--preset--spacing--50);
+  background: radial-gradient(circle, #ffffff 0%, #eef2f6 100%);
+  border-block-end: 1px solid var(--pol-border);
+}
+
+.pol-variant-card__media img {
+  max-block-size: 18rem;
+  object-fit: contain;
+}
+
+.pol-variant-card__body {
+  padding: var(--wp--preset--spacing--50);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  flex: 1;
+}
+
+.pol-fb-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--40);
+  padding: var(--wp--preset--spacing--50);
+  border-radius: var(--pol-radius-lg);
+  background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+  border: 1px solid var(--pol-border);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.pol-footer {
+  background-color: var(--pol-surface-dark);
+  color: #cbd5e1;
+  padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+}
+
+.pol-footer__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: var(--wp--preset--spacing--50);
+  padding-block-end: var(--wp--preset--spacing--50);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pol-footer__logo-plate {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: var(--pol-radius-sm);
+  background-color: var(--wp--preset--color--base);
+  margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.pol-footer__logo-plate img {
+  block-size: 2.25rem;
+  inline-size: auto;
+}
+
+.pol-footer h3 {
+  font-size: var(--wp--preset--font-size--small);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin-block-end: var(--wp--preset--spacing--30);
+}
+
+.pol-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.pol-footer a {
+  text-decoration: none;
+  color: #cbd5e1;
+}
+
+.pol-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.pol-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--30);
+  padding-block-start: var(--wp--preset--spacing--40);
+  font-size: var(--wp--preset--font-size--x-small);
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   Scroll Reveal & Reduced Motion
+   ========================================================================== */
+
+.pol-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.pol-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pol-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pol-cover-solar__img {
+    transform: none;
+  }
+
+  .wp-block-button__link:hover,
+  .pol-product-card:hover,
+  .pol-sector-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .pol-hero__grid,
+  .pol-rollito-grid,
+  .pol-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pol-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pol-process-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pol-sector-grid,
+  .pol-cycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pol-hero__rollito-chip {
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .pol-nav-toggle {
+    display: inline-flex;
+  }
+
+  .pol-nav {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--wp--preset--spacing--40);
+    background-color: var(--wp--preset--color--base);
+    border-block-end: 1px solid var(--pol-border);
+    box-shadow: var(--pol-shadow-md);
+    display: none;
+  }
+
+  .pol-nav.is-open {
+    display: flex;
+  }
+
+  .pol-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pol-nav__link {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .wp-block-columns,
+  .wp-block-columns--3,
+  .wp-block-columns--4,
+  .pol-catalog-grid,
+  .pol-variant-grid,
+  .pol-values-grid,
+  .pol-about-cards,
+  .pol-process-list,
+  .pol-form-grid,
+  .pol-footer__grid,
+  .pol-hero__facts,
+  .pol-rollito-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .pol-cover-solar__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 22, 35, 0.88) 0%,
+      rgba(11, 22, 35, 0.92) 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .wp-block-group {
+    padding-inline: var(--wp--preset--spacing--30);
+  }
+
+  .pol-section {
+    padding-block: var(--wp--preset--spacing--50);
+  }
+
+  .pol-sector-grid,
+  .pol-cycle-grid {
+    grid-template-columns: 1fr;
+  }
+}

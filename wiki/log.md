@@ -22,3 +22,8 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 - Audited metadata and platform stack for `plademo.com.mx/inicio`, `rybisa.mx`, `plasticosbeda.com`, and `progrupack.mx`.
 - Recorded Súper Rollito Facebook profile URL for pending social/copy audit.
 - Recalled reusable editorial/parallax/contrast patterns from Grupo AES memories (`#42`, `#43`, `#44`) in Engram.
+
+## [2026-12-04] build | Phase 1 Home & Super Rollito Prototype
+- Pushed initial repository scaffold (`c7c7f9a`) to `origin/main`.
+- Generated 9 web-optimized image assets in `prototype/assets/images/` from `docs/material/` (fixing `90x129` and `690x120` filename typos in copies while leaving `docs/material/` untouched).
+- Built Gutenberg-first `prototype/index.html` (Home B2B + Súper Rollito spotlight + interactive 6-product catalog + solar sustainability cover with passive parallax + processes + sectors + about + 7-field quote form) and `prototype/super-rollito.html` (dedicated landing with 60x90 / 90x120 presentation switcher, Black vs Golden comparison, and Facebook link).
