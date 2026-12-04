@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & Environment
+node_modules/
+vendor/
+.env
+.env.local
+.env.*.local
+
+# WordPress Local Runtime & Data
+wp/wordpress/
+wp/db-data/
+
+# Logs & Temporary
+*.log
+npm-debug.log*

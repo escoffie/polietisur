@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Polietisur Design Tokens — Gutenberg theme.json Parity Layer
+   ==========================================================================
+   Variable names mirror WordPress Core's generated theme.json CSS custom
+   properties so styles migrate 1:1 into wp/wp-content/themes/polietisur-theme.
+   ========================================================================== */
+
+:root {
+  /* Core Palette (--wp--preset--color--*) */
+  --wp--preset--color--base: #ffffff;
+  --wp--preset--color--surface: #f4f7f6;
+  --wp--preset--color--surface-alt: #e9f2ee;
+  --wp--preset--color--contrast: #0f172a;
+  --wp--preset--color--ink-muted: #475569;
+  --wp--preset--color--border: #d5e0db;
+
+  /* Polietisur Brand Accents (from gear/leaf/drop mark) */
+  --wp--preset--color--eco-green: #2e9b43;
+  --wp--preset--color--eco-green-dark: #1f7430;
+  --wp--preset--color--energy-blue: #2196f3;
+  --wp--preset--color--energy-blue-dark: #1565c0;
+
+  /* Súper Rollito Commercial Sub-Brand Accents */
+  --wp--preset--color--rollito-yellow: #ffd400;
+  --wp--preset--color--rollito-cyan: #0ea5e9;
+  --wp--preset--color--rollito-lime: #84cc16;
+  --wp--preset--color--rollito-orange: #f59e0b;
+
+  /* Typography (--wp--preset--font-family--* & --wp--preset--font-size--*) */
+  --wp--preset--font-family--sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wp--preset--font-family--display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --wp--preset--font-size--small: 0.875rem;
+  --wp--preset--font-size--medium: 1rem;
+  --wp--preset--font-size--large: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --wp--preset--font-size--x-large: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --wp--preset--font-size--xx-large: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+
+  /* Spacing Scale (--wp--preset--spacing--*) */
+  --wp--preset--spacing--20: 0.5rem;
+  --wp--preset--spacing--30: 1rem;
+  --wp--preset--spacing--40: 1.5rem;
+  --wp--preset--spacing--50: 2.25rem;
+  --wp--preset--spacing--60: 3.5rem;
+  --wp--preset--spacing--70: 5rem;
+
+  /* Global Layout Constraints (theme.json settings.layout) */
+  --wp--style--global--content-size: 720px;
+  --wp--style--global--wide-size: 1200px;
+
+  /* Semantic Theme Aliases (--pol-*) */
+  --pol-bg: var(--wp--preset--color--base);
+  --pol-surface: var(--wp--preset--color--surface);
+  --pol-ink: var(--wp--preset--color--contrast);
+  --pol-ink-muted: var(--wp--preset--color--ink-muted);
+  --pol-primary: var(--wp--preset--color--eco-green);
+  --pol-primary-hover: var(--wp--preset--color--eco-green-dark);
+  --pol-secondary: var(--wp--preset--color--energy-blue);
+  --pol-border: var(--wp--preset--color--border);
+  --pol-radius-sm: 0.5rem;
+  --pol-radius-md: 0.875rem;
+  --pol-radius-lg: 1.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--wp--preset--font-family--sans);
+  color: var(--pol-ink);
+  background-color: var(--pol-bg);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wp--preset--color--energy-blue);
+  outline-offset: 2px;
+}
+
+.pol-shell {
+  max-inline-size: var(--wp--style--global--wide-size);
+  margin-inline: auto;
+  padding-inline: var(--wp--preset--spacing--40);
+}
+
+.pol-section {
+  padding-block: var(--wp--preset--spacing--60);
+}
+
+.pol-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--wp--preset--color--surface-alt);
+  color: var(--wp--preset--color--eco-green-dark);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 600;
+}
+
+.pol-route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--wp--preset--spacing--40);
+  margin-block-start: var(--wp--preset--spacing--50);
+  padding: 0;
+  list-style: none;
+}
+
+.pol-route-card {
+  padding: var(--wp--preset--spacing--40);
+  border: 1px solid var(--pol-border);
+  border-radius: var(--pol-radius-md);
+  background-color: var(--pol-surface);
+}
+
+.pol-route-card strong {
+  display: block;
+  margin-block-end: var(--wp--preset--spacing--20);
+}
+
+.pol-route-card p {
+  margin: 0;
+  color: var(--pol-ink-muted);
+  font-size: var(--wp--preset--font-size--small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

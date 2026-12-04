@@ -1,0 +1,43 @@
+---
+title: "Products & Specifications"
+updated: "2026-12-04"
+sources: ["docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/material/ContenidoPolietisur.docx"]
+status: "needs-client-input"
+---
+
+# Products & Specifications
+
+Catalog compiled from `PRODUCTOS Y ESPECIFICACIONES..docx` (6 product lines). Phase 1–3 launches as an **informative catalog** (no prices, no online checkout), while maintaining modular metadata and action slots for future evolution.
+
+## Product Catalog
+
+| # | Product Name | Material | Dimensions / Variants | Pack / Weight | Primary Applications |
+|---|--------------|----------|-----------------------|---------------|----------------------|
+| 1 | **Bolsa para basura reciclada** | 100% recycled LDPE, black pigmented | `60x90`, `75x90`, `90x120` cm | 25 kg / bulto | Homes, businesses, offices; discreet waste containment |
+| 2 | **Bolsa dorada** | 100% recycled LDPE, golden translucent finish | `60x90`, `75x90`, `90x120` cm | 25 kg / bulto | Hotels & restaurants; visual content inspection in rooms/bathrooms/common areas |
+| 3 | **Bolsa natural** | 100% virgin LDPE, natural finish | `60x90`, `75x90`, `90x120` cm | 25 kg / bulto | Textiles & bulky items; hotels, restaurants, laundries, retail, warehouses |
+| 4 | **Bolsa para basura en rollo sello estrella (Súper Rollito Negro)** | 100% recycled LDPE, black pigmented, star seal | `60x90` (20 bags/roll), `90x120` (10 bags/roll) | 20 rolls / bulto | Homes, businesses, offices; star seal adapts to bin bottom, distributes weight & holds liquids |
+| 5 | **Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)** | 100% recycled LDPE + oxo-biodegradable additives, star seal | `60x90` (20 bags/roll), `90x120` (10 bags/roll) | 20 rolls / bulto | Hotels & restaurants; visual content inspection + star-seal leak resistance |
+| 6 | **Rollo tubular** | 100% recycled or virgin LDPE, open on 1 side (black or transparent) | Width `75 cm` (opens to `150 cm`) up to `300 cm` (opens to `600 cm`) | ~50 kg / roll | Construction moisture barrier (foundations/floors), covering materials, painting protection, privacy barriers, gardening, freight |
+
+## Documented Discrepancies to Verify with Client
+
+1. **Bolsa dorada vs. "Bolsa hotelera natural reciclada"**:
+   - `ContenidoPolietisur.docx` (Pestaña 03) names *"Bolsa hotelera natural reciclada"*, whereas `PRODUCTOS Y ESPECIFICACIONES..docx` defines item 2 as **BOLSA DORADA** (100% recycled LDPE for hotels & restaurants) and item 3 as **BOLSA NATURAL** (100% virgin LDPE). Use `PRODUCTOS Y ESPECIFICACIONES..docx` as technical authority and confirm naming in Phase 2.
+2. **Rollo tubular width range & color**:
+   - `ContenidoPolietisur.docx` states *"Rollo negro: desde 50 cm hasta 3 m"*.
+   - `PRODUCTOS Y ESPECIFICACIONES..docx` states *"Rollo tubular: desde 75 cm abre a 150 cm hasta 300 cm abre a 600 cm, pigmentado negro o transparente"*.
+   - Confirm whether 50 cm is also manufactured or if 75–300 cm (150–600 cm open) is the official range.
+3. **Typography error in spec sheet (Item 5)**:
+   - Source `.docx` reads `90x12010 bolsas por rollo`; physical packaging label (`Rollitos690x120112026.png`) confirms `10 pzs. 90x120`.
+4. **Environmental / Oxo-biodegradable claims**:
+   - Per editorial note in `ContenidoPolietisur.docx`, validate technical backing/certifications for *"100% reciclado"*, *"oxo biodegradable"*, and *"energías limpias"* before final production release.
+
+## Extensible Catalog Block Design (Future-Ready)
+
+Every product card and product detail view in `prototype/` and WordPress must separate:
+1. **Header & Visual Slot** (`img`, category badge, sub-brand tag for Súper Rollito)
+2. **Specification Table / Attributes** (`Material`, `Medidas`, `Presentación / Bulto`, `Usos`)
+3. **Isolated Action Slot** (`data-product-sku`, `data-product-variants`):
+   - **Phase 1–3 Launch**: `Solicitar cotización` (pre-fills contact form or modal) + `Cotizar por WhatsApp`.
+   - **Future Evolution**: Swappable for a persistent quote-cart drawer (`Agregar a cotización`) or WooCommerce catalog/checkout block without altering card markup.
