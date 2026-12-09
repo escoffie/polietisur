@@ -1,6 +1,6 @@
 ---
 title: "Visual Assets Inventory"
-updated: "2026-12-04"
+updated: "2026-12-08"
 sources: ["docs/material/"]
 status: "needs-client-input"
 ---
@@ -32,3 +32,14 @@ All files in `docs/material/` are treated as immutable raw sources. Web-optimize
 - [ ] **Plant & Machinery**: Exterior/interior of manufacturing plant, extrusion/conversion lines, pelletized recycled resin, quality inspection, and dispatch.
 - [ ] **Team & Hospitality Context**: Team portraits and real application photos (hotel housekeeping, warehouse, industrial use).
 - [ ] **Light/Reversed Polietisur Logo** (optional): White-text SVG/PNG variant if dark hero or dark footer placement is desired.
+
+## Generated Editorial Watermark Assets (`prototype/assets/images/`)
+
+Created for the **"Sectores que atendemos"** (`#sectores`) cards using `core/cover`-compatible decorative `<img>` layers (`alt="" aria-hidden="true"`). Intended to be swapped with real Yucatán client photography in Phase 2 / WordPress Media Library when supplied:
+
+| File | Dimensions | Size | Target Sector Card |
+|------|------------|------|--------------------|
+| `sector-hoteleria.jpg` | `800×600` (JPEG) | ~90 KB | Hotelería y servicios (housekeeping cart & folded linens) |
+| `sector-comercios.jpg` | `800×600` (JPEG) | ~117 KB | Comercios y empresas (retail supply shelving & packing table) |
+| `sector-industria.jpg` | `800×600` (JPEG) | ~109 KB | Industria y construcción (structural steel & protective polyethylene sheeting) |
+| `sector-distribuidores.jpg` | `800×600` (JPEG) | ~160 KB | Distribuidores y mayoristas (wholesale racking & wrapped film rolls) |

@@ -1,6 +1,6 @@
 ---
 title: "Polietisur Wiki Operations Log"
-updated: "2026-12-04"
+updated: "2026-12-08"
 sources: ["AGENTS.md"]
 status: "verified"
 ---
@@ -31,3 +31,8 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 ## [2026-12-04] ingest | Official Polietisur Facebook Page Audit
 - Inspected `https://www.facebook.com/profile.php?id=61596699660494&ref=1` in browser: confirmed it is the official **Polietisur** corporate page (featuring corporate posts plus Súper Rollito as main visual product), not exclusive to Súper Rollito.
 - Extracted and compiled public contact details (`999 218 3842` phone/WhatsApp, `ventas@polietisur.com.mx`, `Calle 29 #240, Kanasín, Yucatán, C.P. 97370`, `polietisur.com.mx`) into `wiki/sitemap-and-copy.md`, `wiki/references.md`, and `wiki/overview.md` (business hours remain `[TBD]`).
+
+## [2026-12-08] build | Sector Card Watermark Background Images
+- Generated and optimized 4 editorial `800×600` JPEG watermark images in `prototype/assets/images/` (`sector-hoteleria.jpg`, `sector-comercios.jpg`, `sector-industria.jpg`, `sector-distribuidores.jpg`) for the 4 cards in `#sectores` (*Sectores que atendemos*).
+- Implemented a Gutenberg `core/cover`-compatible decorative `<img class="pol-sector-card__bg" alt="" aria-hidden="true">` layer in `prototype/index.html` and refined `prototype/css/styles.css` to a 2×2 wide editorial grid on desktop with full-color directional watermarks (`90deg` left-to-right white fade on desktop/tablet, `180deg` top-to-bottom fade below `540px` on mobile), subtle hover saturation/zoom, and `prefers-reduced-motion` support.
+- Verified visual contrast, cropping, hover states, and image loading across desktop (`1280×800`) and mobile (`390×844`) viewports; documented new prototype assets in `wiki/assets.md`.
