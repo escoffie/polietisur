@@ -23,6 +23,10 @@
   --wp--preset--color--energy-blue: #2196f3;
   --wp--preset--color--energy-blue-dark: #1565c0;
 
+  /* Subtle Brand Gradients (--wp--preset--gradient--*) */
+  --wp--preset--gradient--eco-tint: linear-gradient(155deg, #f3fbf5 0%, #e4f4e8 58%, #d7eedd 100%);
+  --wp--preset--gradient--energy-tint: linear-gradient(160deg, #f5faff 0%, #e8f3fe 60%, #dcecfb 100%);
+
   /* Súper Rollito Commercial Sub-Brand Accents */
   --wp--preset--color--rollito-yellow: #ffd400;
   --wp--preset--color--rollito-cyan: #0ea5e9;

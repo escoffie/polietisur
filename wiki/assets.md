@@ -1,6 +1,6 @@
 ---
 title: "Visual Assets Inventory"
-updated: "2026-12-08"
+updated: "2026-12-10"
 sources: ["docs/material/"]
 status: "needs-client-input"
 ---
@@ -43,3 +43,13 @@ Created for the **"Sectores que atendemos"** (`#sectores`) cards using `core/cov
 | `sector-comercios.jpg` | `800×600` (JPEG) | ~117 KB | Comercios y empresas (retail supply shelving & packing table) |
 | `sector-industria.jpg` | `800×600` (JPEG) | ~109 KB | Industria y construcción (structural steel & protective polyethylene sheeting) |
 | `sector-distribuidores.jpg` | `800×600` (JPEG) | ~160 KB | Distribuidores y mayoristas (wholesale racking & wrapped film rolls) |
+
+## Generated Editorial Hero Cross-Fade Assets (`prototype/assets/images/`)
+
+Created for the Home hero (`pol-hero`, `1200×1000` `6:5`) in both WebP (`-q 82`) and progressive JPEG fallbacks, featuring Yucatecan/regional personnel and opaque matte-satin black **Súper Rollito Negro** / bulk Polietisur presentations with safe margins for desktop overlays and mobile full-bleed background framing. Intended to be swapped with on-site Yucatán client photography in Phase 2 / WordPress Media Library when supplied:
+
+| File | Dimensions | Size | Hero Slide & Context |
+|------|------------|------|----------------------|
+| `hero-hoteleria.webp` / `.jpg` | `1200×1000` | ~68 KB / ~140 KB | Slide 0 (LCP): Yucatán boutique hotel housekeeper with candid mid-rounds stance and natural modest smile resting one hand on towel cart and carrying opaque black `60×90` Súper Rollito bag at her side in lived-in corridor |
+| `hero-cocina.webp` / `.jpg` | `1200×1000` | ~76 KB / ~150 KB | Slide 1: Yucatán commercial kitchen staff facing camera while fitting fresh opaque black `90×120` Súper Rollito bag into stainless bin in active kitchen |
+| `hero-almacen.webp` / `.jpg` | `1200×1000` | ~70 KB / ~139 KB | Slide 2: Yucatán operations coordinator inspecting unbranded black/amber bag rolls and wrapped bulk packs in warehouse |

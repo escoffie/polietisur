@@ -1,6 +1,6 @@
 ---
 title: "Polietisur Wiki Operations Log"
-updated: "2026-12-08"
+updated: "2026-12-10"
 sources: ["AGENTS.md"]
 status: "verified"
 ---
@@ -36,3 +36,11 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 - Generated and optimized 4 editorial `800×600` JPEG watermark images in `prototype/assets/images/` (`sector-hoteleria.jpg`, `sector-comercios.jpg`, `sector-industria.jpg`, `sector-distribuidores.jpg`) for the 4 cards in `#sectores` (*Sectores que atendemos*).
 - Implemented a Gutenberg `core/cover`-compatible decorative `<img class="pol-sector-card__bg" alt="" aria-hidden="true">` layer in `prototype/index.html` and refined `prototype/css/styles.css` to a 2×2 wide editorial grid on desktop with full-color directional watermarks (`90deg` left-to-right white fade on desktop/tablet, `180deg` top-to-bottom fade below `540px` on mobile), subtle hover saturation/zoom, and `prefers-reduced-motion` support.
 - Verified visual contrast, cropping, hover states, and image loading across desktop (`1280×800`) and mobile (`390×844`) viewports; documented new prototype assets in `wiki/assets.md`.
+
+## [2026-12-10] build | Hero Photorealistic Cross-Fade & Mobile Background
+- Generated 3 cohesive photorealistic commercial images featuring Yucatecan personnel in regional hospitality, commercial kitchen, and B2B supply settings (`hero-hoteleria`, `hero-cocina`, `hero-almacen`), cropped to `1200×1000` (`6:5`) and exported as WebP + JPEG in `prototype/assets/images/` (leaving `planta-paneles-solares.jpg` exclusively in `#sustentabilidad`).
+- Updated `prototype/index.html` with `data-wp-interactive="polietisur-hero"`, `<picture>` cross-fade stack (`fetchpriority="high"` on slide 0, `fetchpriority="low" loading="lazy"` on slides 1–2), synchronized caption bar, and WCAG 2.2.2 pause/play control (`aria-label` toggle without `aria-pressed`).
+- Updated `prototype/css/styles.css` to keep the desktop 2-column composition unchanged while converting `.pol-hero__media-frame` into a full-bleed background with a dark directional scrim and high-contrast typography/buttons at `<= 1024px`, opting opacity transitions into `@media (prefers-reduced-motion: no-preference)`.
+- Added `initHeroCrossfade()` in `prototype/js/main.js` (6200 ms interval, `IntersectionObserver` + `visibilitychange` auto-pause, `setAttribute`/`removeAttribute('hidden')` for SVG icon switching, reduced-motion pause default) and verified across desktop (`1280×800`) and mobile (`390×844`) viewports; documented assets in `wiki/assets.md`.
+- Regenerated `hero-cocina` (`1200×1000`, ~76 KB WebP / ~150 KB JPEG) with mirrored left-angled pose, direct camera gaze, active commercial kitchen context, and fresh empty black PEBD bag lining a stainless bin; updated Slide 1 caption/alt in `prototype/index.html` and `wiki/assets.md`.
+- Regenerated `hero-hoteleria` (`1200×1000`, ~68 KB WebP / ~140 KB JPEG) with candid mid-rounds stance, subtle shy natural smile, natural one-handed bag carry beside the towel cart, and lived-in hotel corridor artwork/sconces/doors; updated `wiki/assets.md`.

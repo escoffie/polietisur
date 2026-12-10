@@ -45,7 +45,120 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Scroll Reveals (IntersectionObserver)
+     2. Hero Editorial Cross-Fade (Desktop Frame + Mobile Full-Bleed BG)
+     ------------------------------------------------------------------------ */
+  function initHeroCrossfade() {
+    var root = document.querySelector('[data-wp-interactive="polietisur-hero"]');
+    if (!root) return;
+
+    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-hero-slide]"));
+    if (slides.length < 2) return;
+
+    var labelEl = root.querySelector("[data-hero-caption-label]");
+    var descEl = root.querySelector("[data-hero-caption-desc]");
+    var pauseBtn = root.querySelector("[data-hero-pause]");
+    var pauseIcon = root.querySelector("[data-hero-pause-icon]");
+    var playIcon = root.querySelector("[data-hero-play-icon]");
+
+    var currentIndex = 0;
+    var intervalMs = 6200;
+    var timerId = null;
+    var userPaused = prefersReducedMotion;
+    var inViewport = true;
+
+    function setHidden(el, hidden) {
+      if (!el) return;
+      if (hidden) {
+        el.setAttribute("hidden", "");
+      } else {
+        el.removeAttribute("hidden");
+      }
+    }
+
+    function syncPauseControl() {
+      if (!pauseBtn) return;
+      pauseBtn.setAttribute(
+        "aria-label",
+        userPaused ? "Reanudar presentación de imágenes" : "Pausar presentación de imágenes"
+      );
+      setHidden(pauseIcon, userPaused);
+      setHidden(playIcon, !userPaused);
+    }
+
+    function showSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, idx) {
+        slide.classList.toggle("is-active", idx === currentIndex);
+      });
+      var active = slides[currentIndex];
+      if (labelEl && active.dataset.captionLabel) {
+        labelEl.textContent = active.dataset.captionLabel;
+      }
+      if (descEl && active.dataset.captionDesc) {
+        descEl.textContent = active.dataset.captionDesc;
+      }
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (userPaused || document.hidden || !inViewport) return;
+      timerId = window.setInterval(function () {
+        showSlide(currentIndex + 1);
+      }, intervalMs);
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        syncPauseControl();
+        if (userPaused) {
+          stopTimer();
+        } else {
+          showSlide(currentIndex + 1);
+          startTimer();
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      var heroObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            inViewport = entry.isIntersecting;
+            if (inViewport) {
+              startTimer();
+            } else {
+              stopTimer();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      heroObserver.observe(root);
+    }
+
+    syncPauseControl();
+    showSlide(0);
+    startTimer();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Scroll Reveals (IntersectionObserver)
      ------------------------------------------------------------------------ */
   function initReveals() {
     var nodes = document.querySelectorAll(".pol-reveal");
@@ -330,6 +443,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
+    initHeroCrossfade();
     initReveals();
     initParallax();
     initCatalogFilter();
