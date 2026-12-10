@@ -25,10 +25,23 @@ All files in `docs/material/` are treated as immutable raw sources. Web-optimize
 | `Rollitos690x120112026.png` | PNG | `1000×1000` | **Filename typo (`690x120`)** — duo golden + black rolls, label `10 pzs. 90x120` |
 | `WhatsApp Image 2026-12-02 at 10.53.24.jpeg` | JPEG | `1080×910` | Aerial photo of real solar panel array next to industrial warehouse/plant in Yucatán |
 
+## New Client Product Photography (`docs/material/fotos-nuevas/`)
+
+Immutable high-resolution RGBA cutouts supplied by the client on `2026-12-10` (6 files, all `3750×3750` px):
+
+| File | Dimensions | Visual Content & Mapping |
+|------|------------|--------------------------|
+| `BolsaNegraBasura.png` | `3750×3750` (RGBA) | Two black LDPE bulk rolls → Catalog Item 1 (`BOL-NEG-25`) |
+| `BolsaDorada.png` | `3750×3750` (RGBA) | Two golden translucent LDPE bulk rolls → Catalog Item 2 (`BOL-DOR-25`) |
+| `BolsaNatural.png` | `3750×3750` (RGBA) | Two natural virgin LDPE bulk rolls → Catalog Item 3 (`BOL-NAT-25`) |
+| `Rollito60x90.png` | `3750×3750` (RGBA) | Crisp duo `20 pzs. 60x90` Súper Rollito cutout (refreshes `rollito-60x90-duo`) |
+| `Rollito90x120.png` | `3750×3750` (RGBA) | Crisp duo `10 pzs. 90x120` Súper Rollito cutout (refreshes `rollito-90x120-duo`) |
+| `RolloTubular.png` | `3750×3750` (RGBA) | Black polyethylene tubular film roll unrolled → Catalog Item 6 (`ROL-TUB-50`) |
+
 ## Missing Photography Checklist (To Request from Client)
 
-- [ ] **Bulk Bag Products (Items 1–3)**: Photo or mockup of bulk `25 kg` bultos / loose `Bolsa para basura reciclada` (negra), `Bolsa dorada`, and `Bolsa natural`.
-- [ ] **Rollo Tubular (Item 6)**: Photo of `50 kg` tubular rolls (black and transparent) and/or construction/industrial application shot.
+- [x] **Bulk Bag Products (Items 1–3)**: Supplied in `docs/material/fotos-nuevas/` (`BolsaNegraBasura.png`, `BolsaDorada.png`, `BolsaNatural.png`).
+- [x] **Rollo Tubular (Item 6)**: Supplied in `docs/material/fotos-nuevas/RolloTubular.png`.
 - [ ] **Plant & Machinery**: Exterior/interior of manufacturing plant, extrusion/conversion lines, pelletized recycled resin, quality inspection, and dispatch.
 - [ ] **Team & Hospitality Context**: Team portraits and real application photos (hotel housekeeping, warehouse, industrial use).
 - [ ] **Light/Reversed Polietisur Logo** (optional): White-text SVG/PNG variant if dark hero or dark footer placement is desired.
@@ -53,3 +66,16 @@ Created for the Home hero (`pol-hero`, `1200×1000` `6:5`) in both WebP (`-q 82`
 | `hero-hoteleria.webp` / `.jpg` | `1200×1000` | ~68 KB / ~140 KB | Slide 0 (LCP): Yucatán boutique hotel housekeeper with candid mid-rounds stance and natural modest smile resting one hand on towel cart and carrying opaque black `60×90` Súper Rollito bag at her side in lived-in corridor |
 | `hero-cocina.webp` / `.jpg` | `1200×1000` | ~76 KB / ~150 KB | Slide 1: Yucatán commercial kitchen staff facing camera while fitting fresh opaque black `90×120` Súper Rollito bag into stainless bin in active kitchen |
 | `hero-almacen.webp` / `.jpg` | `1200×1000` | ~70 KB / ~139 KB | Slide 2: Yucatán operations coordinator inspecting unbranded black/amber bag rolls and wrapped bulk packs in warehouse |
+
+## Optimized Product Catalog Cutouts (`prototype/assets/images/`)
+
+Trimmed (4% padding), resized, and exported with alpha transparency from `docs/material/fotos-nuevas/`:
+
+| File | Dimensions | Size | Target Product / Slot |
+|------|------------|------|-----------------------|
+| `producto-bolsa-negra.webp` / `.png` | `591×800` | ~45 KB / ~372 KB | Catalog Item 1 (`BOL-NEG-25` — Bolsa para basura reciclada) |
+| `producto-bolsa-dorada.webp` / `.png` | `596×800` | ~24 KB / ~312 KB | Catalog Item 2 (`BOL-DOR-25` — Bolsa dorada) |
+| `producto-bolsa-natural.webp` / `.png` | `634×800` | ~19 KB / ~252 KB | Catalog Item 3 (`BOL-NAT-25` — Bolsa natural) |
+| `producto-rollo-tubular.webp` / `.png` | `800×460` | ~17 KB / ~127 KB | Catalog Item 6 (`ROL-TUB-50` — Rollo tubular) |
+| `rollito-60x90-duo.webp` / `.png` | `763×900` | ~111 KB / ~885 KB | Súper Rollito spotlight (`index.html`) & `60×90` switcher (`super-rollito.html`) |
+| `rollito-90x120-duo.webp` / `.png` | `515×900` | ~82 KB / ~591 KB | Súper Rollito `90×120` switcher (`super-rollito.html`) |
