@@ -1,6 +1,6 @@
 ---
 title: "Polietisur Wiki Operations Log"
-updated: "2026-12-10"
+updated: "2026-12-17"
 sources: ["AGENTS.md"]
 status: "verified"
 ---
@@ -49,3 +49,12 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 - Ingested 6 high-resolution `3750×3750` RGBA client cutouts from `docs/material/fotos-nuevas/` without modifying the immutable raw sources.
 - Trimmed transparent margins, resized, and exported alpha-preserving WebP + PNG assets into `prototype/assets/images/` (`producto-bolsa-negra`, `producto-bolsa-dorada`, `producto-bolsa-natural`, `producto-rollo-tubular`, plus refreshed `rollito-60x90-duo` and `rollito-90x120-duo`).
 - Replaced all 4 SVG technical placeholder diagrams in `prototype/index.html` (`#productos`), upgraded `#super-rollito-destacado` to `<picture>`, added `.pol-product-card__media--contrast` studio backdrop + drop-shadow polish in `prototype/css/styles.css`, and checked off bulk bag & tubular roll photography items in `wiki/assets.md`.
+
+## [2026-12-17] ingest | Client Feedback Round 1 (docs/feedback-01)
+- Ingested `docs/feedback-01/ANOTACIONES PAGINA WEB.docx`, `docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf`, and confirmed client WhatsApp decisions (`polpusa.com` multipage tabs, explicit placeholders for pending 25 kg package photos, solar array photo in Home Hero and temporarily retained in Sustentabilidad).
+- Updated `wiki/sitemap-and-copy.md`, `wiki/products.md`, `wiki/assets.md`, `wiki/overview.md`, and `wiki/index.md` to reflect the 7-page architecture, removal of *Procesos y calidad*, removal of product overlay badges, official catalog names, and pending 25 kg package photography.
+
+## [2026-12-17] build | Multipage Prototype & Feedback-01 Revisions
+- Restructured `prototype/` on branch `feedback-01` from a single-page layout into 7 separate HTML pages (`index.html`, `productos.html`, `super-rollito.html`, `sustentabilidad.html`, `sectores.html`, `nosotros.html`, `contacto.html`) with unified header/footer navigation and `aria-current="page"` indicators.
+- Replaced the Home Hero market cross-fade with the real aerial solar array photo (`planta-paneles-solares.jpg`), removed *Procesos y calidad* across HTML/CSS, removed `.pol-product-card__tag` overlays, restored official product names, and added explicit *"Fotografía pendiente de entrega"* placeholders for the 3 × 25 kg bulk bag lines.
+- Expanded `prototype/js/main.js` `slugMap` to support `?producto=<slug>&medida=<size>` pre-fill across all 6 product lines into `contacto.html`.

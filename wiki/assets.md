@@ -1,7 +1,7 @@
 ---
 title: "Visual Assets Inventory"
-updated: "2026-12-10"
-sources: ["docs/material/"]
+updated: "2026-12-17"
+sources: ["docs/material/", "docs/feedback-01/"]
 status: "needs-client-input"
 ---
 
@@ -40,8 +40,9 @@ Immutable high-resolution RGBA cutouts supplied by the client on `2026-12-10` (6
 
 ## Missing Photography Checklist (To Request from Client)
 
-- [x] **Bulk Bag Products (Items 1–3)**: Supplied in `docs/material/fotos-nuevas/` (`BolsaNegraBasura.png`, `BolsaDorada.png`, `BolsaNatural.png`).
+- [ ] **Bulk Bag Packages (Items 1–3 — 25 kg bultos)**: Client feedback (`docs/feedback-01/`, 2026-12-17) clarified that `BOL-NEG-25`, `BOL-DOR-25`, and `BOL-NAT-25` are sold in **packages (paquetes)**, not rolls, so the roll cutouts in `docs/material/fotos-nuevas/` (`BolsaNegraBasura.png`, `BolsaDorada.png`, `BolsaNatural.png`) were removed from `productos.html` and replaced with explicit *"Fotografía pendiente de entrega"* placeholders until the client provides package photos or physical samples.
 - [x] **Rollo Tubular (Item 6)**: Supplied in `docs/material/fotos-nuevas/RolloTubular.png`.
+- [ ] **Sustentabilidad Cover Replacement Photo**: Per 2026-12-17 feedback, `planta-paneles-solares.jpg` moved to the **Inicio** Hero (`index.html`), and is temporarily retained in `sustentabilidad.html` until a dedicated plant/circular-economy or product lineup photo is supplied/chosen.
 - [ ] **Plant & Machinery**: Exterior/interior of manufacturing plant, extrusion/conversion lines, pelletized recycled resin, quality inspection, and dispatch.
 - [ ] **Team & Hospitality Context**: Team portraits and real application photos (hotel housekeeping, warehouse, industrial use).
 - [ ] **Light/Reversed Polietisur Logo** (optional): White-text SVG/PNG variant if dark hero or dark footer placement is desired.
@@ -57,9 +58,9 @@ Created for the **"Sectores que atendemos"** (`#sectores`) cards using `core/cov
 | `sector-industria.jpg` | `800×600` (JPEG) | ~109 KB | Industria y construcción (structural steel & protective polyethylene sheeting) |
 | `sector-distribuidores.jpg` | `800×600` (JPEG) | ~160 KB | Distribuidores y mayoristas (wholesale racking & wrapped film rolls) |
 
-## Generated Editorial Hero Cross-Fade Assets (`prototype/assets/images/`)
+## Generated Editorial Hero Cross-Fade Assets (`prototype/assets/images/` — Deactivated 2026-12-17)
 
-Created for the Home hero (`pol-hero`, `1200×1000` `6:5`) in both WebP (`-q 82`) and progressive JPEG fallbacks, featuring Yucatecan/regional personnel and opaque matte-satin black **Súper Rollito Negro** / bulk Polietisur presentations with safe margins for desktop overlays and mobile full-bleed background framing. Intended to be swapped with on-site Yucatán client photography in Phase 2 / WordPress Media Library when supplied:
+Created originally for the Home hero (`pol-hero`, `1200×1000` `6:5`); **deactivated in `prototype/index.html` on 2026-12-17** per client feedback requesting the real solar panel array photo (`planta-paneles-solares.jpg`) in the Home Hero instead of market scenes. Files remain unused in `prototype/assets/images/` as reversible backups:
 
 | File | Dimensions | Size | Hero Slide & Context |
 |------|------------|------|----------------------|
@@ -73,9 +74,9 @@ Trimmed (4% padding), resized, and exported with alpha transparency from `docs/m
 
 | File | Dimensions | Size | Target Product / Slot |
 |------|------------|------|-----------------------|
-| `producto-bolsa-negra.webp` / `.png` | `591×800` | ~45 KB / ~372 KB | Catalog Item 1 (`BOL-NEG-25` — Bolsa para basura reciclada) |
-| `producto-bolsa-dorada.webp` / `.png` | `596×800` | ~24 KB / ~312 KB | Catalog Item 2 (`BOL-DOR-25` — Bolsa dorada) |
-| `producto-bolsa-natural.webp` / `.png` | `634×800` | ~19 KB / ~252 KB | Catalog Item 3 (`BOL-NAT-25` — Bolsa natural) |
+| `producto-bolsa-negra.webp` / `.png` | `591×800` | ~45 KB / ~372 KB | **Inactive (2026-12-17)**: depicts rolls; `BOL-NEG-25` now uses a pending package placeholder |
+| `producto-bolsa-dorada.webp` / `.png` | `596×800` | ~24 KB / ~312 KB | **Inactive (2026-12-17)**: depicts rolls; `BOL-DOR-25` now uses a pending package placeholder |
+| `producto-bolsa-natural.webp` / `.png` | `634×800` | ~19 KB / ~252 KB | **Inactive (2026-12-17)**: depicts rolls; `BOL-NAT-25` now uses a pending package placeholder |
 | `producto-rollo-tubular.webp` / `.png` | `800×460` | ~17 KB / ~127 KB | Catalog Item 6 (`ROL-TUB-50` — Rollo tubular) |
 | `rollito-60x90-duo.webp` / `.png` | `763×900` | ~111 KB / ~885 KB | Súper Rollito spotlight (`index.html`) & `60×90` switcher (`super-rollito.html`) |
 | `rollito-90x120-duo.webp` / `.png` | `515×900` | ~82 KB / ~591 KB | Súper Rollito `90×120` switcher (`super-rollito.html`) |

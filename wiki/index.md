@@ -1,7 +1,7 @@
 ---
 title: "Polietisur Wiki Index"
-updated: "2026-12-04"
-sources: ["AGENTS.md", "docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx"]
+updated: "2026-12-17"
+sources: ["AGENTS.md", "docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf"]
 status: "verified"
 ---
 
@@ -16,7 +16,7 @@ Catalog of compiled project knowledge for **Polietisur** and **Súper Rollito**.
 ## Brand, Content & Catalog
 - [Brand Identity & Positioning](brand.md) — Polietisur B2B parent brand + Súper Rollito flagship sub-brand, visual identity, mission, vision, and values.
 - [Products & Specifications](products.md) — Complete 6-product catalog, material specs, pack counts, documented copy discrepancies, and extensible catalog slot design.
-- [Sitemap & Editorial Copy](sitemap-and-copy.md) — 8-route site architecture, page-by-page copy framework, quote form fields, and `[TBD]` contact checklist.
+- [Sitemap & Editorial Copy](sitemap-and-copy.md) — 7-page multipage architecture (`polpusa.com` style), page-by-page copy framework, quote form fields, and `[TBD]` contact checklist.
 - [Visual Assets Inventory](assets.md) — Exact inventory of `docs/material/` images (dimensions, filename typos, contrast rules) and missing photography checklist.
 
 ## Benchmarks & Technical Architecture

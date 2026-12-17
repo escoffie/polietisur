@@ -1,7 +1,7 @@
 ---
 title: "Products & Specifications"
-updated: "2026-12-04"
-sources: ["docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/material/ContenidoPolietisur.docx"]
+updated: "2026-12-17"
+sources: ["docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/material/ContenidoPolietisur.docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf"]
 status: "needs-client-input"
 ---
 
@@ -19,6 +19,18 @@ Catalog compiled from `PRODUCTOS Y ESPECIFICACIONES..docx` (6 product lines). Ph
 | 4 | **Bolsa para basura en rollo sello estrella (Súper Rollito Negro)** | 100% recycled LDPE, black pigmented, star seal | `60x90` (20 bags/roll), `90x120` (10 bags/roll) | 20 rolls / bulto | Homes, businesses, offices; star seal adapts to bin bottom, distributes weight & holds liquids |
 | 5 | **Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)** | 100% recycled LDPE + oxo-biodegradable additives, star seal | `60x90` (20 bags/roll), `90x120` (10 bags/roll) | 20 rolls / bulto | Hotels & restaurants; visual content inspection + star-seal leak resistance |
 | 6 | **Rollo tubular** | 100% recycled or virgin LDPE, open on 1 side (black or transparent) | Width `75 cm` (opens to `150 cm`) up to `300 cm` (opens to `600 cm`) | ~50 kg / roll | Construction moisture barrier (foundations/floors), covering materials, painting protection, privacy barriers, gardening, freight |
+
+## Client Feedback Round 1 Rules (`docs/feedback-01/`, 2026-12-17)
+
+1. **No overlay category tags above product photos**: Removed `.pol-product-card__tag` badges (*"Hotelería · 25 kg"*, *"Resina Virgen · 25 kg"*, *"Línea por bulto · 25 kg"*, *"Súper Rollito"*, *"Construcción e Industria"*). Only the official product name is shown in the card body.
+2. **Exact official catalog titles**:
+   - `Bolsa para basura en rollo sello estrella (Súper Rollito)`
+   - `Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito)`
+   - `Bolsa para basura reciclada`
+   - `Bolsa dorada`
+   - `Bolsa natural`
+   - `Rollo tubular`
+3. **25 kg products are packages, NOT rolls**: Items 1–3 (`BOL-NEG-25`, `BOL-DOR-25`, `BOL-NAT-25`) must NOT display roll photos. Until the client delivers physical samples or package photographs, `prototype/productos.html` displays explicit *"Fotografía pendiente de entrega"* placeholders stating package/bulto de 25 kg so the client can supply and upload them in WordPress.
 
 ## Documented Discrepancies to Verify with Client
 

@@ -1,24 +1,27 @@
 ---
 title: "Sitemap & Editorial Copy"
-updated: "2026-12-04"
-sources: ["docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx"]
-status: "needs-client-input"
+updated: "2026-12-17"
+sources: ["docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf"]
+status: "verified"
 ---
 
 # Sitemap & Editorial Copy
 
-## Proposed Route Map (8 Pages)
+## Approved Multipage Route Map (7 Pages — Feedback Round 1, 2026-12-17)
 
-| # | Route | Nav Label | Purpose |
-|---|-------|-----------|---------|
-| 01 | `/` | Inicio | B2B value proposition, **Súper Rollito** flagship spotlight, core product summary, 5 differentiators, closing quote CTA |
-| 02 | `/nosotros` | Nosotros | Company background in Yucatán, Mission, Vision, 6 Values, institutional message |
-| 03 | `/productos` | Productos | Interactive/filterable 6-product catalog with specs, measurements, and quote/WhatsApp action slot |
-| 04 | `/super-rollito` | Súper Rollito | Dedicated commercial landing for Súper Rollito (60×90 & 90×120, star-seal benefits, Black vs. Golden Oxo-biodegradable, wholesale 20-roll bultos, Facebook link) |
-| 05 | `/sustentabilidad` | Sustentabilidad | Circular economy, recycled resin transformation, real solar array showcase, verifiable commitments |
-| 06 | `/procesos-y-calidad` | Procesos y calidad | 5-stage production flow (Reception → Preparation → Manufacturing → Inspection → Packing/Dispatch) & quoting specs guide |
-| 07 | `/sectores` | Sectores | Sector-specific solutions: Hotelería y servicios, Comercios y empresas, Industria y operaciones, Distribuidores y mayoristas |
-| 08 | `/contacto` | Contacto | Authorized contact details, location map, direct WhatsApp, 7-field quote request form |
+Following client feedback (`docs/feedback-01/`, requesting dedicated pages per menu tab like `polpusa.com` and removing *"Procesos y calidad"*), the prototype and WordPress target architecture use **7 separate pages**:
+
+| # | Prototype File | WP Route | Nav Label | Purpose |
+|---|----------------|----------|-----------|---------|
+| 01 | `index.html` | `/` | Inicio | B2B value proposition with aerial solar array Hero, **Súper Rollito** flagship spotlight, concise 4-card editorial summary (`Explora Polietisur`), and closing quote CTA |
+| 02 | `productos.html` | `/productos` | Productos | Interactive/filterable 6-product catalog with official spec-sheet names, zero overlay tags, explicit placeholders for the 3 × 25 kg package lines, and quote/WhatsApp action slots |
+| 03 | `super-rollito.html` | `/super-rollito` | Súper Rollito | Dedicated commercial landing for Súper Rollito (60×90 & 90×120 size switcher, star-seal benefits, Black vs. Golden Oxo-biodegradable, wholesale 20-roll bultos, Facebook link) |
+| 04 | `sustentabilidad.html` | `/sustentabilidad` | Sustentabilidad | Circular economy, recycled resin transformation, real solar array showcase (kept temporarily alongside Home Hero pending replacement photo), verifiable commitments |
+| 05 | `sectores.html` | `/sectores` | Sectores | Sector-specific solutions: Hotelería y servicios, Comercios y empresas, Industria y construcción, Distribuidores y mayoristas |
+| 06 | `nosotros.html` | `/nosotros` | Nosotros | Company background in Yucatán, Mission, Vision, 6 Values |
+| 07 | `contacto.html` | `/contacto` | Solicita una cotización | Authorized contact details, direct WhatsApp, 10-field quote request form with `?producto=<slug>&medida=<size>` pre-fill |
+
+*Removed per client feedback 2026-12-17*: `/procesos-y-calidad` (*Procesos y calidad*) was dropped from navigation, footer, and page content.
 
 ## Key Copy Anchors (`ContenidoPolietisur.docx`)
 
