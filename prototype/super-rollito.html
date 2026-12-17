@@ -15,7 +15,7 @@
   <a class="skip-link" href="#main-content">Ir al contenido principal</a>
 
   <!-- ======================================================================
-       Header (Shared Polietisur Parent Navigation)
+       Header (Template Part: parts/header.html)
        ====================================================================== -->
   <header class="pol-header">
     <div class="wp-block-group is-layout-constrained">
@@ -35,16 +35,15 @@
         <nav id="primary-nav" class="pol-nav" aria-label="Navegación principal">
           <ul class="pol-nav__list">
             <li><a class="pol-nav__link" href="index.html">Inicio</a></li>
-            <li><a class="pol-nav__link" href="index.html#productos">Productos</a></li>
+            <li><a class="pol-nav__link" href="productos.html">Productos</a></li>
             <li><a class="pol-nav__link pol-nav__link--rollito" href="super-rollito.html" aria-current="page">Súper Rollito</a></li>
-            <li><a class="pol-nav__link" href="index.html#sustentabilidad">Sustentabilidad</a></li>
-            <li><a class="pol-nav__link" href="index.html#procesos">Procesos</a></li>
-            <li><a class="pol-nav__link" href="index.html#sectores">Sectores</a></li>
-            <li><a class="pol-nav__link" href="index.html#nosotros">Nosotros</a></li>
+            <li><a class="pol-nav__link" href="sustentabilidad.html">Sustentabilidad</a></li>
+            <li><a class="pol-nav__link" href="sectores.html">Sectores</a></li>
+            <li><a class="pol-nav__link" href="nosotros.html">Nosotros</a></li>
           </ul>
           <div class="wp-block-buttons">
             <div class="wp-block-button wp-block-button--primary">
-              <a class="wp-block-button__link" href="index.html?producto=super-rollito-negro#contacto">Solicita una cotización</a>
+              <a class="wp-block-button__link" href="contacto.html">Solicita una cotización</a>
             </div>
           </div>
         </nav>
@@ -92,7 +91,7 @@
 
             <div class="wp-block-buttons">
               <div class="wp-block-button wp-block-button--rollito">
-                <a class="wp-block-button__link" data-rollito-quote-link="super-rollito-negro" href="index.html?producto=super-rollito-negro&amp;medida=60x90#contacto">Cotizar bultos Súper Rollito</a>
+                <a class="wp-block-button__link" data-rollito-quote-link="super-rollito-negro" href="contacto.html?producto=super-rollito-negro&amp;medida=60x90">Cotizar bultos Súper Rollito</a>
               </div>
               <div class="wp-block-button wp-block-button--outline-light">
                 <a class="wp-block-button__link" href="#variantes">Comparar Negro vs. Dorado</a>
@@ -101,7 +100,7 @@
           </div>
 
           <div class="pol-rollito-stage">
-            <img class="pol-rollito-stage__img" data-rollito-hero-img src="assets/images/rollito-60x90-duo.png" alt="Súper Rollito 60x90 cm con 20 bolsas en versiones dorado y negro" width="720" height="720">
+            <img class="pol-rollito-stage__img" data-rollito-hero-img src="assets/images/rollito-60x90-duo.png" alt="Súper Rollito 60x90 cm con 20 bolsas en versiones dorado y negro" width="763" height="900" fetchpriority="high" decoding="async">
             <div class="pol-rollito-stage__meta">
               <span class="pol-spec-pill" data-rollito-hero-badge>60 × 90 cm · 20 bolsas por rollo</span>
               <span class="pol-spec-pill pol-spec-pill--blue">Bulto de 20 rollos</span>
@@ -128,7 +127,7 @@
           <!-- Variant 1: Negro -->
           <article class="pol-variant-card pol-reveal" data-product-sku="SR-NEGRO" data-product-category="super-rollito">
             <div class="pol-variant-card__media">
-              <img data-rollito-img="negro" src="assets/images/rollito-60x90-negro.png" alt="Súper Rollito Negro 100% polietileno de baja densidad reciclado" width="640" height="640" loading="lazy">
+              <img data-rollito-img="negro" src="assets/images/rollito-60x90-negro.png" alt="Súper Rollito Negro 100% polietileno de baja densidad reciclado" width="1000" height="1000" loading="lazy">
             </div>
             <div class="pol-variant-card__body">
               <div>
@@ -153,7 +152,7 @@
                 </div>
               </dl>
               <div class="pol-product-card__actions" data-slot="catalog-actions">
-                <a class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" data-rollito-quote-link="super-rollito-negro" href="index.html?producto=super-rollito-negro&amp;medida=60x90#contacto">
+                <a class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" data-rollito-quote-link="super-rollito-negro" href="contacto.html?producto=super-rollito-negro&amp;medida=60x90">
                   Solicitar cotización · Negro
                 </a>
                 <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20S%C3%BAper%20Rollito%20Negro." target="_blank" rel="noopener noreferrer">
@@ -166,7 +165,7 @@
           <!-- Variant 2: Dorado Oxo-Biodegradable -->
           <article class="pol-variant-card pol-reveal" data-product-sku="SR-DORADO" data-product-category="super-rollito">
             <div class="pol-variant-card__media">
-              <img data-rollito-img="dorado" src="assets/images/rollito-60x90-dorado.png" alt="Súper Rollito Dorado oxo-biodegradable para hoteles y restaurantes" width="640" height="640" loading="lazy">
+              <img data-rollito-img="dorado" src="assets/images/rollito-60x90-dorado.png" alt="Súper Rollito Dorado oxo-biodegradable para hoteles y restaurantes" width="1000" height="1000" loading="lazy">
             </div>
             <div class="pol-variant-card__body">
               <div>
@@ -191,7 +190,7 @@
                 </div>
               </dl>
               <div class="pol-product-card__actions" data-slot="catalog-actions">
-                <a class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" data-rollito-quote-link="super-rollito-dorado" href="index.html?producto=super-rollito-dorado&amp;medida=60x90#contacto">
+                <a class="wp-block-button__link" style="background: var(--pol-primary); color: #fff;" data-rollito-quote-link="super-rollito-dorado" href="contacto.html?producto=super-rollito-dorado&amp;medida=60x90">
                   Solicitar cotización · Dorado
                 </a>
                 <a class="wp-block-button__link" style="background: #f0fdf4; color: #166534; border-color: #86efac;" href="https://wa.me/529992183842?text=Hola%20Polietisur%2C%20me%20interesa%20cotizar%20S%C3%BAper%20Rollito%20Dorado." target="_blank" rel="noopener noreferrer">
@@ -256,7 +255,7 @@
               </a>
             </div>
             <div class="wp-block-button wp-block-button--primary">
-              <a class="wp-block-button__link" data-rollito-quote-link="super-rollito-negro" href="index.html?producto=super-rollito-negro&amp;medida=60x90#contacto">
+              <a class="wp-block-button__link" data-rollito-quote-link="super-rollito-negro" href="contacto.html?producto=super-rollito-negro&amp;medida=60x90">
                 Cotizar mayoreo
               </a>
             </div>
@@ -271,7 +270,7 @@
   </main>
 
   <!-- ======================================================================
-       Footer (Shared Polietisur Footer)
+       Footer (Template Part: parts/footer.html)
        ====================================================================== -->
   <footer class="pol-footer">
     <div class="wp-block-group is-layout-constrained">
@@ -281,35 +280,36 @@
             <img src="assets/images/logo-polietisur.png" alt="Polietisur" width="170" height="30">
           </div>
           <p style="font-size: var(--wp--preset--font-size--small); max-inline-size: 24rem;">
-            Súper Rollito es una línea de producto fabricada en Yucatán por Polietisur, empresa mexicana enfocada en reciclaje, energías limpias y economía circular.
+            Fabricación mexicana de bolsas, películas plásticas y empaques flexibles desde Yucatán, con aprovechamiento de materiales reciclados y energía limpia.
           </p>
         </div>
 
         <div>
-          <h3>Polietisur</h3>
+          <h3>Navegación</h3>
           <ul>
             <li><a href="index.html">Inicio</a></li>
-            <li><a href="index.html#productos">Catálogo completo (6 líneas)</a></li>
-            <li><a href="index.html#sustentabilidad">Sustentabilidad</a></li>
-            <li><a href="index.html#procesos">Procesos y calidad</a></li>
-            <li><a href="index.html#contacto">Contacto y cotizaciones</a></li>
+            <li><a href="productos.html">Catálogo de productos</a></li>
+            <li><a href="super-rollito.html">Súper Rollito (Producto estrella)</a></li>
+            <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
+            <li><a href="sectores.html">Sectores que atendemos</a></li>
           </ul>
         </div>
 
         <div>
-          <h3>Súper Rollito</h3>
+          <h3>Atención y canales</h3>
           <ul>
-            <li><a href="#variantes">Negro 100% reciclado</a></li>
-            <li><a href="#variantes">Dorado oxo-biodegradable</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="contacto.html">Solicitar cotización</a></li>
             <li><a href="https://www.facebook.com/profile.php?id=61596699660494&ref=1" target="_blank" rel="noopener noreferrer">Facebook oficial Polietisur ↗</a></li>
             <li>Teléfono / WhatsApp: <a href="tel:+529992183842">999 218 3842</a></li>
-            <li>Correo: <a href="mailto:ventas@polietisur.com.mx">ventas@polietisur.com.mx</a></li>
+            <li>Correo de ventas: <a href="mailto:ventas@polietisur.com.mx">ventas@polietisur.com.mx</a></li>
+            <li>Calle 29 #240, Kanasín, Yucatán</li>
           </ul>
         </div>
       </div>
 
       <div class="alignwide pol-footer__bottom">
-        <span>Polietisur · Prototipo HTML Fase 1 — Landing Súper Rollito</span>
+        <span>Polietisur · Prototipo HTML Fase 1 (arquitectura compatible con WordPress Gutenberg)</span>
         <span>Yucatán, México</span>
       </div>
     </div>

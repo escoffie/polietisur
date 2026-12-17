@@ -344,6 +344,11 @@ a {
   color: var(--pol-primary-hover);
 }
 
+.pol-nav__link[aria-current="page"] {
+  border: 1px solid rgba(46, 155, 67, 0.35);
+  box-shadow: inset 0 -2px 0 var(--pol-primary);
+}
+
 .pol-nav__link--rollito {
   background-color: #fef3c7;
   color: #92400e;
@@ -354,6 +359,23 @@ a {
 .pol-nav__link--rollito[aria-current="page"] {
   background-color: var(--wp--preset--color--rollito-yellow);
   color: #111827;
+}
+
+.pol-nav__link--rollito[aria-current="page"] {
+  border-color: #d97706;
+  box-shadow: inset 0 -2px 0 #92400e;
+}
+
+.wp-block-button--primary .wp-block-button__link[aria-current="page"] {
+  box-shadow: 0 0 0 3px rgba(46, 155, 67, 0.32), 0 8px 20px rgba(46, 155, 67, 0.25);
+}
+
+@media (forced-colors: active) {
+  .pol-nav__link[aria-current="page"],
+  .wp-block-button--primary .wp-block-button__link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 .pol-nav-toggle {
@@ -443,38 +465,11 @@ a {
   background-color: var(--pol-surface-dark);
 }
 
-.pol-hero__slides {
-  position: relative;
-  inline-size: 100%;
-  block-size: 100%;
-}
-
-.pol-hero__slide {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  opacity: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pol-hero__slide {
-    transition: opacity 1100ms ease-in-out;
-  }
-}
-
-.pol-hero__slide.is-active {
-  opacity: 1;
-  z-index: 1;
-}
-
-.pol-hero__slide img {
+.pol-hero__img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center;
 }
 
 .pol-hero__caption {
@@ -506,36 +501,6 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-block-end: 0.15rem;
-}
-
-.pol-hero__pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: background-color var(--pol-transition), border-color var(--pol-transition);
-}
-
-.pol-hero__pause:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.pol-hero__pause:focus-visible {
-  outline: 3px solid var(--wp--preset--color--rollito-yellow);
-  outline-offset: 2px;
-}
-
-.pol-hero__pause svg[hidden] {
-  display: none;
 }
 
 .pol-hero__rollito-chip {
@@ -785,7 +750,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.6rem var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+  padding: var(--wp--preset--spacing--40);
   background: linear-gradient(180deg, #f8fafc 0%, #eef4f1 100%);
   aspect-ratio: 4 / 3;
   border-block-end: 1px solid var(--pol-border);
@@ -793,6 +758,48 @@ a {
 
 .pol-product-card__media--contrast {
   background: linear-gradient(180deg, #dde5e2 0%, #ccd7d3 100%);
+}
+
+.pol-product-card__media--placeholder {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: var(--wp--preset--spacing--30);
+}
+
+.pol-media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--wp--preset--spacing--30);
+  border: 2px dashed #94a3b8;
+  border-radius: var(--pol-radius-sm);
+  background: rgba(255, 255, 255, 0.72);
+  color: #475569;
+}
+
+.pol-media-placeholder svg {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.pol-media-placeholder__title {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.pol-media-placeholder__note {
+  font-size: var(--wp--preset--font-size--x-small);
+  line-height: 1.4;
+  color: #475569;
+  max-inline-size: 26ch;
 }
 
 .pol-product-card__media picture {
@@ -813,37 +820,6 @@ a {
 
 .pol-product-card__media img {
   filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.14));
-}
-
-.pol-product-card__tag {
-  position: absolute;
-  inset-block-start: 0.85rem;
-  inset-inline-start: 0.85rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  font-size: var(--wp--preset--font-size--x-small);
-  font-weight: 700;
-  background-color: var(--wp--preset--color--base);
-  color: var(--pol-ink);
-  border: 1px solid var(--pol-border);
-}
-
-.pol-product-card__tag--rollito {
-  background-color: var(--wp--preset--color--rollito-yellow);
-  border-color: #eab308;
-  color: #111827;
-}
-
-.pol-product-card__placeholder-note {
-  position: absolute;
-  inset-block-end: 0.65rem;
-  inset-inline-end: 0.75rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--pol-ink-muted);
-  background: rgba(255, 255, 255, 0.88);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
 }
 
 .pol-product-card__body {
@@ -1022,54 +998,118 @@ a {
 }
 
 /* ==========================================================================
-   Processes, Sectors & Values Cards
+   Inner Page Header, Home Overview Cards & Closing CTA Band
    ========================================================================== */
 
-.pol-process-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--wp--preset--spacing--30);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.pol-page-head {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(circle at 88% 15%, rgba(33, 150, 243, 0.10), transparent 46%),
+    radial-gradient(circle at 10% 85%, rgba(46, 155, 67, 0.08), transparent 40%),
+    var(--pol-surface);
+  border-block-end: 1px solid var(--pol-border);
 }
 
-.pol-process-item {
-  position: relative;
-  padding: var(--wp--preset--spacing--40);
-  border-radius: var(--pol-radius-md);
-  background: var(--wp--preset--gradient--energy-tint);
-  border: 1px solid rgba(33, 150, 243, 0.24);
-  border-block-start: 3px solid var(--pol-secondary);
-  box-shadow: var(--pol-shadow-sm);
+.pol-page-head__inner {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  transition: transform var(--pol-transition), box-shadow var(--pol-transition), border-color var(--pol-transition);
+  gap: var(--wp--preset--spacing--30);
+  max-inline-size: 48rem;
 }
 
-.pol-process-item:hover {
+.pol-page-head h1 {
+  font-size: var(--wp--preset--font-size--xx-large);
+  color: var(--pol-ink);
+}
+
+.pol-page-head p {
+  font-size: var(--wp--preset--font-size--large);
+  color: var(--pol-ink-muted);
+}
+
+.pol-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--40);
+}
+
+.pol-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-sm);
+  transition: transform var(--pol-transition), border-color var(--pol-transition), box-shadow var(--pol-transition);
+}
+
+.pol-overview-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(33, 150, 243, 0.48);
-  border-block-start-color: var(--pol-secondary-hover);
+  border-color: var(--pol-primary);
   box-shadow: var(--pol-shadow-md);
 }
 
-.pol-process-item__num {
-  font-family: var(--wp--preset--font-family--display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--pol-secondary-hover);
+.pol-overview-card h3 {
+  font-size: 1.25rem;
+  color: var(--pol-ink);
 }
 
-.pol-process-item h3 {
-  font-size: 1rem;
-}
-
-.pol-process-item p {
+.pol-overview-card p {
   font-size: var(--wp--preset--font-size--small);
-  color: #2f455c;
+  color: var(--pol-ink-muted);
 }
+
+.pol-overview-card__link {
+  margin-block-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 700;
+  color: var(--pol-primary-hover);
+  text-decoration: none;
+}
+
+.pol-overview-card__link:hover {
+  text-decoration: underline;
+}
+
+.pol-cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wp--preset--spacing--40);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--pol-radius-lg);
+  background: linear-gradient(135deg, #0b1623 0%, #10243a 100%);
+  color: var(--wp--preset--color--ink-on-dark);
+  box-shadow: var(--pol-shadow-lg);
+}
+
+.pol-cta-band__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-inline-size: 40rem;
+}
+
+.pol-cta-band__copy h2 {
+  font-size: var(--wp--preset--font-size--x-large);
+  color: #ffffff;
+}
+
+.pol-cta-band__copy p {
+  color: #cbd5e1;
+  font-size: var(--wp--preset--font-size--medium);
+}
+
+/* ==========================================================================
+   Sectors & Values Cards
+   ========================================================================== */
 
 .pol-sector-grid {
   display: grid;
@@ -1354,6 +1394,16 @@ a {
   text-decoration: underline;
 }
 
+.pol-breadcrumb--light {
+  color: var(--pol-ink-muted);
+  margin-block-end: 0;
+}
+
+.pol-breadcrumb--light a {
+  color: var(--pol-primary-hover);
+  font-weight: 600;
+}
+
 .pol-size-switcher {
   display: inline-flex;
   padding: 0.3rem;
@@ -1531,7 +1581,7 @@ a {
   .wp-block-button__link:hover,
   .pol-product-card:hover,
   .pol-cycle-card:hover,
-  .pol-process-item:hover,
+  .pol-overview-card:hover,
   .pol-sector-card:hover,
   .pol-sector-card:hover .pol-sector-card__bg {
     transform: none;
@@ -1656,10 +1706,6 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pol-process-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .pol-cycle-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1703,7 +1749,7 @@ a {
   .pol-variant-grid,
   .pol-values-grid,
   .pol-about-cards,
-  .pol-process-list,
+  .pol-overview-grid,
   .pol-form-grid,
   .pol-footer__grid,
   .pol-hero__facts,

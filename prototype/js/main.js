@@ -45,120 +45,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Hero Editorial Cross-Fade (Desktop Frame + Mobile Full-Bleed BG)
-     ------------------------------------------------------------------------ */
-  function initHeroCrossfade() {
-    var root = document.querySelector('[data-wp-interactive="polietisur-hero"]');
-    if (!root) return;
-
-    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-hero-slide]"));
-    if (slides.length < 2) return;
-
-    var labelEl = root.querySelector("[data-hero-caption-label]");
-    var descEl = root.querySelector("[data-hero-caption-desc]");
-    var pauseBtn = root.querySelector("[data-hero-pause]");
-    var pauseIcon = root.querySelector("[data-hero-pause-icon]");
-    var playIcon = root.querySelector("[data-hero-play-icon]");
-
-    var currentIndex = 0;
-    var intervalMs = 6200;
-    var timerId = null;
-    var userPaused = prefersReducedMotion;
-    var inViewport = true;
-
-    function setHidden(el, hidden) {
-      if (!el) return;
-      if (hidden) {
-        el.setAttribute("hidden", "");
-      } else {
-        el.removeAttribute("hidden");
-      }
-    }
-
-    function syncPauseControl() {
-      if (!pauseBtn) return;
-      pauseBtn.setAttribute(
-        "aria-label",
-        userPaused ? "Reanudar presentación de imágenes" : "Pausar presentación de imágenes"
-      );
-      setHidden(pauseIcon, userPaused);
-      setHidden(playIcon, !userPaused);
-    }
-
-    function showSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      slides.forEach(function (slide, idx) {
-        slide.classList.toggle("is-active", idx === currentIndex);
-      });
-      var active = slides[currentIndex];
-      if (labelEl && active.dataset.captionLabel) {
-        labelEl.textContent = active.dataset.captionLabel;
-      }
-      if (descEl && active.dataset.captionDesc) {
-        descEl.textContent = active.dataset.captionDesc;
-      }
-    }
-
-    function stopTimer() {
-      if (timerId !== null) {
-        window.clearInterval(timerId);
-        timerId = null;
-      }
-    }
-
-    function startTimer() {
-      stopTimer();
-      if (userPaused || document.hidden || !inViewport) return;
-      timerId = window.setInterval(function () {
-        showSlide(currentIndex + 1);
-      }, intervalMs);
-    }
-
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", function () {
-        userPaused = !userPaused;
-        syncPauseControl();
-        if (userPaused) {
-          stopTimer();
-        } else {
-          showSlide(currentIndex + 1);
-          startTimer();
-        }
-      });
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        stopTimer();
-      } else {
-        startTimer();
-      }
-    });
-
-    if ("IntersectionObserver" in window) {
-      var heroObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            inViewport = entry.isIntersecting;
-            if (inViewport) {
-              startTimer();
-            } else {
-              stopTimer();
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      heroObserver.observe(root);
-    }
-
-    syncPauseControl();
-    showSlide(0);
-    startTimer();
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Scroll Reveals (IntersectionObserver)
+     2. Scroll Reveals (IntersectionObserver)
      ------------------------------------------------------------------------ */
   function initReveals() {
     var nodes = document.querySelectorAll(".pol-reveal");
@@ -318,18 +205,43 @@
       }
     });
 
-    // Handle cross-page navigation from super-rollito.html (?producto=<slug>)
+    // Handle cross-page navigation to contacto.html (?producto=<slug>&medida=<size>)
     if (window.URLSearchParams) {
       var params = new URLSearchParams(window.location.search);
       var slug = params.get("producto");
       var sizeParam = params.get("medida");
       var slugMap = {
-        "super-rollito-negro": "Bolsa para basura en rollo sello estrella (Súper Rollito Negro)",
-        "super-rollito-dorado": "Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito Dorado)"
+        "super-rollito-negro": {
+          name: "Bolsa para basura en rollo sello estrella (Súper Rollito)",
+          specs: "60x90 (20/rollo) o 90x120 (10/rollo) — bulto de 20 rollos"
+        },
+        "super-rollito-dorado": {
+          name: "Bolsa dorada en rollo sello estrella oxo biodegradable (Súper Rollito)",
+          specs: "60x90 (20/rollo) o 90x120 (10/rollo) — bulto de 20 rollos"
+        },
+        "bolsa-negra": {
+          name: "Bolsa para basura reciclada",
+          specs: "Medida requerida (60x90, 75x90 o 90x120) — bulto de 25 kg"
+        },
+        "bolsa-dorada": {
+          name: "Bolsa dorada",
+          specs: "Medida requerida (60x90, 75x90 o 90x120) — bulto de 25 kg"
+        },
+        "bolsa-natural": {
+          name: "Bolsa natural",
+          specs: "Medida requerida (60x90, 75x90 o 90x120) — bulto de 25 kg"
+        },
+        "rollo-tubular": {
+          name: "Rollo tubular",
+          specs: "Ancho requerido (75 a 300 cm), negro o transparente, reciclado o virgen"
+        }
       };
       if (slug && slugMap[slug]) {
-        var prefillSpecs = sizeParam ? "Medida " + sizeParam + " — bulto de 20 rollos" : "";
-        selectProductForQuote(slugMap[slug], prefillSpecs);
+        var entry = slugMap[slug];
+        var prefillSpecs = sizeParam
+          ? "Medida " + sizeParam + " — bulto de 20 rollos"
+          : entry.specs;
+        selectProductForQuote(entry.name, prefillSpecs);
       }
     }
 
@@ -419,7 +331,7 @@
 
       quoteLinks.forEach(function (link) {
         var variant = link.getAttribute("data-rollito-quote-link");
-        link.href = "index.html?producto=" + encodeURIComponent(variant) + "&medida=" + encodeURIComponent(sizeKey) + "#contacto";
+        link.href = "contacto.html?producto=" + encodeURIComponent(variant) + "&medida=" + encodeURIComponent(sizeKey);
       });
     }
 
@@ -443,7 +355,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
-    initHeroCrossfade();
     initReveals();
     initParallax();
     initCatalogFilter();
