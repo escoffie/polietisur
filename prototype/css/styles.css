@@ -1246,6 +1246,297 @@ a {
   margin-block-start: var(--wp--preset--spacing--40);
 }
 
+/* ==========================================================================
+   Nosotros — Asymmetric Editorial Composition
+   ========================================================================== */
+
+.pol-about-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.pol-about-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+}
+
+.pol-about-hero__copy h1 {
+  font-size: var(--wp--preset--font-size--xx-large);
+  color: var(--pol-ink);
+}
+
+.pol-about-hero__lead {
+  font-size: var(--wp--preset--font-size--large);
+  color: var(--pol-ink-muted);
+  max-inline-size: 54ch;
+}
+
+.pol-about-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.pol-about-meta li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 700;
+  color: var(--pol-ink);
+}
+
+.pol-about-card-id {
+  border-radius: var(--pol-radius-lg);
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-md);
+  overflow: hidden;
+}
+
+.pol-about-card-id__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: var(--wp--preset--spacing--40);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-block-end: 1px solid var(--pol-border);
+}
+
+.pol-about-card-id__head img {
+  inline-size: auto;
+  block-size: 1.95rem;
+  object-fit: contain;
+}
+
+.pol-about-card-id__head span {
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 600;
+  color: var(--pol-ink-muted);
+}
+
+.pol-diff-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--wp--preset--spacing--40);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pol-diff-list li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink);
+  font-weight: 500;
+}
+
+.pol-diff-list svg {
+  color: var(--pol-primary);
+  margin-block-start: 0.15rem;
+}
+
+.pol-manifesto {
+  margin: 0 0 var(--wp--preset--spacing--50);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  padding-inline-start: clamp(1.75rem, 3.5vw, 3rem);
+  border-radius: var(--pol-radius-lg);
+  border-inline-start: 5px solid var(--pol-primary);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(33, 150, 243, 0.16), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(46, 155, 67, 0.16), transparent 42%),
+    var(--pol-surface-dark);
+  color: var(--wp--preset--color--ink-on-dark);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  box-shadow: var(--pol-shadow-md);
+}
+
+.pol-manifesto p {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: clamp(1.18rem, 1.05rem + 0.7vw, 1.6rem);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+  max-inline-size: 62ch;
+}
+
+.pol-purpose-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: var(--wp--preset--spacing--40);
+  align-items: stretch;
+}
+
+.pol-purpose-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--pol-radius-md);
+  border: 1px solid var(--pol-border);
+  box-shadow: var(--pol-shadow-sm);
+  transition: transform var(--pol-transition), box-shadow var(--pol-transition), border-color var(--pol-transition);
+}
+
+.pol-purpose-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pol-shadow-md);
+}
+
+.pol-purpose-card--eco {
+  background: var(--wp--preset--gradient--eco-tint);
+  border-color: rgba(46, 155, 67, 0.25);
+  border-block-start: 4px solid var(--pol-primary);
+}
+
+.pol-purpose-card--energy {
+  background: var(--wp--preset--gradient--energy-tint);
+  border-color: rgba(33, 150, 243, 0.25);
+  border-block-start: 4px solid var(--pol-secondary);
+}
+
+.pol-purpose-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pol-purpose-card__tag {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: var(--wp--preset--font-size--x-small);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.pol-purpose-card--eco .pol-purpose-card__tag,
+.pol-purpose-card--eco h2 {
+  color: var(--pol-primary-hover);
+}
+
+.pol-purpose-card--energy .pol-purpose-card__tag,
+.pol-purpose-card--energy h2 {
+  color: var(--pol-secondary-hover);
+}
+
+.pol-purpose-card__icon {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--pol-radius-sm);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.pol-purpose-card--eco .pol-purpose-card__icon {
+  color: var(--pol-primary-hover);
+}
+
+.pol-purpose-card--energy .pol-purpose-card__icon {
+  color: var(--pol-secondary-hover);
+}
+
+.pol-purpose-card h2 {
+  font-size: var(--wp--preset--font-size--x-large);
+}
+
+.pol-purpose-card p {
+  font-size: var(--wp--preset--font-size--medium);
+  color: #1e293b;
+}
+
+.pol-values-layout {
+  display: grid;
+  grid-template-columns: 0.38fr 0.62fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.pol-values-intro {
+  position: sticky;
+  inset-block-start: 6.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--30);
+}
+
+.pol-values-intro h2 {
+  font-size: var(--wp--preset--font-size--x-large);
+}
+
+.pol-values-intro p {
+  color: var(--pol-ink-muted);
+  font-size: var(--wp--preset--font-size--medium);
+}
+
+.pol-values-editorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wp--preset--spacing--30);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pol-values-editorial__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: var(--wp--preset--spacing--40);
+  border-radius: var(--pol-radius-md);
+  border: 1px solid var(--pol-border);
+  border-block-start: 3px solid var(--pol-primary);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-sm);
+  transition: transform var(--pol-transition), box-shadow var(--pol-transition), border-color var(--pol-transition);
+}
+
+.pol-values-editorial__item:nth-child(even) {
+  border-block-start-color: var(--pol-secondary);
+}
+
+.pol-values-editorial__item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pol-shadow-md);
+}
+
+.pol-values-editorial__num {
+  font-family: var(--wp--preset--font-family--display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--pol-primary);
+}
+
+.pol-values-editorial__item:nth-child(even) .pol-values-editorial__num {
+  color: var(--pol-secondary);
+}
+
+.pol-values-editorial__item h3 {
+  font-size: 1.1rem;
+  color: var(--pol-ink);
+}
+
+.pol-values-editorial__item p {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--pol-ink-muted);
+}
+
 .pol-about-box {
   padding: var(--wp--preset--spacing--40);
   border-radius: var(--pol-radius-md);
@@ -1591,6 +1882,8 @@ a {
   .pol-product-card:hover,
   .pol-cycle-card:hover,
   .pol-overview-card:hover,
+  .pol-purpose-card:hover,
+  .pol-values-editorial__item:hover,
   .pol-sector-card:hover,
   .pol-sector-card:hover .pol-sector-card__bg {
     transform: none;
@@ -1669,8 +1962,14 @@ a {
 
   .pol-hero__grid,
   .pol-rollito-grid,
-  .pol-contact-grid {
+  .pol-contact-grid,
+  .pol-about-hero__grid,
+  .pol-values-layout {
     grid-template-columns: 1fr;
+  }
+
+  .pol-values-intro {
+    position: static;
   }
 
   .pol-hero__copy {
@@ -1786,6 +2085,7 @@ a {
   .pol-variant-grid,
   .pol-values-grid,
   .pol-about-cards,
+  .pol-purpose-grid,
   .pol-overview-grid,
   .pol-form-grid,
   .pol-footer__grid,
@@ -1801,6 +2101,12 @@ a {
       rgba(11, 22, 35, 0.88) 0%,
       rgba(11, 22, 35, 0.92) 100%
     );
+  }
+}
+
+@media (max-width: 640px) {
+  .pol-values-editorial {
+    grid-template-columns: 1fr;
   }
 }
 
