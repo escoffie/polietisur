@@ -1,23 +1,58 @@
 # WordPress Phase 3 Workspace
 
-This directory is reserved for **Phase 3** (after client approval of the static HTML/CSS/JS prototype in `../prototype/`).
+Local containerized WordPress Full Site Editing (FSE) workspace for **Polietisur**.
 
-## Planned Structure
+## Current Status
+
+- **Step 1 (done):** Docker Compose stack on dedicated `284xx` ports, blank `polietisur-theme` FSE skeleton, minimal `polietisur-core` plugin skeleton with env-based SMTP (`Mailpit`), and idempotent WP-CLI bootstrap script.
+- **Next steps:**
+  - Step 2: `theme.json` design tokens, FSE templates/parts, editor & frontend styles, lightweight motion JS.
+  - Step 3: `polietisur_product` CPT, `polietisur_line` taxonomy, structured metadata, and idempotent seed of the 6 products.
+  - Step 4: Custom Gutenberg blocks (`product-catalog`, `super-rollito-showcase`, `quote-form`).
+  - Step 5: Editable Gutenberg Block Patterns and 7 site pages.
+  - Step 6: Visual/functional parity verification and docs sync.
+
+## Dedicated Local Ports (`127.0.0.1` only)
+
+Configured in `wp/.env` (see `wp/.env.example`) to avoid colliding with EMTEC (`80`, `1025`, `3307`, `5173`, `8025`, `8080`), Escuela-App, Finanzas, Angular (`4200`), or Local by Flywheel (`10000–10100`):
+
+| Service | Host Port | Container Port | Notes |
+|---------|-----------|----------------|-------|
+| WordPress | `28480` | `80` | `http://localhost:28480` |
+| Mailpit Web UI | `28425` | `8025` | `http://localhost:28425` (SMTP `1025` stays internal) |
+| MySQL 8.0 | `28406` | `3306` | Optional local DB client access |
+
+## Quickstart
+
+```bash
+cp wp/.env.example wp/.env   # only if wp/.env does not exist
+docker compose -f wp/docker-compose.yml up -d
+bash wp/scripts/init-wp.sh
+```
+
+To run WP-CLI commands manually:
+
+```bash
+docker compose -f wp/docker-compose.yml --profile cli run --rm wpcli wp core version
+```
+
+## Structure
 
 ```text
 wp/
-├── README.md
-├── docker-compose.yml              # wordpress + mariadb + wp-cli
+├── .env.example                    # Port and local dev configuration template
+├── docker-compose.yml              # wordpress + mysql 8.0 + mailpit + wp-cli profile
+├── scripts/
+│   └── init-wp.sh                  # Idempotent WP install, es_MX, cleanup, activation
 └── wp-content/
     ├── themes/
-    │   └── polietisur-theme/       # Clean FSE Block Theme (theme.json, templates, parts, patterns)
+    │   └── polietisur-theme/       # Blank FSE Block Theme (theme.json, parts, templates)
     └── plugins/
-        └── polietisur-core/        # Product CPT, specs meta + Block Bindings, custom blocks
+        └── polietisur-core/        # Env-driven SMTP; future CPT, meta & custom blocks
 ```
 
 ## Strategy
 
-- **Zero Page Builders**: Built exclusively with WordPress Full Site Editing (FSE) and Gutenberg blocks/patterns.
-- **Minimal Plugins**: Keep custom domain logic in `polietisur-core` and limit third-party plugins to essential operational tooling (e.g., transactional SMTP).
-- **1:1 Token & Block Parity**: `theme.json` inherits the exact `--wp--preset--*` color, typography, spacing, and layout definitions validated in `../prototype/css/tokens.css`.
-- **Container Prerequisite**: `docker` is not currently installed/on `PATH` on this workstation; verify Docker Desktop or OrbStack availability before spinning up the local container stack.
+- **Zero Page Builders**: WordPress Full Site Editing (FSE) with native and minimal custom Gutenberg blocks.
+- **Minimal Plugins**: Domain logic lives in `polietisur-core`; no bundled clutter plugins (`akismet`, `hello`).
+- **1:1 Token & Block Parity**: `theme.json` will mirror the `--wp--preset--*` definitions from `../prototype/css/tokens.css`.

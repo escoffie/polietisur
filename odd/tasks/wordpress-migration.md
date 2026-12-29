@@ -1,0 +1,25 @@
+# WordPress FSE Migration — Polietisur
+
+Incremental migration of the approved Polietisur static prototype (`prototype/`) into a custom Gutenberg-first WordPress Full Site Editing (FSE) theme (`polietisur-theme`) and minimal domain plugin (`polietisur-core`).
+Note: Working tree contains pre-existing uncommitted `feedback-02` changes in `prototype/`, `docs/feedback-02/`, and `wiki/`; leave them untouched.
+
+## Specs
+
+- `S1`: Local containerized WordPress stack using ports unlikely to collide with EMTEC, Escuela-App, Finanzas, or Local by Flywheel (`WP_PORT=28480`, `MAILPIT_UI_PORT=28425`, `DB_PORT=28406`, bound to `127.0.0.1`; Mailpit SMTP kept internal on `mailpit:1025`).
+- `S2`: Start from a blank FSE Block Theme (`polietisur-theme`) with minimal plugins (`polietisur-core` only; zero page builders).
+- `S3`: Easy section content management using native or custom Gutenberg blocks.
+- `S4`: Custom Post Type (`polietisur_product`) for products with structured specs and taxonomy.
+- `S5`: Incremental step-by-step delivery ("pasito a pasito").
+
+## Tasks
+
+- [x] `T1` (`S1`, `S2`, `S5`) — Docker stack (`284xx` ports), blank `polietisur-theme` & `polietisur-core` skeletons, idempotent WP-CLI init script, Mailpit smoke test | route: inline | evidence: WP `7.1.1` (`es_MX`, `America/Merida`, `/%postname%/`), HTTP `200` on `127.0.0.1:28480` and `127.0.0.1:28425`, `polietisur-theme` `0.1.0` active, only `polietisur-core` `0.1.0` active, `wp_mail()` → Mailpit `bool(true)` verified (`total: 1` then cleared)
+- [ ] `T2` (`S2`, `S3`) — Design System (`theme.json` from `tokens.css`), FSE templates/parts (`header`, `footer`), editor+frontend CSS & lightweight motion JS | route: pending
+- [ ] `T3` (`S2`, `S4`) — `polietisur-core` CPT `polietisur_product`, taxonomy `polietisur_line`, structured meta + Gutenberg sidebar/metabox, idempotent WP-CLI seed of 6 products & media | route: pending
+- [ ] `T4` (`S3`, `S4`) — Minimal custom Gutenberg blocks (`product-catalog` with Interactivity API filter, `super-rollito-showcase` size switcher, `quote-form` REST + `wp_mail`) | route: pending
+- [ ] `T5` (`S3`) — Editable Gutenberg Block Patterns & provisioning of the 7 site pages | route: pending
+- [ ] `T6` (`S1`–`S5`) — End-to-end visual/functional parity verification & wiki/docs update | route: pending
+
+## Log
+
+- `L1`: "Vamos a pasar esto a Wordpress. Si vas a usar contenedores, procura que los puertos que usen los diversos servicios sean tales que sea poco probable que otros servicios corriendo (como EMTEC, Escuela-App, Finanzas o sitios levantados con Local by Flywheel) los requieran. Vamos pasito a pasito. El objetivo a fin de cuentas es que usando componentes de Gutenberg, ya sea nativos o propios, se pueda gestionar el contenido de las secciones fácilmente y que tengamos CPT para los productos. Vamos a partir de un theme en blanco y usar plugins mínimos."

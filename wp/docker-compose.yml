@@ -1,0 +1,100 @@
+name: polietisur-wp
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: polietisur-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-polietisur_wp}
+      MYSQL_USER: ${DB_USER:-polietisur}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-polietisur-dev}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-polietisur-root-dev}
+    ports:
+      - "127.0.0.1:${DB_PORT:-28406}:3306"
+    volumes:
+      - polietisur_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - polietisur-net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: polietisur-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-28425}:8025"
+    # SMTP (1025) stays internal to polietisur-net to avoid colliding with EMTEC on the host.
+    networks:
+      - polietisur-net
+
+  wordpress:
+    image: wordpress:7.1-php8.3-apache
+    container_name: polietisur-wordpress
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${WP_PORT:-28480}:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-polietisur_wp}
+      WORDPRESS_DB_USER: ${DB_USER:-polietisur}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-polietisur-dev}
+      WORDPRESS_TABLE_PREFIX: pol_
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_DEBUG_LOG', true );
+        define( 'WP_DEBUG_DISPLAY', false );
+      POLIETISUR_SMTP_HOST: ${POLIETISUR_SMTP_HOST:-mailpit}
+      POLIETISUR_SMTP_PORT: ${POLIETISUR_SMTP_PORT:-1025}
+      POLIETISUR_SMTP_FROM: ${POLIETISUR_SMTP_FROM:-ventas@polietisur.com.mx}
+      POLIETISUR_SMTP_FROM_NAME: ${POLIETISUR_SMTP_FROM_NAME:-Polietisur}
+    volumes:
+      - polietisur_wp_core:/var/www/html
+      - ./wp-content/themes/polietisur-theme:/var/www/html/wp-content/themes/polietisur-theme
+      - ./wp-content/plugins/polietisur-core:/var/www/html/wp-content/plugins/polietisur-core
+    networks:
+      - polietisur-net
+
+  wpcli:
+    image: wordpress:cli-php8.3
+    container_name: polietisur-wpcli
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-polietisur_wp}
+      WORDPRESS_DB_USER: ${DB_USER:-polietisur}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-polietisur-dev}
+      WORDPRESS_TABLE_PREFIX: pol_
+      POLIETISUR_SMTP_HOST: ${POLIETISUR_SMTP_HOST:-mailpit}
+      POLIETISUR_SMTP_PORT: ${POLIETISUR_SMTP_PORT:-1025}
+      POLIETISUR_SMTP_FROM: ${POLIETISUR_SMTP_FROM:-ventas@polietisur.com.mx}
+      POLIETISUR_SMTP_FROM_NAME: ${POLIETISUR_SMTP_FROM_NAME:-Polietisur}
+    volumes:
+      - polietisur_wp_core:/var/www/html
+      - ./wp-content/themes/polietisur-theme:/var/www/html/wp-content/themes/polietisur-theme
+      - ./wp-content/plugins/polietisur-core:/var/www/html/wp-content/plugins/polietisur-core
+    networks:
+      - polietisur-net
+
+volumes:
+  polietisur_db_data:
+  polietisur_wp_core:
+
+networks:
+  polietisur-net:
+    driver: bridge
