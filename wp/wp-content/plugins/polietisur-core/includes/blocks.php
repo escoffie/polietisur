@@ -33,6 +33,7 @@ add_filter( 'block_categories_all', 'polietisur_register_block_category' );
  */
 function polietisur_register_custom_blocks(): void {
 	$blocks = array(
+		'hero-editorial',
 		'product-catalog',
 		'super-rollito-showcase',
 		'quote-form',

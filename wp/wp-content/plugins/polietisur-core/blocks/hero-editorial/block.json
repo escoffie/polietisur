@@ -1,0 +1,94 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/hero-editorial",
+  "version": "1.0.0",
+  "title": "Hero editorial B2B",
+  "category": "polietisur",
+  "icon": "cover-image",
+  "description": "Encabezado principal B2B con fotografía de planta solar, pilares de operación y acceso rápido a Súper Rollito.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Fabricación hecha en Yucatán, México"
+    },
+    "titleMain": {
+      "type": "string",
+      "default": "Soluciones en empaques"
+    },
+    "titleAccent": {
+      "type": "string",
+      "default": "para tu negocio y hogar."
+    },
+    "lead": {
+      "type": "string",
+      "default": "Fabricamos bolsas y empaques flexibles a tu medida, aprovechando materiales 100% reciclados e impulsando procesos productivos con energías limpias."
+    },
+    "primaryCtaLabel": {
+      "type": "string",
+      "default": "Solicita una cotización"
+    },
+    "primaryCtaUrl": {
+      "type": "string",
+      "default": "/contacto/"
+    },
+    "secondaryCtaLabel": {
+      "type": "string",
+      "default": "Conoce nuestros productos"
+    },
+    "secondaryCtaUrl": {
+      "type": "string",
+      "default": "/productos/"
+    },
+    "facts": {
+      "type": "array",
+      "default": [
+        { "title": "100% PEBD", "text": "Resina reciclada y virgen según aplicación" },
+        { "title": "Energía solar", "text": "Planta impulsada con paneles solares" },
+        { "title": "6 líneas base", "text": "Bolsas, rollos sello estrella y rollo tubular" }
+      ]
+    },
+    "heroImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "heroImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "heroImageAlt": {
+      "type": "string",
+      "default": "Planta industrial de Polietisur en Yucatán equipada con arreglo fotovoltaico de paneles solares"
+    },
+    "captionTitle": {
+      "type": "string",
+      "default": "Energía limpia · Planta Yucatán"
+    },
+    "captionText": {
+      "type": "string",
+      "default": "Operaciones productivas respaldadas por paneles solares y aprovechamiento de polietileno reciclado."
+    },
+    "showRollitoChip": {
+      "type": "boolean",
+      "default": true
+    },
+    "rollitoChipTitle": {
+      "type": "string",
+      "default": "Producto estrella"
+    },
+    "rollitoChipText": {
+      "type": "string",
+      "default": "Conoce la línea Súper Rollito →"
+    },
+    "rollitoChipUrl": {
+      "type": "string",
+      "default": "/super-rollito/"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
