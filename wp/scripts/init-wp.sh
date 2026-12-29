@@ -63,6 +63,9 @@ echo "Activating blank FSE theme and polietisur-core plugin..."
 wpcli theme activate polietisur-theme
 wpcli plugin activate polietisur-core
 
+echo "Bootstrapping Polietisur pages, site logo, wp_navigation menus, and settings..."
+wpcli polietisur bootstrap-site
+
 echo ""
 echo "Polietisur WordPress local environment ready:"
 echo "  Site:     ${WP_URL}"

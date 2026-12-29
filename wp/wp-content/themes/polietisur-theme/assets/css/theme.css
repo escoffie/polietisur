@@ -281,12 +281,20 @@ svg {
   flex-shrink: 0;
 }
 
+.pol-brand.wp-block-site-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.pol-brand.wp-block-site-logo a,
 .pol-brand a {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
 }
 
+.pol-brand.wp-block-site-logo img,
 .pol-brand img {
   inline-size: auto;
   block-size: 2.1rem;
@@ -1821,9 +1829,48 @@ svg {
   margin-block-end: var(--wp--preset--spacing--30);
 }
 
+.pol-footer__logo-plate.wp-block-site-logo {
+  line-height: 0;
+}
+
+.pol-footer__logo-plate.wp-block-site-logo img,
 .pol-footer__logo-plate img {
   block-size: 1.9rem;
   inline-size: auto;
+}
+
+.pol-footer .wp-block-navigation {
+  font-size: var(--wp--preset--font-size--small);
+}
+
+.pol-footer .wp-block-navigation__container {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pol-footer .wp-block-navigation-item__content {
+  padding: 0;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.pol-footer .wp-block-navigation-item__content:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.pol-footer__contact-lines {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-start: 0.55rem;
+  font-size: var(--wp--preset--font-size--small);
+  color: #cbd5e1;
+}
+
+.pol-footer__contact-lines p {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--small);
+  color: #cbd5e1;
 }
 
 .pol-footer__tagline {
