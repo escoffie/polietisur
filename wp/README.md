@@ -5,8 +5,8 @@ Local containerized WordPress Full Site Editing (FSE) workspace for **Polietisur
 ## Current Status
 
 - **Step 1 (done):** Docker Compose stack on dedicated `284xx` ports, blank `polietisur-theme` FSE skeleton, minimal `polietisur-core` plugin skeleton with env-based SMTP (`Mailpit`), and idempotent WP-CLI bootstrap script.
+- **Step 2 (done):** Full `theme.json` v3 design tokens (`tokens.css` parity), Gutenberg block styles (`is-style-pol-*`), shared frontend/editor `assets/css/theme.css`, progressive `assets/js/motion.js`, editable `header`/`footer` patterns, and FSE templates (`front-page`, `page`, `page-with-title`, `single-polietisur_product`, `index`, `404`).
 - **Next steps:**
-  - Step 2: `theme.json` design tokens, FSE templates/parts, editor & frontend styles, lightweight motion JS.
   - Step 3: `polietisur_product` CPT, `polietisur_line` taxonomy, structured metadata, and idempotent seed of the 6 products.
   - Step 4: Custom Gutenberg blocks (`product-catalog`, `super-rollito-showcase`, `quote-form`).
   - Step 5: Editable Gutenberg Block Patterns and 7 site pages.

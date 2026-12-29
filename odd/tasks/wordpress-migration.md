@@ -14,7 +14,7 @@ Note: Working tree contains pre-existing uncommitted `feedback-02` changes in `p
 ## Tasks
 
 - [x] `T1` (`S1`, `S2`, `S5`) — Docker stack (`284xx` ports), blank `polietisur-theme` & `polietisur-core` skeletons, idempotent WP-CLI init script, Mailpit smoke test | route: inline | evidence: WP `7.1.1` (`es_MX`, `America/Merida`, `/%postname%/`), HTTP `200` on `127.0.0.1:28480` and `127.0.0.1:28425`, `polietisur-theme` `0.1.0` active, only `polietisur-core` `0.1.0` active, `wp_mail()` → Mailpit `bool(true)` verified (`total: 1` then cleared)
-- [ ] `T2` (`S2`, `S3`) — Design System (`theme.json` from `tokens.css`), FSE templates/parts (`header`, `footer`), editor+frontend CSS & lightweight motion JS | route: pending
+- [x] `T2` (`S2`, `S3`) — Design System (`theme.json` from `tokens.css`), FSE templates/parts (`header`, `footer`), editor+frontend CSS & lightweight motion JS | route: inline | evidence: `theme.json` valid JSON, PHP lint clean on `functions.php` + `patterns/*.php`, HTTP `200` on `/` and all 3 assets (`theme.css`, `motion.js`, `logo-polietisur.png`), `--wp--preset--*` vars + `pol-nav__link--rollito` + footer address rendered, `/pagina-inexistente-test` returned HTTP `404` with `Página no encontrada`, no `debug.log`
 - [ ] `T3` (`S2`, `S4`) — `polietisur-core` CPT `polietisur_product`, taxonomy `polietisur_line`, structured meta + Gutenberg sidebar/metabox, idempotent WP-CLI seed of 6 products & media | route: pending
 - [ ] `T4` (`S3`, `S4`) — Minimal custom Gutenberg blocks (`product-catalog` with Interactivity API filter, `super-rollito-showcase` size switcher, `quote-form` REST + `wp_mail`) | route: pending
 - [ ] `T5` (`S3`) — Editable Gutenberg Block Patterns & provisioning of the 7 site pages | route: pending

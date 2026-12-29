@@ -1,0 +1,43 @@
+<?php
+/**
+ * Title: Encabezado Polietisur
+ * Slug: polietisur/header
+ * Categories: polietisur-chrome
+ * Inserter: no
+ */
+
+$logo_url = esc_url( get_theme_file_uri( 'assets/images/logo-polietisur.png' ) );
+$home_url = esc_url( home_url( '/' ) );
+?>
+<!-- wp:group {"tagName":"header","className":"pol-header","layout":{"type":"constrained"}} -->
+<header class="wp-block-group pol-header">
+	<!-- wp:group {"align":"wide","className":"pol-header__inner","layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"center","flexWrap":"nowrap"}} -->
+	<div class="wp-block-group alignwide pol-header__inner">
+		<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","width":"188px","className":"pol-brand"} -->
+		<figure class="wp-block-image size-full is-resized pol-brand"><a href="<?php echo $home_url; ?>" aria-label="Polietisur, ir al inicio"><img src="<?php echo $logo_url; ?>" alt="Polietisur" style="width:188px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:group {"className":"pol-header__actions","layout":{"type":"flex","justifyContent":"right","verticalAlignment":"center","flexWrap":"nowrap"}} -->
+		<div class="wp-block-group pol-header__actions">
+			<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap"}} -->
+				<!-- wp:navigation-link {"label":"Inicio","url":"<?php echo esc_url( home_url( '/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Productos","url":"<?php echo esc_url( home_url( '/productos/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Súper Rollito","url":"<?php echo esc_url( home_url( '/super-rollito/' ) ); ?>","kind":"custom","className":"pol-nav__link--rollito","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Sustentabilidad","url":"<?php echo esc_url( home_url( '/sustentabilidad/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Sectores","url":"<?php echo esc_url( home_url( '/sectores/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+				<!-- wp:navigation-link {"label":"Nosotros","url":"<?php echo esc_url( home_url( '/nosotros/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+			<!-- /wp:navigation -->
+
+			<!-- wp:buttons -->
+			<div class="wp-block-buttons">
+				<!-- wp:button {"className":"is-style-pol-primary"} -->
+				<div class="wp-block-button is-style-pol-primary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Solicita una cotización</a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</header>
+<!-- /wp:group -->
