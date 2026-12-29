@@ -70,24 +70,55 @@ class Polietisur_CLI_Bootstrap {
 	}
 
 	/**
-	 * Build valid native Gutenberg starter markup for a page.
+	 * Load a theme pattern PHP file and return its rendered Gutenberg block markup.
 	 *
-	 * @param string $eyebrow Section eyebrow label.
-	 * @param string $heading H1 heading text.
-	 * @param string $lead    Introductory paragraph.
+	 * @param string $slug Pattern filename without extension inside patterns/.
 	 * @return string
 	 */
-	private function build_page_head_blocks( string $eyebrow, string $heading, string $lead ): string {
+	private function load_theme_pattern( string $slug ): string {
+		$path = get_theme_file_path( 'patterns/' . $slug . '.php' );
+		if ( ! file_exists( $path ) ) {
+			WP_CLI::warning( sprintf( 'Theme pattern not found: %s', $path ) );
+			return '';
+		}
+
+		ob_start();
+		include $path;
+		return trim( (string) ob_get_clean() );
+	}
+
+	/**
+	 * Build valid native Gutenberg starter markup for an inner page header.
+	 *
+	 * @param string $eyebrow     Section eyebrow label.
+	 * @param string $heading     H1 heading text.
+	 * @param string $lead        Introductory paragraph.
+	 * @param string $crumb_label Optional breadcrumb current-page label.
+	 * @return string
+	 */
+	private function build_page_head_blocks( string $eyebrow, string $heading, string $lead, string $crumb_label = '' ): string {
 		$eyebrow_esc = esc_html( $eyebrow );
 		$heading_esc = esc_html( $heading );
 		$lead_esc    = esc_html( $lead );
+		$home_url    = esc_url( home_url( '/' ) );
+		$crumb_block = '';
+
+		if ( '' !== $crumb_label ) {
+			$crumb_esc   = esc_html( $crumb_label );
+			$crumb_block = <<<HTML
+		<!-- wp:paragraph {"className":"pol-breadcrumb pol-breadcrumb\u002d\u002dlight"} -->
+		<p class="pol-breadcrumb pol-breadcrumb--light"><a href="{$home_url}">Polietisur</a> / {$crumb_esc}</p>
+		<!-- /wp:paragraph -->
+
+HTML;
+		}
 
 		return <<<HTML
 <!-- wp:group {"className":"pol-page-head","layout":{"type":"constrained"}} -->
 <div class="wp-block-group pol-page-head">
 	<!-- wp:group {"align":"wide","className":"pol-page-head__inner","layout":{"type":"flex","orientation":"vertical","alignItems":"flex-start"}} -->
 	<div class="wp-block-group alignwide pol-page-head__inner">
-		<!-- wp:paragraph {"className":"pol-eyebrow"} -->
+{$crumb_block}		<!-- wp:paragraph {"className":"pol-eyebrow"} -->
 		<p class="pol-eyebrow">{$eyebrow_esc}</p>
 		<!-- /wp:paragraph -->
 
@@ -138,51 +169,71 @@ HTML;
 			'inicio'          => array(
 				'title'   => 'Inicio',
 				'order'   => 1,
-				'eyebrow' => 'Fabricación hecha en Yucatán, México',
-				'heading' => 'Soluciones en empaques para tu negocio y hogar.',
-				'lead'    => 'Fabricamos bolsas y empaques flexibles a tu medida, aprovechando materiales 100% reciclados e impulsando procesos productivos con energías limpias.',
+				'content' => implode(
+					"\n\n",
+					array_filter(
+						array(
+							$this->load_theme_pattern( 'hero-editorial' ),
+							$this->load_theme_pattern( 'super-rollito-spotlight' ),
+							$this->load_theme_pattern( 'home-overview' ),
+							$this->load_theme_pattern( 'cta-band' ),
+						)
+					)
+				),
 			),
 			'productos'       => array(
 				'title'   => 'Productos',
 				'order'   => 2,
+				'crumb'   => 'Productos',
 				'eyebrow' => 'Catálogo informativo',
 				'heading' => 'Nuestros productos',
 				'lead'    => 'Fabricamos bolsas y películas plásticas para distintas necesidades de almacenamiento, manejo y protección de materiales. Consulta especificaciones, medidas y presentaciones por bulto o rollo.',
-				'append'  => "\n<!-- wp:polietisur/product-catalog /-->",
+				'append'  => "\n\n<!-- wp:polietisur/product-catalog /-->",
 			),
 			'super-rollito'   => array(
 				'title'   => 'Súper Rollito',
 				'order'   => 3,
-				'content' => '<!-- wp:polietisur/super-rollito-showcase {"align":"full"} /-->',
+				'content' => implode(
+					"\n\n",
+					array_filter(
+						array(
+							'<!-- wp:polietisur/super-rollito-showcase {"align":"full"} /-->',
+							$this->load_theme_pattern( 'super-rollito-starseal' ),
+						)
+					)
+				),
 			),
 			'sustentabilidad' => array(
 				'title'   => 'Sustentabilidad',
 				'order'   => 4,
-				'eyebrow' => 'Economía circular y energía limpia',
-				'heading' => 'Sustentabilidad',
-				'lead'    => 'Impulsamos procesos productivos responsables mediante el aprovechamiento de resina reciclada y energía solar.',
+				'crumb'   => 'Sustentabilidad',
+				'eyebrow' => 'Sustentabilidad y economía circular',
+				'heading' => 'Producción con una visión responsable',
+				'lead'    => 'Aprovechamos residuos plásticos como materia prima para elaborar productos de utilidad industrial y comercial, e impulsamos nuestras operaciones en Yucatán con energías limpias para reducir el impacto ambiental.',
+				'append'  => "\n\n" . $this->load_theme_pattern( 'sustainability-section' ),
 			),
 			'sectores'        => array(
 				'title'   => 'Sectores',
 				'order'   => 5,
-				'eyebrow' => 'Soluciones por industria',
+				'crumb'   => 'Sectores',
+				'eyebrow' => 'Aplicaciones B2B',
 				'heading' => 'Sectores que atendemos',
-				'lead'    => 'Atendemos hotelería y servicios, comercios y empresas, industria y construcción, y distribuidores mayoristas.',
+				'lead'    => 'Nuestras bolsas y películas plásticas se adaptan a distintas actividades comerciales, turísticas e industriales de acuerdo con las especificaciones requeridas.',
+				'append'  => "\n\n" . $this->load_theme_pattern( 'sectors-grid' ),
 			),
 			'nosotros'        => array(
 				'title'   => 'Nosotros',
 				'order'   => 6,
-				'eyebrow' => 'Polietisur · Yucatán, México',
-				'heading' => 'Nosotros',
-				'lead'    => 'Fabricación mexicana de bolsas, películas plásticas y empaques flexibles desde Kanasín, Yucatán.',
+				'content' => $this->load_theme_pattern( 'nosotros-sections' ),
 			),
 			'contacto'        => array(
 				'title'   => 'Contacto',
 				'order'   => 7,
+				'crumb'   => 'Contacto',
 				'eyebrow' => 'Atención comercial',
 				'heading' => '¿Buscas un proveedor de bolsas o películas plásticas?',
 				'lead'    => 'Estamos listos para conocer las necesidades de tu empresa. Compártenos medidas, calibre aproximado, presentación y cantidades para cotizar con precisión.',
-				'append'  => "\n<!-- wp:polietisur/quote-form /-->",
+				'append'  => "\n\n<!-- wp:polietisur/quote-form /-->",
 			),
 		);
 
@@ -192,7 +243,7 @@ HTML;
 			$existing_id = $this->find_post_id_by_slug( 'page', $slug );
 			$content     = isset( $data['content'] )
 				? (string) $data['content']
-				: $this->build_page_head_blocks( $data['eyebrow'], $data['heading'], $data['lead'] ) . ( $data['append'] ?? '' );
+				: $this->build_page_head_blocks( $data['eyebrow'], $data['heading'], $data['lead'], $data['crumb'] ?? '' ) . ( $data['append'] ?? '' );
 
 			if ( $existing_id > 0 ) {
 				$page_ids[ $slug ] = $existing_id;

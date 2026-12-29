@@ -9,8 +9,9 @@ Local containerized WordPress Full Site Editing (FSE) workspace for **Polietisur
 - **Step 2.5 (done):** 7 starter pages (`inicio` as static front page), native `site_logo`, 3 DB-backed `wp_navigation` menus (`menu-principal`, `menu-pie-navegacion`, `menu-pie-empresa`) editable in **Apariencia → Editor → Navegación**, structural `lock` on header/footer containers, and centralized contact settings in **Ajustes → Polietisur** synced via the **Block Bindings API** (`polietisur/site-settings`).
 - **Step 3 (done):** `polietisur_product` CPT (`/producto/<slug>/`), `polietisur_line` taxonomy, structured spec meta + meta box + admin list columns, `polietisur/product-meta` Block Bindings source, single product FSE template, and idempotent `wp polietisur seed-products` (6 products, 3 lines, 3 seeded photos). Also removed orphan `navigation` menu and widened long inputs in **Ajustes → Polietisur**.
 - **Step 4 (done):** 3 custom Gutenberg blocks with live `ServerSideRender` previews and zero build step (`polietisur/product-catalog`, `polietisur/super-rollito-showcase`, `polietisur/quote-form`), REST quote endpoint (`POST /wp-json/polietisur/v1/quote` with honeypot + IP rate limit + SMTP), and default-expanded Meta Boxes preference (`core/preferences` `setDefaults`) on `polietisur_product`.
+- **Step 5 (done):** 8 editable Gutenberg block patterns (`polietisur/*`, zero `core/html`), 8 editorial images in `polietisur-theme/assets/images/`, and all 7 site pages populated (`Inicio`, `Productos`, `Súper Rollito`, `Sustentabilidad`, `Sectores`, `Nosotros`, `Contacto`).
 - **Next steps:**
-  - Step 5: Editable Gutenberg Block Patterns and 7 site pages.
+  - Step 6: End-to-end visual/functional parity verification & wiki/docs update.
   - Step 6: Visual/functional parity verification and docs sync.
 
 ## Dedicated Local Ports (`127.0.0.1` only)
