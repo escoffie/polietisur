@@ -1,6 +1,6 @@
 ---
 title: "Polietisur Wiki Operations Log"
-updated: "2026-12-17"
+updated: "2026-12-29"
 sources: ["AGENTS.md"]
 status: "verified"
 ---
@@ -58,3 +58,12 @@ Append-only chronological record of ingests, queries, and lint checks (`grep "^#
 - Restructured `prototype/` on branch `feedback-01` from a single-page layout into 7 separate HTML pages (`index.html`, `productos.html`, `super-rollito.html`, `sustentabilidad.html`, `sectores.html`, `nosotros.html`, `contacto.html`) with unified header/footer navigation and `aria-current="page"` indicators.
 - Replaced the Home Hero market cross-fade with the real aerial solar array photo (`planta-paneles-solares.jpg`), removed *Procesos y calidad* across HTML/CSS, removed `.pol-product-card__tag` overlays, restored official product names, and added explicit *"Fotografía pendiente de entrega"* placeholders for the 3 × 25 kg bulk bag lines.
 - Expanded `prototype/js/main.js` `slugMap` to support `?producto=<slug>&medida=<size>` pre-fill across all 6 product lines into `contacto.html`.
+
+## [2026-12-29] ingest | Client Feedback Round 2 (docs/feedback-02)
+- Ingested `docs/feedback-02/cambios.pdf` (6 annotated pages; page 7 blank) covering solar photo crop bounds, updated Home Hero copy, `Bolsa negra o azul para basura reciclada` rename + gardening/heavy-duty uses, `Bolsa natural` expanded food-grade/industrial applications, unified 6-seal star-seal messaging across all Súper Rollito placements, updated Súper Rollito Hero paragraph, and embedded star-seal reference photo (`xref=30`).
+- Updated `wiki/products.md`, `wiki/sitemap-and-copy.md`, `wiki/assets.md`, and `wiki/index.md`.
+
+## [2026-12-29] build | Feedback-02 Image Crops, Retouching & Copy Updates
+- Straightened (`-15°`) and cropped immutable `docs/material/WhatsApp Image 2026-12-02 at 10.53.24.jpeg` to `prototype/assets/images/planta-paneles-solares.jpg` (`797×338`), removing both neighboring lots masked in blue ovals; updated image dimensions in `prototype/index.html` and `prototype/sustentabilidad.html`.
+- Extracted star-seal photo (`xref=30`) from `docs/feedback-02/cambios.pdf` page 6, retouched it to remove flyer banners/bars/text/hand onto a clean studio backdrop, and saved `prototype/assets/images/super-rollito-sello-estrella.webp` and `.jpg` (`960×720`).
+- Applied updated neutral Mexican Spanish copy across `prototype/index.html`, `prototype/productos.html`, `prototype/super-rollito.html`, `prototype/contacto.html`, and `prototype/js/main.js`, and added the responsive Gutenberg-compatible `.pol-starseal-showcase` split layout in `prototype/css/styles.css`.

@@ -1,7 +1,7 @@
 ---
 title: "Sitemap & Editorial Copy"
-updated: "2026-12-17"
-sources: ["docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf"]
+updated: "2026-12-29"
+sources: ["docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf", "docs/feedback-02/cambios.pdf"]
 status: "verified"
 ---
 
@@ -23,10 +23,12 @@ Following client feedback (`docs/feedback-01/`, requesting dedicated pages per m
 
 *Removed per client feedback 2026-12-17*: `/procesos-y-calidad` (*Procesos y calidad*) was dropped from navigation, footer, and page content.
 
-## Key Copy Anchors (`ContenidoPolietisur.docx`)
+## Key Copy Anchors (`ContenidoPolietisur.docx` + Feedback Round 2, 2026-12-29)
 
-- **Hero H1**: *"Soluciones en plástico. Compromiso con un futuro más sustentable."*
-- **Hero Lead**: *"Fabricamos bolsas, películas plásticas y empaques flexibles en México, aprovechando materiales reciclados e impulsando procesos productivos con energías limpias."*
+- **Hero Eyebrow**: *"Fabricación hecha en Yucatán, México"*
+- **Hero H1**: *"Soluciones en empaques para tu negocio y hogar."*
+- **Hero Lead**: *"Fabricamos bolsas y empaques flexibles a tu medida, aprovechando materiales 100% reciclados e impulsando procesos productivos con energías limpias."*
+- **Note**: The Hero pillars strip retains `100% PEBD — Resina reciclada y virgen según aplicación` for consistency with `Bolsa natural` (virgin LDPE).
 - **Primary / Secondary Hero CTAs**: `Solicita una cotización` / `Conoce nuestros productos`
 - **Differentiators (5)**:
   1. Fabricación nacional con presencia en Yucatán.

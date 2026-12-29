@@ -1555,6 +1555,51 @@ a {
   color: var(--pol-ink-muted);
 }
 
+.pol-starseal-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--wp--preset--spacing--50);
+  align-items: center;
+}
+
+.pol-starseal-showcase__media {
+  margin: 0;
+  border-radius: var(--pol-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+  box-shadow: var(--pol-shadow-md);
+}
+
+.pol-starseal-showcase__media picture,
+.pol-starseal-showcase__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pol-starseal-showcase__media figcaption {
+  padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+  font-size: var(--wp--preset--font-size--small);
+  font-weight: 500;
+  color: var(--pol-ink-muted);
+  border-top: 1px solid var(--pol-border);
+  background: var(--wp--preset--color--base);
+}
+
+.pol-starseal-showcase__benefits {
+  display: grid;
+  gap: var(--wp--preset--spacing--30);
+}
+
+@media (max-width: 900px) {
+  .pol-starseal-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    Contact & Quote Request Form
    ========================================================================== */

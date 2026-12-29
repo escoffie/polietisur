@@ -1,7 +1,7 @@
 ---
 title: "Visual Assets Inventory"
-updated: "2026-12-17"
-sources: ["docs/material/", "docs/feedback-01/"]
+updated: "2026-12-29"
+sources: ["docs/material/", "docs/feedback-01/", "docs/feedback-02/cambios.pdf"]
 status: "needs-client-input"
 ---
 
@@ -80,3 +80,10 @@ Trimmed (4% padding), resized, and exported with alpha transparency from `docs/m
 | `producto-rollo-tubular.webp` / `.png` | `800×460` | ~17 KB / ~127 KB | Catalog Item 6 (`ROL-TUB-50` — Rollo tubular) |
 | `rollito-60x90-duo.webp` / `.png` | `763×900` | ~111 KB / ~885 KB | Súper Rollito spotlight (`index.html`) & `60×90` switcher (`super-rollito.html`) |
 | `rollito-90x120-duo.webp` / `.png` | `515×900` | ~82 KB / ~591 KB | Súper Rollito `90×120` switcher (`super-rollito.html`) |
+
+## Feedback Round 2 Updated & Retouched Assets (`prototype/assets/images/`, 2026-12-29)
+
+| File | Dimensions | Size | Source & Notes |
+|------|------------|------|----------------|
+| `planta-paneles-solares.jpg` | `797×338` | ~102 KB | Straightened (`-15°` clockwise) and tightly cropped from immutable `docs/material/WhatsApp Image 2026-12-02 at 10.53.24.jpeg` to exclude both neighboring lots marked in blue ovals in `docs/feedback-02/cambios.pdf` page 1 (upper-right brown shed/trees and lower-right white corrugated-roof building/yard). Used in `index.html` Hero and `sustentabilidad.html` cover. |
+| `super-rollito-sello-estrella.webp` / `.jpg` | `960×720` (`4:3`) | ~26 KB / ~60 KB | Extracted from `docs/feedback-02/cambios.pdf` page 6 (`xref=30`, `917×1223`) and retouched to remove black letterbox bars, yellow triangle banners, promotional text, and hand while preserving the real 6-fold black LDPE star-seal geometry on a clean `#f8fafc` studio sweep. Used in `super-rollito.html` (`#starseal-title`). |

@@ -220,8 +220,8 @@
           specs: "60x90 (20/rollo) o 90x120 (10/rollo) — bulto de 20 rollos"
         },
         "bolsa-negra": {
-          name: "Bolsa para basura reciclada",
-          specs: "Medida requerida (60x90, 75x90 o 90x120) — bulto de 25 kg"
+          name: "Bolsa negra o azul para basura reciclada",
+          specs: "Color negro o azul, medida requerida (60x90, 75x90 o 90x120) — bulto de 25 kg"
         },
         "bolsa-dorada": {
           name: "Bolsa dorada",
