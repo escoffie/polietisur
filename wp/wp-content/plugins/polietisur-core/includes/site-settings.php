@@ -181,6 +181,7 @@ function polietisur_render_settings_page(): void {
 		'whatsapp_default_text' => array(
 			'label'       => 'Mensaje inicial de WhatsApp',
 			'type'        => 'text',
+			'class'       => 'large-text',
 			'description' => 'Texto precargado cuando el visitante abre WhatsApp desde el sitio.',
 		),
 		'sales_email'           => array(
@@ -191,6 +192,7 @@ function polietisur_render_settings_page(): void {
 		'address'               => array(
 			'label'       => 'Dirección completa',
 			'type'        => 'text',
+			'class'       => 'large-text',
 			'description' => 'Dirección completa para la página de Contacto.',
 		),
 		'address_short'         => array(
@@ -201,6 +203,7 @@ function polietisur_render_settings_page(): void {
 		'facebook_url'          => array(
 			'label'       => 'URL de Facebook oficial',
 			'type'        => 'url',
+			'class'       => 'large-text',
 			'description' => 'Enlace a la página oficial de Polietisur en Facebook.',
 		),
 		'business_hours'        => array(
@@ -229,7 +232,7 @@ function polietisur_render_settings_page(): void {
 									name="polietisur_site_settings[<?php echo esc_attr( $key ); ?>]"
 									type="<?php echo esc_attr( $field['type'] ); ?>"
 									value="<?php echo esc_attr( $settings[ $key ] ); ?>"
-									class="regular-text"
+									class="<?php echo esc_attr( $field['class'] ?? 'regular-text' ); ?>"
 								/>
 								<p class="description"><?php echo esc_html( $field['description'] ); ?></p>
 							</td>

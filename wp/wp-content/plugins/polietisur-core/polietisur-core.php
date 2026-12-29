@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Polietisur Core
  * Description: Domain CPTs, structured product metadata, centralized settings with Block Bindings, custom Gutenberg blocks, and environment-based SMTP delivery for Polietisur.
- * Version: 0.2.0
+ * Version: 0.3.0
  * Requires at least: 6.6
  * Requires PHP: 8.2
  * Author: Polietisur
@@ -16,14 +16,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'POLIETISUR_CORE_VERSION', '0.2.0' );
+define( 'POLIETISUR_CORE_VERSION', '0.3.0' );
 define( 'POLIETISUR_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'POLIETISUR_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once POLIETISUR_CORE_DIR . 'includes/site-settings.php';
+require_once POLIETISUR_CORE_DIR . 'includes/products-cpt.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once POLIETISUR_CORE_DIR . 'includes/cli-bootstrap.php';
+	require_once POLIETISUR_CORE_DIR . 'includes/cli-products.php';
 }
 
 /**

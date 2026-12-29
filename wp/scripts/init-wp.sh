@@ -66,6 +66,9 @@ wpcli plugin activate polietisur-core
 echo "Bootstrapping Polietisur pages, site logo, wp_navigation menus, and settings..."
 wpcli polietisur bootstrap-site
 
+echo "Seeding Polietisur product lines and catalog..."
+wpcli polietisur seed-products
+
 echo ""
 echo "Polietisur WordPress local environment ready:"
 echo "  Site:     ${WP_URL}"

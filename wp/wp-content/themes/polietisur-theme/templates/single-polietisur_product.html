@@ -1,10 +1,76 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"is-style-pol-section","layout":{"type":"constrained"}} -->
-<main class="wp-block-group is-style-pol-section">
-	<!-- wp:post-title {"level":1} /-->
-	<!-- wp:post-featured-image {"aspectRatio":"4/3","style":{"border":{"radius":"0.875rem"}}} /-->
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+	<!-- wp:group {"className":"pol-page-head","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group pol-page-head">
+		<!-- wp:group {"align":"wide","className":"pol-page-head__inner","layout":{"type":"flex","orientation":"vertical","alignItems":"flex-start"}} -->
+		<div class="wp-block-group alignwide pol-page-head__inner">
+			<!-- wp:paragraph {"className":"pol-breadcrumb pol-breadcrumb--light"} -->
+			<p class="pol-breadcrumb pol-breadcrumb--light"><a href="/">Polietisur</a> / <a href="/productos/">Productos</a></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:post-terms {"term":"polietisur_line","className":"pol-eyebrow"} /-->
+
+			<!-- wp:post-title {"level":1} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"pol-section","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group pol-section">
+		<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50","top":"var:preset|spacing|40"}}}} -->
+		<div class="wp-block-columns alignwide">
+			<!-- wp:column {"width":"45%"} -->
+			<div class="wp-block-column" style="flex-basis:45%">
+				<!-- wp:post-featured-image {"aspectRatio":"4/3","style":{"border":{"radius":"0.875rem"}}} /-->
+			</div>
+			<!-- /wp:column -->
+
+			<!-- wp:column {"width":"55%"} -->
+			<div class="wp-block-column" style="flex-basis:55%">
+				<!-- wp:post-excerpt /-->
+
+				<!-- wp:group {"className":"pol-product-specs","layout":{"type":"flex","orientation":"vertical"}} -->
+				<div class="wp-block-group pol-product-specs">
+					<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"polietisur/product-meta","args":{"key":"sku_line"}}}}} -->
+					<p></p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"polietisur/product-meta","args":{"key":"material_line"}}}}} -->
+					<p></p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"polietisur/product-meta","args":{"key":"dimensions_line"}}}}} -->
+					<p></p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"polietisur/product-meta","args":{"key":"pack_line"}}}}} -->
+					<p></p>
+					<!-- /wp:paragraph -->
+				</div>
+				<!-- /wp:group -->
+
+				<!-- wp:buttons -->
+				<div class="wp-block-buttons">
+					<!-- wp:button {"className":"is-style-pol-primary","metadata":{"bindings":{"url":{"source":"polietisur/product-meta","args":{"key":"quote_url"}}}}} -->
+					<div class="wp-block-button is-style-pol-primary"><a class="wp-block-button__link wp-element-button" href="/contacto/">Solicitar cotización</a></div>
+					<!-- /wp:button -->
+
+					<!-- wp:button {"className":"is-style-pol-whatsapp","metadata":{"bindings":{"url":{"source":"polietisur/product-meta","args":{"key":"whatsapp_url"}}}}} -->
+					<div class="wp-block-button is-style-pol-whatsapp"><a class="wp-block-button__link wp-element-button" href="https://wa.me/529992183842" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a></div>
+					<!-- /wp:button -->
+				</div>
+				<!-- /wp:buttons -->
+			</div>
+			<!-- /wp:column -->
+		</div>
+		<!-- /wp:columns -->
+
+		<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+	</div>
+	<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 

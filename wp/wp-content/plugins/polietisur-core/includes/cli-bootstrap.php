@@ -235,7 +235,7 @@ HTML;
 	}
 
 	/**
-	 * Remove default WordPress sample page and hello-world post if present.
+	 * Remove default WordPress sample page, hello-world post, and auto-created orphan navigation menu if present.
 	 */
 	private function cleanup_sample_content(): void {
 		foreach ( array( 'sample-page', 'pagina-de-ejemplo' ) as $page_slug ) {
@@ -252,6 +252,12 @@ HTML;
 				wp_delete_post( $id, true );
 				WP_CLI::log( sprintf( 'Deleted default sample post "%s" (ID %d).', $post_slug, $id ) );
 			}
+		}
+
+		$orphan_nav_id = $this->find_post_id_by_slug( 'wp_navigation', 'navigation' );
+		if ( $orphan_nav_id > 0 ) {
+			wp_delete_post( $orphan_nav_id, true );
+			WP_CLI::log( sprintf( 'Deleted orphan auto-generated menu "navigation" (ID %d).', $orphan_nav_id ) );
 		}
 	}
 
