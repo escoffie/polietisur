@@ -1697,6 +1697,29 @@ svg {
   font-size: var(--wp--preset--font-size--small);
 }
 
+.pol-form-status--error {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.pol-hp-field {
+  position: absolute;
+  inset-inline-start: -9999px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.pol-quote-form button[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.wp-block-polietisur-super-rollito-showcase {
+  margin-block: 0 !important;
+}
+
 /* ==========================================================================
    Súper Rollito Dedicated Landing Styles
    ========================================================================== */

@@ -463,3 +463,42 @@ function polietisur_register_product_block_bindings(): void {
 	);
 }
 add_action( 'init', 'polietisur_register_product_block_bindings' );
+
+/**
+ * Default the Meta Boxes panel to expanded on `polietisur_product` without overriding user preferences.
+ */
+function polietisur_product_default_meta_box_prefs(): void {
+	if ( ! function_exists( 'get_current_screen' ) ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || 'polietisur_product' !== $screen->post_type ) {
+		return;
+	}
+
+	wp_register_script(
+		'polietisur-product-editor-prefs',
+		'',
+		array( 'wp-data', 'wp-preferences' ),
+		POLIETISUR_CORE_VERSION,
+		true
+	);
+	wp_enqueue_script( 'polietisur-product-editor-prefs' );
+
+	$inline_js = <<<'JS'
+( function () {
+	if ( window.wp && wp.data && wp.data.dispatch ) {
+		var prefs = wp.data.dispatch( 'core/preferences' );
+		if ( prefs && prefs.setDefaults ) {
+			prefs.setDefaults( 'core/edit-post', {
+				metaBoxesMainIsOpen: true,
+				metaBoxesMainOpenHeight: 420
+			} );
+		}
+	}
+} )();
+JS;
+	wp_add_inline_script( 'polietisur-product-editor-prefs', $inline_js );
+}
+add_action( 'enqueue_block_editor_assets', 'polietisur_product_default_meta_box_prefs' );

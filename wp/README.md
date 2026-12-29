@@ -8,8 +8,8 @@ Local containerized WordPress Full Site Editing (FSE) workspace for **Polietisur
 - **Step 2 (done):** Full `theme.json` v3 design tokens (`tokens.css` parity), Gutenberg block styles (`is-style-pol-*`), shared frontend/editor `assets/css/theme.css`, progressive `assets/js/motion.js`, editable `header`/`footer` patterns, and FSE templates (`front-page`, `page`, `page-with-title`, `single-polietisur_product`, `index`, `404`).
 - **Step 2.5 (done):** 7 starter pages (`inicio` as static front page), native `site_logo`, 3 DB-backed `wp_navigation` menus (`menu-principal`, `menu-pie-navegacion`, `menu-pie-empresa`) editable in **Apariencia → Editor → Navegación**, structural `lock` on header/footer containers, and centralized contact settings in **Ajustes → Polietisur** synced via the **Block Bindings API** (`polietisur/site-settings`).
 - **Step 3 (done):** `polietisur_product` CPT (`/producto/<slug>/`), `polietisur_line` taxonomy, structured spec meta + meta box + admin list columns, `polietisur/product-meta` Block Bindings source, single product FSE template, and idempotent `wp polietisur seed-products` (6 products, 3 lines, 3 seeded photos). Also removed orphan `navigation` menu and widened long inputs in **Ajustes → Polietisur**.
+- **Step 4 (done):** 3 custom Gutenberg blocks with live `ServerSideRender` previews and zero build step (`polietisur/product-catalog`, `polietisur/super-rollito-showcase`, `polietisur/quote-form`), REST quote endpoint (`POST /wp-json/polietisur/v1/quote` with honeypot + IP rate limit + SMTP), and default-expanded Meta Boxes preference (`core/preferences` `setDefaults`) on `polietisur_product`.
 - **Next steps:**
-  - Step 4: Custom Gutenberg blocks (`product-catalog`, `super-rollito-showcase`, `quote-form`).
   - Step 5: Editable Gutenberg Block Patterns and 7 site pages.
   - Step 6: Visual/functional parity verification and docs sync.
 

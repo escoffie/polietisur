@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/quote-form",
+  "version": "1.0.0",
+  "title": "Formulario de cotización Polietisur",
+  "category": "polietisur",
+  "icon": "email-alt",
+  "description": "Panel comercial sincronizado con Ajustes → Polietisur y formulario de 10 campos conectado a REST + SMTP.",
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "showContactPanel": {
+      "type": "boolean",
+      "default": true
+    },
+    "panelTitle": {
+      "type": "string",
+      "default": "Datos comerciales de Polietisur"
+    },
+    "panelIntro": {
+      "type": "string",
+      "default": "Atención directa desde planta en Yucatán para pedidos comerciales, hoteleros, industriales y mayoreo."
+    },
+    "submitLabel": {
+      "type": "string",
+      "default": "Enviar solicitud de cotización"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

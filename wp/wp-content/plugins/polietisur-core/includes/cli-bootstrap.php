@@ -145,16 +145,15 @@ HTML;
 			'productos'       => array(
 				'title'   => 'Productos',
 				'order'   => 2,
-				'eyebrow' => 'Catálogo industrial y comercial',
+				'eyebrow' => 'Catálogo informativo',
 				'heading' => 'Nuestros productos',
-				'lead'    => 'Conoce nuestras líneas de bolsas recicladas, bolsa natural, Súper Rollito en rollo sello estrella y rollo tubular.',
+				'lead'    => 'Fabricamos bolsas y películas plásticas para distintas necesidades de almacenamiento, manejo y protección de materiales. Consulta especificaciones, medidas y presentaciones por bulto o rollo.',
+				'append'  => "\n<!-- wp:polietisur/product-catalog /-->",
 			),
 			'super-rollito'   => array(
 				'title'   => 'Súper Rollito',
 				'order'   => 3,
-				'eyebrow' => 'Producto estrella',
-				'heading' => 'Súper Rollito',
-				'lead'    => 'Bolsas para basura en rollo con máxima resistencia al rasgado y elongación, materiales 100% reciclados y 6 sellos en forma de estrella.',
+				'content' => '<!-- wp:polietisur/super-rollito-showcase {"align":"full"} /-->',
 			),
 			'sustentabilidad' => array(
 				'title'   => 'Sustentabilidad',
@@ -181,8 +180,9 @@ HTML;
 				'title'   => 'Contacto',
 				'order'   => 7,
 				'eyebrow' => 'Atención comercial',
-				'heading' => 'Solicita una cotización',
-				'lead'    => 'Compártenos medidas, presentación y cantidades estimadas para preparar una cotización a la medida de tu operación.',
+				'heading' => '¿Buscas un proveedor de bolsas o películas plásticas?',
+				'lead'    => 'Estamos listos para conocer las necesidades de tu empresa. Compártenos medidas, calibre aproximado, presentación y cantidades para cotizar con precisión.',
+				'append'  => "\n<!-- wp:polietisur/quote-form /-->",
 			),
 		);
 
@@ -190,7 +190,9 @@ HTML;
 
 		foreach ( $pages as $slug => $data ) {
 			$existing_id = $this->find_post_id_by_slug( 'page', $slug );
-			$content     = $this->build_page_head_blocks( $data['eyebrow'], $data['heading'], $data['lead'] );
+			$content     = isset( $data['content'] )
+				? (string) $data['content']
+				: $this->build_page_head_blocks( $data['eyebrow'], $data['heading'], $data['lead'] ) . ( $data['append'] ?? '' );
 
 			if ( $existing_id > 0 ) {
 				$page_ids[ $slug ] = $existing_id;

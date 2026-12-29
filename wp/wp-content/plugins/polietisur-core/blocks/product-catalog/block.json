@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/product-catalog",
+  "version": "1.0.0",
+  "title": "Catálogo de productos Polietisur",
+  "category": "polietisur",
+  "icon": "products",
+  "description": "Muestra las líneas de producto del catálogo con filtros interactivos y enlaces de cotización o WhatsApp.",
+  "supports": {
+    "align": ["wide", "full"],
+    "html": false
+  },
+  "attributes": {
+    "showFilter": {
+      "type": "boolean",
+      "default": true
+    },
+    "filterAllLabel": {
+      "type": "string",
+      "default": "Todos"
+    },
+    "showTechnicalNote": {
+      "type": "boolean",
+      "default": true
+    },
+    "technicalNote": {
+      "type": "string",
+      "default": "*Las especificaciones ambientales y aditivos oxo-biodegradables se validan con ficha técnica certificada previa a publicación final. Las fotografías de productos en paquete de 25 kg se reemplazarán en cuanto el cliente entregue las muestras o imágenes correspondientes."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

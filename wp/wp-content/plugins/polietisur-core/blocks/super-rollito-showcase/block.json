@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/super-rollito-showcase",
+  "version": "1.0.0",
+  "title": "Exhibidor Súper Rollito",
+  "category": "polietisur",
+  "icon": "star-filled",
+  "description": "Hero comercial y comparativa Negro vs. Dorado con selector interactivo de presentación (60×90 y 90×120 cm).",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "heroEyebrow": {
+      "type": "string",
+      "default": "Línea comercial estrella · Fabricación Polietisur"
+    },
+    "heroTitle": {
+      "type": "string",
+      "default": "Bolsas de basura en rollo con sello estrella"
+    },
+    "heroLead": {
+      "type": "string",
+      "default": "Calidad hecha en rollo, máxima resistencia al rasgado y elongación, fabricada con materiales 100% reciclados. Contiene 6 sellos en forma de estrella diseñados para adaptarse al fondo del bote, distribuir el peso y no derramar líquidos."
+    },
+    "switcherLabel": {
+      "type": "string",
+      "default": "Selecciona la presentación para comparar:"
+    },
+    "heroPrimaryCta": {
+      "type": "string",
+      "default": "Cotizar bultos Súper Rollito"
+    },
+    "heroSecondaryCta": {
+      "type": "string",
+      "default": "Comparar Negro vs. Dorado"
+    },
+    "variantsEyebrow": {
+      "type": "string",
+      "default": "Dos versiones disponibles"
+    },
+    "variantsTitle": {
+      "type": "string",
+      "default": "Elige la presentación ideal para tu operación"
+    },
+    "variantsLead": {
+      "type": "string",
+      "default": "Ambas versiones se fabrican con polietileno de baja densidad 100% reciclado y sello estrella en bultos de 20 rollos. Cambia la medida arriba para actualizar las especificaciones visuales."
+    },
+    "negroEyebrow": {
+      "type": "string",
+      "default": "Manejo discreto · Uso general"
+    },
+    "negroTitle": {
+      "type": "string",
+      "default": "Súper Rollito Negro"
+    },
+    "negroDescription": {
+      "type": "string",
+      "default": "Bolsa para basura en rollo con sello estrella fabricada con polietileno de baja densidad 100% reciclado, pigmentada negro para ocultar el contenido en hogares, comercios y oficinas. Sus 6 sellos que forman una estrella hacen que se adapte al fondo del bote, distribuya el peso y ayude a contener líquidos."
+    },
+    "negroMaterial": {
+      "type": "string",
+      "default": "PEBD 100% reciclado, pigmento negro"
+    },
+    "doradoEyebrow": {
+      "type": "string",
+      "default": "Hotelería y restaurantes · Oxo-biodegradable"
+    },
+    "doradoTitle": {
+      "type": "string",
+      "default": "Súper Rollito Dorado Oxo"
+    },
+    "doradoDescription": {
+      "type": "string",
+      "default": "Bolsa dorada fabricada con polietileno de baja densidad 100% reciclado y aditivos oxo-biodegradables*. Permite identificar el contenido a simple vista y facilita las labores de limpieza en habitaciones, baños y áreas comunes. Sus 6 sellos que forman una estrella hacen que se adapte al fondo del bote, distribuya el peso y ayude a contener líquidos."
+    },
+    "doradoMaterial": {
+      "type": "string",
+      "default": "PEBD 100% reciclado + aditivos oxo-biodegradables*"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}
