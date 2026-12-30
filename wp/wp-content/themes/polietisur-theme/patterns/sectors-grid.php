@@ -98,38 +98,4 @@ $img_distribuidores = esc_url( get_theme_file_uri( 'assets/images/sector-distrib
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"pol-section","layout":{"type":"constrained"}} -->
-<div class="wp-block-group pol-section">
-	<!-- wp:group {"align":"wide","className":"pol-cta-band pol-reveal","layout":{"type":"default"}} -->
-	<div class="wp-block-group alignwide pol-cta-band pol-reveal">
-		<!-- wp:group {"className":"pol-cta-band__copy","layout":{"type":"default"}} -->
-		<div class="wp-block-group pol-cta-band__copy">
-			<!-- wp:paragraph {"className":"pol-eyebrow pol-eyebrow\u002d\u002ddark"} -->
-			<p class="pol-eyebrow pol-eyebrow--dark">Surtido B2B</p>
-			<!-- /wp:paragraph -->
-
-			<!-- wp:heading {"level":2} -->
-			<h2 class="wp-block-heading">¿Necesitas suministro periódico para tu sector?</h2>
-			<!-- /wp:heading -->
-
-			<!-- wp:paragraph -->
-			<p>Consulta nuestro catálogo completo o indícanos tu frecuencia de compra y volumen estimado para enviarte una cotización.</p>
-			<!-- /wp:paragraph -->
-		</div>
-		<!-- /wp:group -->
-
-		<!-- wp:buttons -->
-		<div class="wp-block-buttons">
-			<!-- wp:button {"className":"is-style-pol-primary"} -->
-			<div class="wp-block-button is-style-pol-primary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/productos/' ) ); ?>">Ver catálogo de productos</a></div>
-			<!-- /wp:button -->
-
-			<!-- wp:button {"className":"is-style-pol-outline-light"} -->
-			<div class="wp-block-button is-style-pol-outline-light"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Solicita una cotización</a></div>
-			<!-- /wp:button -->
-		</div>
-		<!-- /wp:buttons -->
-	</div>
-	<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
+<!-- wp:polietisur/cta-band {"align":"full","eyebrow":"Surtido B2B","title":"¿Necesitas suministro periódico para tu sector?","text":"Consulta nuestro catálogo completo o indícanos tu frecuencia de compra y volumen estimado para enviarte una cotización.","primaryLabel":"Ver catálogo de productos","primaryUrl":"/productos/","primaryStyle":"pol-primary","secondaryMode":"link","secondaryLabel":"Solicita una cotización","secondaryUrl":"/contacto/","secondaryStyle":"pol-outline-light"} /-->

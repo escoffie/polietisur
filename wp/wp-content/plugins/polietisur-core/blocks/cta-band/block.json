@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/cta-band",
+  "version": "1.0.0",
+  "title": "Banda de cierre comercial (CTA)",
+  "category": "polietisur",
+  "icon": "megaphone",
+  "description": "Banda oscura de llamado a la acción reutilizable con enlace de cotización y botón opcional de WhatsApp sincronizado con Ajustes → Polietisur.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Atención comercial"
+    },
+    "title": {
+      "type": "string",
+      "default": "¿Buscas un proveedor de bolsas o películas plásticas?"
+    },
+    "text": {
+      "type": "string",
+      "default": "Compártenos medidas, presentación y cantidades estimadas para preparar una cotización a la medida de tu operación."
+    },
+    "primaryLabel": {
+      "type": "string",
+      "default": "Solicita una cotización"
+    },
+    "primaryUrl": {
+      "type": "string",
+      "default": "/contacto/"
+    },
+    "primaryStyle": {
+      "type": "string",
+      "default": "pol-primary"
+    },
+    "secondaryMode": {
+      "type": "string",
+      "default": "whatsapp"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "default": "WhatsApp directo ↗"
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": "/contacto/"
+    },
+    "secondaryStyle": {
+      "type": "string",
+      "default": "pol-whatsapp"
+    },
+    "whatsappMessage": {
+      "type": "string",
+      "default": ""
+    },
+    "footnote": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

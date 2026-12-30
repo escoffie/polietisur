@@ -261,8 +261,8 @@ $logo_url = esc_url( get_theme_file_uri( 'assets/images/logo-polietisur.png' ) )
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"pol-section","layout":{"type":"constrained"}} -->
-<div class="wp-block-group pol-section">
+<!-- wp:group {"className":"pol-section pol-section\u002d\u002dcompact","layout":{"type":"constrained"}} -->
+<div class="wp-block-group pol-section pol-section--compact">
 	<!-- wp:group {"align":"wide","className":"pol-about-stack","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide pol-about-stack">
 		<!-- wp:group {"className":"pol-fb-card pol-reveal","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap","verticalAlignment":"center"}} -->
@@ -292,39 +292,9 @@ $logo_url = esc_url( get_theme_file_uri( 'assets/images/logo-polietisur.png' ) )
 			<!-- /wp:buttons -->
 		</div>
 		<!-- /wp:group -->
-
-		<!-- wp:group {"className":"pol-cta-band pol-reveal","layout":{"type":"default"}} -->
-		<div class="wp-block-group pol-cta-band pol-reveal">
-			<!-- wp:group {"className":"pol-cta-band__copy","layout":{"type":"default"}} -->
-			<div class="wp-block-group pol-cta-band__copy">
-				<!-- wp:paragraph {"className":"pol-eyebrow pol-eyebrow\u002d\u002ddark"} -->
-				<p class="pol-eyebrow pol-eyebrow--dark">Compromiso Polietisur</p>
-				<!-- /wp:paragraph -->
-
-				<!-- wp:heading {"level":2} -->
-				<h2 class="wp-block-heading">Conoce cómo producimos con energía limpia</h2>
-				<!-- /wp:heading -->
-
-				<!-- wp:paragraph -->
-				<p>Descubre nuestro ciclo de economía circular o ponte en contacto directo con nuestro equipo comercial en Kanasín, Yucatán.</p>
-				<!-- /wp:paragraph -->
-			</div>
-			<!-- /wp:group -->
-
-			<!-- wp:buttons -->
-			<div class="wp-block-buttons">
-				<!-- wp:button {"className":"is-style-pol-primary"} -->
-				<div class="wp-block-button is-style-pol-primary"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/sustentabilidad/' ) ); ?>">Ver sustentabilidad</a></div>
-				<!-- /wp:button -->
-
-				<!-- wp:button {"className":"is-style-pol-outline-light"} -->
-				<div class="wp-block-button is-style-pol-outline-light"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>">Solicita una cotización</a></div>
-				<!-- /wp:button -->
-			</div>
-			<!-- /wp:buttons -->
-		</div>
-		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
+
+<!-- wp:polietisur/cta-band {"align":"full","eyebrow":"Compromiso Polietisur","title":"Conoce cómo producimos con energía limpia","text":"Descubre nuestro ciclo de economía circular o ponte en contacto directo con nuestro equipo comercial en Kanasín, Yucatán.","primaryLabel":"Ver sustentabilidad","primaryUrl":"/sustentabilidad/","primaryStyle":"pol-primary","secondaryMode":"link","secondaryLabel":"Solicita una cotización","secondaryUrl":"/contacto/","secondaryStyle":"pol-outline-light"} /-->
