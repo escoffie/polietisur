@@ -39,6 +39,7 @@ function polietisur_register_custom_blocks(): void {
 		'media-benefits',
 		'solar-cover',
 		'sectors-grid',
+		'about-sections',
 		'cta-band',
 		'product-catalog',
 		'super-rollito-showcase',

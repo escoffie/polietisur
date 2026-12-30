@@ -1,0 +1,146 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/about-sections",
+  "version": "1.0.0",
+  "title": "Sección Nosotros Polietisur",
+  "category": "polietisur",
+  "icon": "id-alt",
+  "description": "Bloque institucional para la página Nosotros con tres variantes: encabezado e identidad, filosofía/misión/visión y tarjeta de comunidad en Facebook.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "variations": [
+    {
+      "name": "hero",
+      "title": "Nosotros — Encabezado e identidad",
+      "icon": "id-alt",
+      "isDefault": true,
+      "isActive": ["variant"],
+      "attributes": {
+        "variant": "hero"
+      }
+    },
+    {
+      "name": "manifesto-purpose",
+      "title": "Nosotros — Filosofía, Misión y Visión",
+      "icon": "awards",
+      "isActive": ["variant"],
+      "attributes": {
+        "variant": "manifesto-purpose"
+      }
+    },
+    {
+      "name": "social-card",
+      "title": "Nosotros — Tarjeta de comunidad (Facebook)",
+      "icon": "share",
+      "isActive": ["variant"],
+      "attributes": {
+        "variant": "social-card"
+      }
+    }
+  ],
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "default": "hero"
+    },
+    "breadcrumbHome": {
+      "type": "string",
+      "default": "Polietisur"
+    },
+    "breadcrumbCurrent": {
+      "type": "string",
+      "default": "Nosotros"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Quiénes somos"
+    },
+    "title": {
+      "type": "string",
+      "default": "Respaldo industrial en Yucatán"
+    },
+    "lead": {
+      "type": "string",
+      "default": "Somos una empresa mexicana ubicada en Yucatán, dedicada a la fabricación de bolsas, películas plásticas y empaques flexibles. Nuestra actividad integra el aprovechamiento de residuos plásticos para transformarlos en materia prima y productos de utilidad para nuestros clientes. Trabajamos con una visión de mejora continua, responsabilidad y desarrollo industrial."
+    },
+    "metaPills": {
+      "type": "array",
+      "default": [
+        "Kanasín, Yucatán",
+        "6 líneas de fabricación",
+        "Energía solar y PEBD reciclado"
+      ]
+    },
+    "addressOverride": {
+      "type": "string",
+      "default": ""
+    },
+    "differentiators": {
+      "type": "array",
+      "default": [
+        "Fabricación nacional con presencia en Yucatán.",
+        "Aprovechamiento de materiales plásticos reciclados en productos seleccionados.",
+        "Procesos productivos impulsados por energías limpias.",
+        "Opciones de medidas y anchos para diferentes aplicaciones.",
+        "Atención comercial directa para información y cotizaciones."
+      ]
+    },
+    "manifestoEyebrow": {
+      "type": "string",
+      "default": "Nuestra filosofía"
+    },
+    "manifestoQuote": {
+      "type": "string",
+      "default": "“Creemos en la capacidad de la industria para transformar materiales, generar valor y avanzar hacia prácticas más responsables. Por eso, cada etapa de nuestro trabajo busca combinar funcionalidad, calidad y una visión de futuro.”"
+    },
+    "missionTag": {
+      "type": "string",
+      "default": "01 · Misión"
+    },
+    "missionTitle": {
+      "type": "string",
+      "default": "Misión"
+    },
+    "missionText": {
+      "type": "string",
+      "default": "Ser una empresa líder en el reciclaje de residuos plásticos para su transformación en materia prima de alta calidad y en la fabricación de bolsas, películas plásticas y empaques flexibles."
+    },
+    "visionTag": {
+      "type": "string",
+      "default": "02 · Visión"
+    },
+    "visionTitle": {
+      "type": "string",
+      "default": "Visión"
+    },
+    "visionText": {
+      "type": "string",
+      "default": "Trascender hacia mercados de mayor valor en la fabricación de productos paletizados y empaques flexibles, respaldados por el mejor capital humano e impulsando la economía circular y la sustentabilidad ambiental."
+    },
+    "socialEyebrow": {
+      "type": "string",
+      "default": "Comunidad y novedades"
+    },
+    "socialTitle": {
+      "type": "string",
+      "default": "Sigue la página oficial de Polietisur en Facebook"
+    },
+    "socialText": {
+      "type": "string",
+      "default": "Conoce novedades de nuestra operación en Yucatán, lanzamientos corporativos y disponibilidad de Súper Rollito directamente en nuestra página oficial de Facebook."
+    },
+    "socialButtonLabel": {
+      "type": "string",
+      "default": "Visitar Facebook Polietisur ↗"
+    },
+    "socialUrlOverride": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
