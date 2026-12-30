@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/super-rollito-spotlight",
+  "version": "1.0.0",
+  "title": "Destacado Súper Rollito",
+  "category": "polietisur",
+  "icon": "star-filled",
+  "description": "Banda oscura destacada de la línea Súper Rollito con 4 diferenciadores clave, botones de acción y fotografía de producto.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Marca estrella Polietisur"
+    },
+    "title": {
+      "type": "string",
+      "default": "Súper Rollito: bolsa en rollo con sello estrella para comercio, hotelería y hogar"
+    },
+    "description": {
+      "type": "string",
+      "default": "Diseñada para facilitar el manejo diario de residuos con máxima practicidad. Disponible en versión Negra 100% reciclada para manejo discreto y Dorada Oxo-Biodegradable ideal para cuartos, baños y áreas comunes en hoteles y restaurantes."
+    },
+    "highlights": {
+      "type": "array",
+      "default": [
+        { "title": "6 sellos en forma de estrella", "text": "Hacen que se adapte al fondo del bote, distribuya el peso y ayude a contener líquidos." },
+        { "title": "2 medidas clave", "text": "60×90 cm (20 bolsas/rollo) y 90×120 cm (10 bolsas/rollo)." },
+        { "title": "Presentación mayoreo", "text": "Bultos de 20 rollos listos para distribuidores y operación institucional." },
+        { "title": "100% PEBD reciclado", "text": "Fabricación responsable con polietileno de baja densidad recuperado." }
+      ]
+    },
+    "primaryLabel": {
+      "type": "string",
+      "default": "Explorar línea Súper Rollito"
+    },
+    "primaryUrl": {
+      "type": "string",
+      "default": "/super-rollito/"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "default": "Cotizar bultos de 20 rollos"
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": "/contacto/?producto=super-rollito-negro"
+    },
+    "stageImageId": {
+      "type": "number",
+      "default": 0
+    },
+    "stageImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "stageImageAlt": {
+      "type": "string",
+      "default": "Presentaciones Súper Rollito dorado y negro 60x90 cm con 20 piezas por rollo"
+    },
+    "pillPrimary": {
+      "type": "string",
+      "default": "60 × 90 cm · 20 bolsas/rollo"
+    },
+    "pillSecondary": {
+      "type": "string",
+      "default": "90 × 120 cm · 10 bolsas/rollo"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
