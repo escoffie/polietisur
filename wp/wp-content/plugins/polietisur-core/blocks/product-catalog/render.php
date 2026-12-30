@@ -85,21 +85,34 @@ $wrapper_attrs  = get_block_wrapper_attributes(
 				$specs        = polietisur_get_product_specs( $product_id );
 				$product_slug = $product->post_name;
 				$line_terms   = wp_get_post_terms( $product_id, 'polietisur_line' );
-				$line_slug    = ( ! is_wp_error( $line_terms ) && ! empty( $line_terms ) ) ? $line_terms[0]->slug : 'general';
+				$line_slugs   = ( ! is_wp_error( $line_terms ) && ! empty( $line_terms ) )
+					? array_values( array_filter( array_map( 'strval', wp_list_pluck( $line_terms, 'slug' ) ) ) )
+					: array( 'general' );
+				$line_attr    = implode( ' ', $line_slugs );
 				$has_thumb    = has_post_thumbnail( $product_id );
 				$quote_url    = polietisur_get_product_quote_url( $specs['_pol_quote_slug'] ?: $product_slug );
 				$sec_type     = $specs['_pol_secondary_cta_type'];
 				$sec_label    = $specs['_pol_secondary_cta_label'] ?: ( 'detail' === $sec_type ? 'Ver detalle' : 'WhatsApp' );
-				$sec_url      = 'detail' === $sec_type
-					? ( '' !== $specs['_pol_secondary_cta_url'] ? home_url( $specs['_pol_secondary_cta_url'] ) : get_permalink( $product_id ) )
-					: polietisur_get_whatsapp_url( $specs['_pol_whatsapp_text'] );
-				$is_external  = 'detail' !== $sec_type;
+				$raw_sec_url  = trim( (string) $specs['_pol_secondary_cta_url'] );
+				if ( 'detail' === $sec_type ) {
+					if ( '' === $raw_sec_url ) {
+						$sec_url = get_permalink( $product_id );
+					} elseif ( '#' === $raw_sec_url[0] || preg_match( '#^(https?://|mailto:|tel:)#i', $raw_sec_url ) ) {
+						$sec_url = $raw_sec_url;
+					} else {
+						$sec_url = home_url( $raw_sec_url );
+					}
+					$is_external = (bool) preg_match( '#^https?://#i', $raw_sec_url );
+				} else {
+					$sec_url     = polietisur_get_whatsapp_url( $specs['_pol_whatsapp_text'] );
+					$is_external = true;
+				}
 				$desc         = has_excerpt( $product_id ) ? get_the_excerpt( $product_id ) : wp_trim_words( wp_strip_all_tags( $product->post_content ), 32 );
 				?>
 				<article
 					class="pol-product-card pol-reveal"
 					data-product-sku="<?php echo esc_attr( $specs['_pol_sku'] ); ?>"
-					data-product-category="<?php echo esc_attr( $line_slug ); ?>"
+					data-product-category="<?php echo esc_attr( $line_attr ); ?>"
 					data-product-variants="<?php echo esc_attr( $specs['_pol_variants_summary'] ); ?>"
 				>
 					<div class="pol-product-card__media<?php echo $has_thumb ? '' : ' pol-product-card__media--placeholder'; ?>">

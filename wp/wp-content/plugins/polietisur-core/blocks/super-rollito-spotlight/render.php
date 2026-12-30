@@ -15,7 +15,7 @@ $resolve_url = static function ( string $raw_url ): string {
 	if ( '' === $url ) {
 		return '#';
 	}
-	if ( preg_match( '#^(https?://|mailto:|tel:)#i', $url ) ) {
+	if ( '#' === $url[0] || preg_match( '#^(https?://|mailto:|tel:)#i', $url ) ) {
 		return $url;
 	}
 	return home_url( $url );

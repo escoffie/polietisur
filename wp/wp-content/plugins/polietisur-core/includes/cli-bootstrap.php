@@ -430,6 +430,7 @@ HTML;
 					array( 'label' => 'Sustentabilidad', 'slug' => 'sustentabilidad' ),
 					array( 'label' => 'Sectores', 'slug' => 'sectores' ),
 					array( 'label' => 'Nosotros', 'slug' => 'nosotros' ),
+					array( 'label' => 'Solicita una cotización', 'slug' => 'contacto', 'className' => 'pol-nav__link--mobile-cta' ),
 				),
 			),
 			'footer_nav'     => array(

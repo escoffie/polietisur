@@ -50,6 +50,25 @@ function polietisur_clean_mail_display_name( string $value ): string {
 }
 
 /**
+ * Safely extract a bounded scalar string parameter from a REST request body.
+ *
+ * @param array<string, mixed> $params     Request parameters.
+ * @param string               $key        Parameter name.
+ * @param int                  $max_length Maximum character length.
+ * @return string
+ */
+function polietisur_get_string_param( array $params, string $key, int $max_length ): string {
+	if ( ! isset( $params[ $key ] ) || ! is_scalar( $params[ $key ] ) ) {
+		return '';
+	}
+	$value = (string) $params[ $key ];
+	if ( function_exists( 'mb_substr' ) ) {
+		return mb_substr( $value, 0, $max_length, 'UTF-8' );
+	}
+	return substr( $value, 0, $max_length );
+}
+
+/**
  * Handle POST /wp-json/polietisur/v1/quote submissions.
  *
  * @param \WP_REST_Request $request Incoming REST request.
@@ -62,7 +81,7 @@ function polietisur_handle_quote_submission( \WP_REST_Request $request ): \WP_RE
 	}
 
 	// Silent honeypot success so bots do not retry aggressively.
-	$honeypot = trim( (string) ( $params['website'] ?? '' ) );
+	$honeypot = trim( polietisur_get_string_param( $params, 'website', 200 ) );
 	if ( '' !== $honeypot ) {
 		return new \WP_REST_Response(
 			array(
@@ -87,16 +106,16 @@ function polietisur_handle_quote_submission( \WP_REST_Request $request ): \WP_RE
 		);
 	}
 
-	$name      = sanitize_text_field( (string) ( $params['name'] ?? '' ) );
-	$company   = sanitize_text_field( (string) ( $params['company'] ?? '' ) );
-	$email     = sanitize_email( (string) ( $params['email'] ?? '' ) );
-	$phone     = sanitize_text_field( (string) ( $params['phone'] ?? '' ) );
-	$product   = sanitize_text_field( (string) ( $params['product'] ?? '' ) );
-	$specs     = sanitize_text_field( (string) ( $params['specs'] ?? '' ) );
-	$quantity  = sanitize_text_field( (string) ( $params['quantity'] ?? '' ) );
-	$frequency = sanitize_text_field( (string) ( $params['frequency'] ?? '' ) );
-	$city      = sanitize_text_field( (string) ( $params['city'] ?? '' ) );
-	$notes     = sanitize_textarea_field( (string) ( $params['notes'] ?? '' ) );
+	$name      = sanitize_text_field( polietisur_get_string_param( $params, 'name', 160 ) );
+	$company   = sanitize_text_field( polietisur_get_string_param( $params, 'company', 160 ) );
+	$email     = sanitize_email( polietisur_get_string_param( $params, 'email', 254 ) );
+	$phone     = sanitize_text_field( polietisur_get_string_param( $params, 'phone', 40 ) );
+	$product   = sanitize_text_field( polietisur_get_string_param( $params, 'product', 200 ) );
+	$specs     = sanitize_text_field( polietisur_get_string_param( $params, 'specs', 300 ) );
+	$quantity  = sanitize_text_field( polietisur_get_string_param( $params, 'quantity', 120 ) );
+	$frequency = sanitize_text_field( polietisur_get_string_param( $params, 'frequency', 120 ) );
+	$city      = sanitize_text_field( polietisur_get_string_param( $params, 'city', 160 ) );
+	$notes     = sanitize_textarea_field( polietisur_get_string_param( $params, 'notes', 3000 ) );
 
 	$phone_digits = preg_replace( '/\D+/', '', $phone ) ?? '';
 	$errors       = array();

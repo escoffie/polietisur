@@ -12,8 +12,8 @@ $footer_company_id = is_array( $nav_refs ) ? absint( $nav_refs['footer_company']
 $site_logo_id      = absint( get_option( 'site_logo', 0 ) );
 $logo_url          = esc_url( get_theme_file_uri( 'assets/images/logo-polietisur.png' ) );
 ?>
-<!-- wp:group {"tagName":"footer","className":"pol-footer","lock":{"move":true,"remove":true},"layout":{"type":"constrained"}} -->
-<footer class="wp-block-group pol-footer">
+<!-- wp:group {"className":"pol-footer","lock":{"move":true,"remove":true},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group pol-footer">
 	<!-- wp:columns {"align":"wide","className":"pol-footer__grid","lock":{"move":true,"remove":true},"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50","top":"var:preset|spacing|40"}}}} -->
 	<div class="wp-block-columns alignwide pol-footer__grid">
 		<!-- wp:column {"width":"40%","lock":{"move":true,"remove":true}} -->
@@ -101,5 +101,5 @@ $logo_url          = esc_url( get_theme_file_uri( 'assets/images/logo-polietisur
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-</footer>
+</div>
 <!-- /wp:group -->

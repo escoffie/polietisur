@@ -24,8 +24,8 @@ $contacto_ids = get_posts(
 );
 $contacto_url = ! empty( $contacto_ids ) ? get_permalink( (int) $contacto_ids[0] ) : home_url( '/contacto/' );
 ?>
-<!-- wp:group {"tagName":"header","className":"pol-header","lock":{"move":true,"remove":true},"layout":{"type":"constrained"}} -->
-<header class="wp-block-group pol-header">
+<!-- wp:group {"className":"pol-header","lock":{"move":true,"remove":true},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group pol-header">
 	<!-- wp:group {"align":"wide","className":"pol-header__inner","lock":{"move":true,"remove":true},"layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"center","flexWrap":"nowrap"}} -->
 	<div class="wp-block-group alignwide pol-header__inner">
 		<?php if ( $site_logo_id > 0 ) : ?>
@@ -48,6 +48,7 @@ $contacto_url = ! empty( $contacto_ids ) ? get_permalink( (int) $contacto_ids[0]
 					<!-- wp:navigation-link {"label":"Sustentabilidad","url":"<?php echo esc_url( home_url( '/sustentabilidad/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 					<!-- wp:navigation-link {"label":"Sectores","url":"<?php echo esc_url( home_url( '/sectores/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 					<!-- wp:navigation-link {"label":"Nosotros","url":"<?php echo esc_url( home_url( '/nosotros/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
+					<!-- wp:navigation-link {"label":"Solicita una cotización","url":"<?php echo esc_url( $contacto_url ); ?>","kind":"custom","className":"pol-nav__link--mobile-cta","isTopLevelLink":true} /-->
 				<!-- /wp:navigation -->
 			<?php endif; ?>
 
@@ -62,5 +63,5 @@ $contacto_url = ! empty( $contacto_ids ) ? get_permalink( (int) $contacto_ids[0]
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
-</header>
+</div>
 <!-- /wp:group -->

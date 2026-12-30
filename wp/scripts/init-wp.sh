@@ -17,7 +17,7 @@ source "${ENV_FILE}"
 set +a
 
 wpcli() {
-  docker compose -f "${COMPOSE_FILE}" --env-file "${ENV_FILE}" --profile cli run --rm \
+  docker compose -f "${COMPOSE_FILE}" --env-file "${ENV_FILE}" --profile cli run --rm -T \
     -e WP_CLI_PHP_ARGS="-d memory_limit=256M" \
     wpcli wp "$@"
 }

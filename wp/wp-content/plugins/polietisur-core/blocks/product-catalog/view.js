@@ -9,7 +9,9 @@
 		function applyFilter( category ) {
 			var visible = 0;
 			cards.forEach( function ( card ) {
-				var match = category === 'all' || card.getAttribute( 'data-product-category' ) === category;
+				var rawCats = ( card.getAttribute( 'data-product-category' ) || '' ).trim();
+				var cats = rawCats ? rawCats.split( /\s+/ ) : [];
+				var match = category === 'all' || cats.indexOf( category ) !== -1;
 				card.hidden = ! match;
 				if ( match ) {
 					visible += 1;

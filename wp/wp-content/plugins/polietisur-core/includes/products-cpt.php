@@ -162,6 +162,14 @@ add_action( 'init', 'polietisur_register_products_cpt' );
  */
 function polietisur_register_product_meta(): void {
 	foreach ( polietisur_get_product_meta_fields() as $meta_key => $cfg ) {
+		$sanitize_cb = 'sanitize_text_field';
+		if ( '_pol_secondary_cta_type' === $meta_key ) {
+			$sanitize_cb = static function ( $value ): string {
+				$clean = sanitize_text_field( (string) $value );
+				return in_array( $clean, array( 'whatsapp', 'detail' ), true ) ? $clean : 'whatsapp';
+			};
+		}
+
 		register_post_meta(
 			'polietisur_product',
 			$meta_key,
@@ -170,9 +178,10 @@ function polietisur_register_product_meta(): void {
 				'single'            => true,
 				'show_in_rest'      => true,
 				'default'           => $cfg['default'],
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => static function (): bool {
-					return current_user_can( 'edit_posts' );
+				'sanitize_callback' => $sanitize_cb,
+				'auth_callback'     => static function ( $allowed, $key, $object_id ): bool {
+					$pid = absint( $object_id );
+					return $pid > 0 ? current_user_can( 'edit_post', $pid ) : current_user_can( 'edit_posts' );
 				},
 			)
 		);
@@ -203,23 +212,27 @@ function polietisur_get_product_specs( int $post_id ): array {
  * @return string
  */
 function polietisur_get_product_quote_url( string $quote_slug = '' ): string {
-	$contact_ids = get_posts(
-		array(
-			'post_type'      => 'page',
-			'name'           => 'contacto',
-			'post_status'    => 'publish',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-		)
-	);
-	$base_url    = ! empty( $contact_ids ) ? get_permalink( (int) $contact_ids[0] ) : home_url( '/contacto/' );
+	static $cached_base_url = null;
 
-	if ( '' === $quote_slug ) {
-		return $base_url;
+	if ( null === $cached_base_url ) {
+		$contact_ids     = get_posts(
+			array(
+				'post_type'      => 'page',
+				'name'           => 'contacto',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		$cached_base_url = ! empty( $contact_ids ) ? (string) get_permalink( (int) $contact_ids[0] ) : home_url( '/contacto/' );
 	}
 
-	return add_query_arg( 'producto', $quote_slug, $base_url );
+	if ( '' === $quote_slug ) {
+		return $cached_base_url;
+	}
+
+	return add_query_arg( 'producto', $quote_slug, $cached_base_url );
 }
 
 /**
@@ -437,9 +450,9 @@ function polietisur_bind_product_meta_value( array $source_args, $block_instance
 		case 'sku_line':
 			return '<strong>SKU:</strong> ' . esc_html( $specs['_pol_sku'] );
 		case 'quote_url':
-			return esc_url( polietisur_get_product_quote_url( $specs['_pol_quote_slug'] ) );
+			return esc_url_raw( polietisur_get_product_quote_url( $specs['_pol_quote_slug'] ) );
 		case 'whatsapp_url':
-			return esc_url( polietisur_get_whatsapp_url( $specs['_pol_whatsapp_text'] ) );
+			return esc_url_raw( polietisur_get_whatsapp_url( $specs['_pol_whatsapp_text'] ) );
 		default:
 			return null;
 	}

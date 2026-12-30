@@ -278,13 +278,13 @@ function polietisur_bind_site_settings_value( array $source_args, $block_instanc
 			return esc_html( $settings['address_short'] );
 
 		case 'facebook_url':
-			return esc_url( $settings['facebook_url'] );
+			return esc_url_raw( $settings['facebook_url'] );
 
 		case 'facebook_line':
 			return '<a href="' . esc_url( $settings['facebook_url'] ) . '" target="_blank" rel="noopener noreferrer">Facebook oficial Polietisur ↗</a>';
 
 		case 'whatsapp_url':
-			return esc_url( polietisur_get_whatsapp_url() );
+			return esc_url_raw( polietisur_get_whatsapp_url() );
 
 		case 'business_hours':
 			return '' !== trim( $settings['business_hours'] ) ? esc_html( $settings['business_hours'] ) : 'Por confirmar';
