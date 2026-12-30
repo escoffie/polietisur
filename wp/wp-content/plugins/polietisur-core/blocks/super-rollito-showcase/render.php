@@ -94,7 +94,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 						</div>
 					</div>
 
-					<div class="wp-block-buttons">
+					<div class="wp-block-buttons is-layout-flex">
 						<div class="wp-block-button is-style-pol-rollito">
 							<a class="wp-block-button__link wp-element-button" data-rollito-quote-link="super-rollito-negro" href="<?php echo esc_url( $quote_negro_60 ); ?>">
 								<?php echo esc_html( (string) ( $attributes['heroPrimaryCta'] ?? '' ) ); ?>

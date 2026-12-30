@@ -122,6 +122,13 @@ svg {
   color: var(--wp--preset--color--ink-on-dark);
 }
 
+.wp-block-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--preset--spacing--30);
+  align-items: center;
+}
+
 .wp-block-button .wp-block-button__link {
   display: inline-flex;
   align-items: center;
@@ -2089,6 +2096,8 @@ main > .is-style-pol-section-dark {
 
 .pol-size-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-inline-size: 100%;
   padding: 0.3rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
@@ -2596,5 +2605,14 @@ body.pol-js-enabled .pol-reveal:not(.is-revealed) {
 
   .pol-cycle-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pol-size-switcher {
+    border-radius: var(--pol-radius-md);
+  }
+
+  .pol-size-btn {
+    flex: 1 1 auto;
+    text-align: center;
   }
 }

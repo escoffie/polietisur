@@ -190,7 +190,7 @@ $rest_nonce    = wp_create_nonce( 'wp_rest' );
 					</div>
 
 					<div class="pol-field pol-field--full">
-						<div class="wp-block-buttons">
+						<div class="wp-block-buttons is-layout-flex">
 							<div class="wp-block-button is-style-pol-primary">
 								<button class="wp-block-button__link wp-element-button" type="submit"><?php echo esc_html( $submit_label ); ?></button>
 							</div>

@@ -74,7 +74,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			</div>
 
 			<?php if ( '' !== trim( $primary_label ) || ( 'none' !== $secondary_mode && '' !== trim( $secondary_label ) && '' !== $secondary_url ) ) : ?>
-				<div class="wp-block-buttons">
+				<div class="wp-block-buttons is-layout-flex">
 					<?php if ( '' !== trim( $primary_label ) ) : ?>
 						<div class="wp-block-button is-style-<?php echo esc_attr( $primary_style ); ?>">
 							<a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $primary_url ); ?>"><?php echo esc_html( $primary_label ); ?></a>

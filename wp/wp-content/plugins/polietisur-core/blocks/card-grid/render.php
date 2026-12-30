@@ -82,7 +82,7 @@ $has_header_copy = '' !== trim( $eyebrow ) || '' !== trim( $title ) || '' !== tr
 						<?php endif; ?>
 
 						<?php if ( '' !== trim( $cta_label ) ) : ?>
-							<div class="wp-block-buttons">
+							<div class="wp-block-buttons is-layout-flex">
 								<div class="wp-block-button is-style-pol-secondary">
 									<a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( $cta_label ); ?></a>
 								</div>

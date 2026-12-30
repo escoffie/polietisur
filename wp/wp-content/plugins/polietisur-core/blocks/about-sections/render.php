@@ -121,7 +121,7 @@ elseif ( 'social-card' === $variant ) :
 				</div>
 
 				<?php if ( '' !== trim( $social_button_label ) && '' !== trim( $social_url ) ) : ?>
-					<div class="wp-block-buttons">
+					<div class="wp-block-buttons is-layout-flex">
 						<div class="wp-block-button is-style-pol-dark">
 							<a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $social_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $social_button_label ); ?></a>
 						</div>
