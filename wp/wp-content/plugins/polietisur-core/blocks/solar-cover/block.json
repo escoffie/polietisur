@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/solar-cover",
+  "version": "1.0.0",
+  "title": "Cover solar y compromisos Polietisur",
+  "category": "polietisur",
+  "icon": "cover-image",
+  "description": "Banner editorial con fotografía de planta, degradado oscuro legible, efecto parallax opcional y lista de compromisos ambientales.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "surface": {
+      "type": "string",
+      "default": "surface"
+    },
+    "compact": {
+      "type": "boolean",
+      "default": true
+    },
+    "enableParallax": {
+      "type": "boolean",
+      "default": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Energía solar y reciclaje industrial"
+    },
+    "title": {
+      "type": "string",
+      "default": "Compromiso ambiental en cada ciclo productivo"
+    },
+    "description": {
+      "type": "string",
+      "default": "Integramos la recuperación de polietileno de baja densidad y la generación solar en planta para ofrecer productos funcionales con menor huella operativa."
+    },
+    "commitments": {
+      "type": "array",
+      "default": [
+        "Aprovechamiento de residuos plásticos en la fabricación de materia prima y productos.",
+        "Uso de energías limpias en la operación productiva desde Yucatán.",
+        "Mejora continua de procesos y aprovechamiento eficiente de recursos.",
+        "Promoción de la economía circular reincorporando materiales a nuevos ciclos productivos."
+      ]
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "Planta industrial de Polietisur equipada con arreglo fotovoltaico de paneles solares"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

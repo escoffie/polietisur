@@ -37,6 +37,7 @@ function polietisur_register_custom_blocks(): void {
 		'super-rollito-spotlight',
 		'card-grid',
 		'media-benefits',
+		'solar-cover',
 		'cta-band',
 		'product-catalog',
 		'super-rollito-showcase',
