@@ -46,7 +46,7 @@ if ( 'manifesto-purpose' === $variant ) :
 
 	$wrapper_attrs = get_block_wrapper_attributes(
 		array(
-			'class' => 'wp-block-group is-layout-constrained pol-section alignfull',
+			'class' => 'wp-block-group has-global-padding is-layout-constrained pol-section alignfull',
 		)
 	);
 	?>
@@ -101,7 +101,7 @@ elseif ( 'social-card' === $variant ) :
 
 	$wrapper_attrs = get_block_wrapper_attributes(
 		array(
-			'class' => 'wp-block-group is-layout-constrained pol-section pol-section--compact alignfull',
+			'class' => 'wp-block-group has-global-padding is-layout-constrained pol-section pol-section--compact alignfull',
 		)
 	);
 	?>
@@ -145,7 +145,7 @@ else :
 
 	$wrapper_attrs = get_block_wrapper_attributes(
 		array(
-			'class' => 'wp-block-group is-layout-constrained pol-page-head pol-about-hero alignfull',
+			'class' => 'wp-block-group has-global-padding is-layout-constrained pol-page-head pol-about-hero alignfull',
 		)
 	);
 	?>

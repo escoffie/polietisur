@@ -53,7 +53,7 @@ usort(
 $total_products = count( $products );
 $wrapper_attrs  = get_block_wrapper_attributes(
 	array(
-		'class'      => 'wp-block-group is-layout-constrained pol-section',
+		'class'      => 'wp-block-group has-global-padding is-layout-constrained pol-section alignfull',
 		'aria-label' => 'Listado de líneas de producto',
 	)
 );

@@ -46,7 +46,7 @@ foreach ( $raw_commitments as $entry ) {
 	}
 }
 
-$section_classes = array( 'wp-block-group', 'is-layout-constrained', 'pol-section', 'alignfull' );
+$section_classes = array( 'wp-block-group', 'has-global-padding', 'is-layout-constrained', 'pol-section', 'alignfull' );
 if ( 'surface' === $surface ) {
 	$section_classes[] = 'pol-section--surface';
 } elseif ( 'surface-alt' === $surface ) {

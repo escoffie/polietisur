@@ -45,7 +45,7 @@ $cta_label   = (string) ( $attributes['ctaLabel'] ?? '' );
 $cta_url     = $resolve_url( (string) ( $attributes['ctaUrl'] ?? '/productos/' ) );
 $raw_items   = is_array( $attributes['items'] ?? null ) ? $attributes['items'] : array();
 
-$section_classes = array( 'wp-block-group', 'is-layout-constrained', 'pol-section', 'alignfull' );
+$section_classes = array( 'wp-block-group', 'has-global-padding', 'is-layout-constrained', 'pol-section', 'alignfull' );
 if ( 'surface' === $surface ) {
 	$section_classes[] = 'pol-section--surface';
 } elseif ( 'surface-alt' === $surface ) {

@@ -62,7 +62,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 );
 ?>
 <div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<section class="wp-block-group is-layout-constrained pol-section pol-rollito-band" aria-labelledby="sr-hero-title">
+	<section class="wp-block-group has-global-padding is-layout-constrained pol-section pol-rollito-band" aria-labelledby="sr-hero-title">
 		<div class="alignwide">
 			<nav class="pol-breadcrumb" aria-label="Ruta de navegación">
 				<a href="<?php echo esc_url( $home_url ); ?>">Polietisur</a>
@@ -119,7 +119,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		</div>
 	</section>
 
-	<section id="variantes" class="wp-block-group is-layout-constrained pol-section" aria-labelledby="variants-title">
+	<section id="variantes" class="wp-block-group has-global-padding is-layout-constrained pol-section" aria-labelledby="variants-title">
 		<div class="alignwide">
 			<div class="pol-section-head">
 				<span class="pol-eyebrow"><?php echo esc_html( (string) ( $attributes['variantsEyebrow'] ?? '' ) ); ?></span>

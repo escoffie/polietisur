@@ -49,7 +49,7 @@ if ( '' === $stage_image_url ) {
 $badge_logo_url = POLIETISUR_CORE_URL . 'assets/images/logo-super-rollito.png';
 $wrapper_attrs  = get_block_wrapper_attributes(
 	array(
-		'class' => 'wp-block-group is-layout-constrained pol-section pol-rollito-band alignfull',
+		'class' => 'wp-block-group has-global-padding is-layout-constrained pol-section pol-rollito-band alignfull',
 		'id'    => 'super-rollito-destacado',
 	)
 );

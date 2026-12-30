@@ -52,7 +52,7 @@ if ( 'whatsapp' === $secondary_mode ) {
 $footnote      = (string) ( $attributes['footnote'] ?? '' );
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
-		'class' => 'wp-block-group is-layout-constrained pol-section alignfull',
+		'class' => 'wp-block-group has-global-padding is-layout-constrained pol-section alignfull',
 	)
 );
 ?>

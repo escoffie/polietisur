@@ -55,7 +55,7 @@ $rollito_logo_url  = POLIETISUR_CORE_URL . 'assets/images/logo-super-rollito.png
 
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
-		'class'      => 'wp-block-group is-layout-constrained pol-hero alignfull',
+		'class'      => 'wp-block-group has-global-padding is-layout-constrained pol-hero alignfull',
 		'aria-label' => 'Presentación principal de Polietisur',
 	)
 );

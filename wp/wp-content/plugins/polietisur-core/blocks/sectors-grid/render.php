@@ -26,7 +26,7 @@ $raw_items   = is_array( $attributes['items'] ?? null ) ? $attributes['items'] :
 $has_header_copy  = '' !== trim( $eyebrow ) || '' !== trim( $title ) || '' !== trim( $lead );
 $card_heading_tag = ( $show_header && '' !== trim( $title ) ) ? 'h3' : 'h2';
 
-$section_classes = array( 'wp-block-group', 'is-layout-constrained', 'pol-section', 'alignfull' );
+$section_classes = array( 'wp-block-group', 'has-global-padding', 'is-layout-constrained', 'pol-section', 'alignfull' );
 if ( 'surface-alt' === $surface ) {
 	$section_classes[] = 'pol-section--surface-alt';
 } elseif ( 'surface' === $surface ) {

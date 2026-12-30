@@ -54,7 +54,7 @@ foreach ( $products as $product ) {
 
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
-		'class'      => 'wp-block-group is-layout-constrained pol-section',
+		'class'      => 'wp-block-group has-global-padding is-layout-constrained pol-section alignfull',
 		'id'         => 'contacto',
 		'aria-label' => 'Formulario de cotización y canales de contacto',
 	)

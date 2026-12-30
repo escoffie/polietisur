@@ -42,7 +42,7 @@ if ( '' === $image_url ) {
 	$image_url = get_theme_file_uri( 'assets/images/super-rollito-sello-estrella.jpg' );
 }
 
-$section_classes = array( 'wp-block-group', 'is-layout-constrained', 'pol-section', 'alignfull' );
+$section_classes = array( 'wp-block-group', 'has-global-padding', 'is-layout-constrained', 'pol-section', 'alignfull' );
 if ( 'surface' === $surface ) {
 	$section_classes[] = 'pol-section--surface';
 } elseif ( 'surface-alt' === $surface ) {
