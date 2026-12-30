@@ -35,6 +35,7 @@ function polietisur_register_custom_blocks(): void {
 	$blocks = array(
 		'hero-editorial',
 		'super-rollito-spotlight',
+		'card-grid',
 		'cta-band',
 		'product-catalog',
 		'super-rollito-showcase',

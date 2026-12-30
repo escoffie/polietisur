@@ -7,8 +7,8 @@
 
 $solar_img = esc_url( get_theme_file_uri( 'assets/images/planta-paneles-solares.jpg' ) );
 ?>
-<!-- wp:group {"className":"pol-section pol-section\u002d\u002dsurface","layout":{"type":"constrained"}} -->
-<div class="wp-block-group pol-section pol-section--surface">
+<!-- wp:group {"className":"pol-section pol-section\u002d\u002dsurface pol-section\u002d\u002dcompact","layout":{"type":"constrained"}} -->
+<div class="wp-block-group pol-section pol-section--surface pol-section--compact">
 	<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:group {"className":"wp-block-cover pol-cover-solar pol-reveal","layout":{"type":"default"}} -->
@@ -56,68 +56,11 @@ $solar_img = esc_url( get_theme_file_uri( 'assets/images/planta-paneles-solares.
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"className":"pol-cycle-grid","layout":{"type":"default"}} -->
-		<div class="wp-block-group pol-cycle-grid">
-			<!-- wp:group {"className":"pol-cycle-card pol-reveal","layout":{"type":"default"}} -->
-			<div class="wp-block-group pol-cycle-card pol-reveal">
-				<!-- wp:paragraph {"className":"pol-cycle-card__step"} -->
-				<p class="pol-cycle-card__step">01</p>
-				<!-- /wp:paragraph -->
-				<!-- wp:heading {"level":3} -->
-				<h3 class="wp-block-heading">Residuo plástico</h3>
-				<!-- /wp:heading -->
-				<!-- wp:paragraph -->
-				<p>Acopio y selección controlada de polietileno aprovechable para su recuperación industrial.</p>
-				<!-- /wp:paragraph -->
-			</div>
-			<!-- /wp:group -->
-
-			<!-- wp:group {"className":"pol-cycle-card pol-reveal","layout":{"type":"default"}} -->
-			<div class="wp-block-group pol-cycle-card pol-reveal">
-				<!-- wp:paragraph {"className":"pol-cycle-card__step"} -->
-				<p class="pol-cycle-card__step">02</p>
-				<!-- /wp:paragraph -->
-				<!-- wp:heading {"level":3} -->
-				<h3 class="wp-block-heading">Recuperación y proceso</h3>
-				<!-- /wp:heading -->
-				<!-- wp:paragraph -->
-				<p>Acondicionamiento y transformación de materiales con respaldo de energía solar en planta.</p>
-				<!-- /wp:paragraph -->
-			</div>
-			<!-- /wp:group -->
-
-			<!-- wp:group {"className":"pol-cycle-card pol-reveal","layout":{"type":"default"}} -->
-			<div class="wp-block-group pol-cycle-card pol-reveal">
-				<!-- wp:paragraph {"className":"pol-cycle-card__step"} -->
-				<p class="pol-cycle-card__step">03</p>
-				<!-- /wp:paragraph -->
-				<!-- wp:heading {"level":3} -->
-				<h3 class="wp-block-heading">Materia prima</h3>
-				<!-- /wp:heading -->
-				<!-- wp:paragraph -->
-				<p>Conversión en polietileno de baja densidad reciclado listo para líneas de extrusión.</p>
-				<!-- /wp:paragraph -->
-			</div>
-			<!-- /wp:group -->
-
-			<!-- wp:group {"className":"pol-cycle-card pol-reveal","layout":{"type":"default"}} -->
-			<div class="wp-block-group pol-cycle-card pol-reveal">
-				<!-- wp:paragraph {"className":"pol-cycle-card__step"} -->
-				<p class="pol-cycle-card__step">04</p>
-				<!-- /wp:paragraph -->
-				<!-- wp:heading {"level":3} -->
-				<h3 class="wp-block-heading">Producto funcional</h3>
-				<!-- /wp:heading -->
-				<!-- wp:paragraph -->
-				<p>Bolsas, Súper Rollito y películas tubulares listas para operación comercial e industrial.</p>
-				<!-- /wp:paragraph -->
-			</div>
-			<!-- /wp:group -->
-		</div>
-		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
+
+<!-- wp:polietisur/card-grid {"align":"full","variant":"cycle","surface":"surface","compactTop":true,"showHeader":false,"items":[{"badge":"01","title":"Residuo plástico","text":"Acopio y selección controlada de polietileno aprovechable para su recuperación industrial."},{"badge":"02","title":"Recuperación y proceso","text":"Acondicionamiento y transformación de materiales con respaldo de energía solar en planta."},{"badge":"03","title":"Materia prima","text":"Conversión en polietileno de baja densidad reciclado listo para líneas de extrusión."},{"badge":"04","title":"Producto funcional","text":"Bolsas, Súper Rollito y películas tubulares listas para operación comercial e industrial."}]} /-->
 
 <!-- wp:polietisur/cta-band {"align":"full","eyebrow":"Abastecimiento responsable","title":"Conoce nuestras líneas fabricadas con PEBD reciclado","text":"Revisa las especificaciones de nuestras bolsas y películas plásticas o solicita una cotización directa para tu empresa.","primaryLabel":"Ver catálogo de productos","primaryUrl":"/productos/","primaryStyle":"pol-primary","secondaryMode":"link","secondaryLabel":"Solicita una cotización","secondaryUrl":"/contacto/","secondaryStyle":"pol-outline-light"} /-->

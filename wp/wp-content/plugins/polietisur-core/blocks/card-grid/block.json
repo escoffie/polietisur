@@ -1,0 +1,91 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/card-grid",
+  "version": "1.0.0",
+  "title": "Cuadrícula de tarjetas Polietisur",
+  "category": "polietisur",
+  "icon": "grid-view",
+  "description": "Cuadrícula reutilizable de tarjetas editoriales con tres variantes: resumen (overview), pasos del ciclo circular (cycle) y valores institucionales (values).",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "variant": {
+      "type": "string",
+      "default": "overview"
+    },
+    "surface": {
+      "type": "string",
+      "default": "surface"
+    },
+    "compactTop": {
+      "type": "boolean",
+      "default": false
+    },
+    "showHeader": {
+      "type": "boolean",
+      "default": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Explora Polietisur"
+    },
+    "title": {
+      "type": "string",
+      "default": "Líneas de fabricación, enfoque sustentable y atención B2B"
+    },
+    "lead": {
+      "type": "string",
+      "default": "Navega por cada sección para consultar nuestras 6 líneas de producto, nuestro modelo de economía circular, los sectores que atendemos y la historia de nuestra planta en Yucatán."
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "/productos/"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "badge": "Catálogo informativo",
+          "badgeTone": "green",
+          "title": "Productos y especificaciones",
+          "text": "Conoce nuestras bolsas por bulto de 25 kg, rollos sello estrella Súper Rollito y rollo tubular para construcción e industria.",
+          "linkLabel": "Ver catálogo de 6 líneas →",
+          "linkUrl": "/productos/"
+        },
+        {
+          "badge": "Economía circular",
+          "badgeTone": "green",
+          "title": "Sustentabilidad y energía limpia",
+          "text": "Recuperamos residuos plásticos para transformarlos en materia prima y operamos en Yucatán con respaldo de energía solar.",
+          "linkLabel": "Conocer nuestro enfoque →",
+          "linkUrl": "/sustentabilidad/"
+        },
+        {
+          "badge": "Aplicaciones B2B",
+          "badgeTone": "blue",
+          "title": "Sectores que atendemos",
+          "text": "Soluciones adaptadas a hotelería y restaurantes, comercios, industria y construcción, así como distribuidores y mayoristas.",
+          "linkLabel": "Explorar sectores →",
+          "linkUrl": "/sectores/"
+        },
+        {
+          "badge": "Quiénes somos",
+          "badgeTone": "blue",
+          "title": "Respaldo industrial en Yucatán",
+          "text": "Empresa mexicana comprometida con la transformación responsable del polietileno, nuestra misión, visión y valores institucionales.",
+          "linkLabel": "Conocer Polietisur →",
+          "linkUrl": "/nosotros/"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
