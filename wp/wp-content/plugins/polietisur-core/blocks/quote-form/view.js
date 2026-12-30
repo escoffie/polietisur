@@ -8,7 +8,6 @@
 		}
 
 		var restUrl = root.getAttribute( 'data-rest-url' ) || '/wp-json/polietisur/v1/quote';
-		var restNonce = root.getAttribute( 'data-rest-nonce' ) || '';
 		var slugMap = {};
 		try {
 			slugMap = JSON.parse( root.getAttribute( 'data-slug-map' ) || '{}' );
@@ -100,9 +99,9 @@
 
 			fetch( restUrl, {
 				method: 'POST',
+				credentials: 'omit',
 				headers: {
 					'Content-Type': 'application/json',
-					'X-WP-Nonce': restNonce,
 				},
 				body: JSON.stringify( payload ),
 			} )

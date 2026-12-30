@@ -60,10 +60,9 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	)
 );
 $rest_url      = rest_url( 'polietisur/v1/quote' );
-$rest_nonce    = wp_create_nonce( 'wp_rest' );
 ?>
 <section <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<div class="alignwide" data-pol-block="quote-form" data-rest-url="<?php echo esc_url( $rest_url ); ?>" data-rest-nonce="<?php echo esc_attr( $rest_nonce ); ?>" data-slug-map="<?php echo esc_attr( wp_json_encode( $slug_map, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ); ?>">
+	<div class="alignwide" data-pol-block="quote-form" data-rest-url="<?php echo esc_url( $rest_url ); ?>" data-slug-map="<?php echo esc_attr( wp_json_encode( $slug_map, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ); ?>">
 		<div class="pol-contact-grid"<?php echo $show_panel ? '' : ' style="grid-template-columns:1fr;"'; ?>>
 			<?php if ( $show_panel ) : ?>
 				<aside class="pol-contact-panel">

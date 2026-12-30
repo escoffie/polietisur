@@ -39,6 +39,17 @@ function polietisur_clean_mail_header_value( string $value ): string {
 }
 
 /**
+ * Sanitize a mail header display name against CR/LF and RFC 5322 delimiters.
+ *
+ * @param string $value Raw display name.
+ * @return string
+ */
+function polietisur_clean_mail_display_name( string $value ): string {
+	$cleaned = (string) preg_replace( '/[\r\n,<>";:\\\\@]+/', ' ', $value );
+	return trim( (string) preg_replace( '/\s+/', ' ', $cleaned ) );
+}
+
+/**
  * Handle POST /wp-json/polietisur/v1/quote submissions.
  *
  * @param \WP_REST_Request $request Incoming REST request.
@@ -122,12 +133,12 @@ function polietisur_handle_quote_submission( \WP_REST_Request $request ): \WP_RE
 
 	$subject_identity = '' !== $company ? $company : $name;
 	$subject          = polietisur_clean_mail_header_value( sprintf( '[Cotización Web] %s — %s', $product, $subject_identity ) );
-	$reply_name       = polietisur_clean_mail_header_value( $name );
+	$reply_name       = polietisur_clean_mail_display_name( $name );
 	$reply_email      = polietisur_clean_mail_header_value( $email );
 
 	$headers = array(
 		'Content-Type: text/plain; charset=UTF-8',
-		sprintf( 'Reply-To: %s <%s>', $reply_name, $reply_email ),
+		'' !== $reply_name ? sprintf( 'Reply-To: %s <%s>', $reply_name, $reply_email ) : sprintf( 'Reply-To: %s', $reply_email ),
 	);
 
 	$lines = array(
