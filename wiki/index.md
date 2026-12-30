@@ -1,6 +1,6 @@
 ---
 title: "Polietisur Wiki Index"
-updated: "2026-12-29"
+updated: "2026-12-30"
 sources: ["AGENTS.md", "docs/material/ContenidoPolietisur.docx", "docs/material/PRODUCTOS Y ESPECIFICACIONES..docx", "docs/feedback-01/ANOTACIONES PAGINA WEB.docx", "docs/feedback-01/PolietisurRetroPaguinaWeb01.pdf", "docs/feedback-02/cambios.pdf"]
 status: "verified"
 ---

@@ -1,7 +1,6 @@
 # WordPress FSE Migration — Polietisur
 
 Incremental migration of the approved Polietisur static prototype (`prototype/`) into a custom Gutenberg-first WordPress Full Site Editing (FSE) theme (`polietisur-theme`) and minimal domain plugin (`polietisur-core`).
-Note: Working tree contains pre-existing uncommitted `feedback-02` changes in `prototype/`, `docs/feedback-02/`, and `wiki/`; leave them untouched.
 
 ## Specs
 
@@ -19,7 +18,7 @@ Note: Working tree contains pre-existing uncommitted `feedback-02` changes in `p
 - [x] `T3` (`S2`, `S4`) — `polietisur-core` CPT `polietisur_product`, taxonomy `polietisur_line`, structured meta + Gutenberg sidebar/metabox, idempotent WP-CLI seed of 6 products & media | route: inline | evidence: orphan `navigation` menu deleted (3 menus remain), `large-text` added to long settings inputs, PHP lint clean on 8 files, `wp polietisur seed-products` ran twice idempotently (6 products IDs `18, 20, 22, 23, 24, 25` in order `10..60`; 3 terms `super-rollito:2`, `bolsas-granel:3`, `pelicula-industrial:1`; 4 attachments total; 25 kg lines `thumb=NONE`), REST `/wp-json/wp/v2/polietisur_product` HTTP `200` (6 items + `_pol_sku`/`_pol_material`), `/producto/super-rollito-negro/` HTTP `200` with Block Bindings resolved, no `debug.log`
 - [x] `T4` (`S3`, `S4`) — Minimal custom Gutenberg blocks (`product-catalog`, `super-rollito-showcase`, `quote-form` REST + `wp_mail`) + default-expanded Meta Boxes pref on `polietisur_product` | route: inline | evidence: 19 PHP files lint clean, all 3 blocks registered with `ServerSideRender` + `*.asset.php`, HTTP `200` on `/productos/`, `/super-rollito/`, `/contacto/` and all 6 block JS assets, REST quote invalid `400` / valid `200` delivered to Mailpit (`Subject: [Cotización Web] Súper Rollito Negro — Hotel Costa Sur`, `Reply-To: Laura Méndez <laura@costasur.mx>`) then cleared, no `debug.log`
 - [x] `T5` (`S3`) — Editable Gutenberg Block Patterns & provisioning of the 7 site pages | route: inline | evidence: 12 PHP files lint clean, `wp_get_theme()->delete_pattern_cache()` cleared stale transient, all 8 patterns registered in `WP_Block_Patterns_Registry`, `PAGES=7 WP_HTML_PAGES=NONE`, HTTP `200` on all 7 URLs with `missing=[]`, 17 unique image URLs all HTTP `200` (`BROKEN_IMAGES: NONE`), no `debug.log`
-- [ ] `T6` (`S1`–`S5`) — End-to-end visual/functional parity verification & wiki/docs update | route: pending
+- [x] `T6` (`S1`–`S5`) — End-to-end visual/functional parity verification, 8 custom editorial Gutenberg blocks (`hero-editorial`, `super-rollito-spotlight`, `card-grid`, `media-benefits`, `solar-cover`, `sectors-grid`, `about-sections`, `cta-band`), & wiki/docs update | route: inline + browser QA | evidence: 11/11 custom blocks registered, zero `wp:html` across all 7 pages, browser E2E (`1280×800` + `390×844`) passed all 7 pages + `/producto/super-rollito-negro/` with 0 console errors, 0 horizontal overflow, equal card heights (`331.75px` on Inicio), filter counts (`6/2/3/1`), Súper Rollito `90 × 120 cm` switcher, Facebook href verified, quote form → Mailpit `total: 1` then cleared; fixed `\u0026` → `&` on `/super-rollito/` CTA link and `scale: "contain"` on `single-polietisur_product.html`; `debug.log` clean
 
 ## Log
 
