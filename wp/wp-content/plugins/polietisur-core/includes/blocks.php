@@ -36,6 +36,7 @@ function polietisur_register_custom_blocks(): void {
 		'hero-editorial',
 		'super-rollito-spotlight',
 		'card-grid',
+		'media-benefits',
 		'cta-band',
 		'product-catalog',
 		'super-rollito-showcase',

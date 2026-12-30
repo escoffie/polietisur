@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/media-benefits",
+  "version": "1.0.0",
+  "title": "Imagen y beneficios Polietisur",
+  "category": "polietisur",
+  "icon": "align-pull-left",
+  "description": "Sección editorial con encabezado, fotografía con pie de foto y columna de tarjetas de beneficios (por ejemplo, sello estrella de Súper Rollito).",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "surface": {
+      "type": "string",
+      "default": "surface"
+    },
+    "mediaPosition": {
+      "type": "string",
+      "default": "left"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Desempeño operativo"
+    },
+    "title": {
+      "type": "string",
+      "default": "¿Por qué elegir rollo con sello estrella?"
+    },
+    "lead": {
+      "type": "string",
+      "default": "Pensado para optimizar el trabajo diario de personal de limpieza, comercios y distribuidores que buscan un producto práctico y fácil de almacenar."
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "Detalle inferior de bolsa negra Súper Rollito mostrando los 6 sellos en forma de estrella"
+    },
+    "imageCaption": {
+      "type": "string",
+      "default": "Fondo con 6 sellos en forma de estrella · Distribución uniforme de carga y contención de líquidos"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Se adapta al fondo del bote",
+          "text": "Sus 6 sellos que forman una estrella permiten que la bolsa se adapte al fondo del bote de manera uniforme, sin desperdiciar volumen útil dentro del contenedor."
+        },
+        {
+          "title": "Distribuye mejor el peso",
+          "text": "Al eliminar esquinas débiles de sellado plano, la tensión de la carga se reparte de forma más equilibrada al levantar y trasladar la bolsa."
+        },
+        {
+          "title": "Ayuda a contener y no derramar líquidos",
+          "text": "Su cierre central compacto reduce filtraciones accidentales en cocinas, baños, habitaciones de hotel y áreas de servicio."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
