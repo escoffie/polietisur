@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "polietisur/sectors-grid",
+  "version": "1.0.0",
+  "title": "Cuadrícula de sectores B2B Polietisur",
+  "category": "polietisur",
+  "icon": "building",
+  "description": "Cuadrícula de 2 columnas con tarjetas B2B y fotografía difuminada a la derecha para cada sector atendido.",
+  "supports": {
+    "align": ["full"],
+    "html": false
+  },
+  "attributes": {
+    "surface": {
+      "type": "string",
+      "default": "surface-alt"
+    },
+    "showHeader": {
+      "type": "boolean",
+      "default": false
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "lead": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "eyebrow": "Hospitalidad",
+          "eyebrowTone": "green",
+          "title": "Hotelería y servicios",
+          "text": "Opciones doradas, naturales y en rollo sello estrella para limpieza, habitaciones, lavanderías y manejo de residuos.",
+          "imageId": 0,
+          "imageUrl": "",
+          "defaultImage": "sector-hoteleria.jpg"
+        },
+        {
+          "eyebrow": "Retail y oficinas",
+          "eyebrowTone": "green",
+          "title": "Comercios y empresas",
+          "text": "Productos confiables para operaciones cotidianas de almacenamiento, agrupación, protección y manejo de materiales.",
+          "imageId": 0,
+          "imageUrl": "",
+          "defaultImage": "sector-comercios.jpg"
+        },
+        {
+          "eyebrow": "Obra y planta",
+          "eyebrowTone": "blue",
+          "title": "Industria y construcción",
+          "text": "Película en rollo tubular de 75 hasta 300 cm (abre hasta 600 cm) para barrera de humedad, cobertura y operación industrial.",
+          "imageId": 0,
+          "imageUrl": "",
+          "defaultImage": "sector-industria.jpg"
+        },
+        {
+          "eyebrow": "Mayoreo",
+          "eyebrowTone": "blue",
+          "title": "Distribuidores y mayoristas",
+          "text": "Abastecimiento directo de fábrica en bultos de 25 kg y bultos de 20 rollos Súper Rollito listos para comercialización.",
+          "imageId": 0,
+          "imageUrl": "",
+          "defaultImage": "sector-distribuidores.jpg"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
